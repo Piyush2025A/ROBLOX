@@ -120,6 +120,18 @@ def hair(rgb, size=512, seed=0):
     return img.filter(ImageFilter.GaussianBlur(0.6))
 
 
+def hair_smooth(rgb, size=512, seed=0):
+    """Soft, glossy sculpted-hair texture: fine flowing strands, low contrast (shape carries the style)."""
+    r = np.random.default_rng(seed)
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    wave = np.sin(x / size * 2 * math.pi * 6 + np.sin(y / size * 2 * math.pi * 2) * 1.5)
+    strands = 0.5 + 0.5 * np.sin(x * 0.9 + wave * 6 + r.random() * 6)
+    fine = noise(size, 2, seed) * 0.5 + 0.5
+    v = 0.9 + 0.07 * strands + 0.05 * (fine - 0.5)
+    base = np.array(rgb, np.float32)[None, None, :] / 255.0
+    return to_img(base * v[..., None])
+
+
 def fur(size=512, seed=0):
     """Near-white strand detail; multiplied with the vertex colours that hold breed patterns."""
     r = np.random.default_rng(seed)
@@ -328,16 +340,19 @@ def main():
         save(wool((40, 46, 66), seed=7), "wool_navy.png"),
         save(leather((112, 72, 44), seed=8), "leather_brown.png"),
         save(leather((28, 26, 26), seed=9), "leather_black.png"),
-        save(hair((92, 60, 40), seed=10), "hair_brown.png"),
-        save(hair((150, 66, 40), seed=11), "hair_auburn.png"),
         save(fur(seed=12), "fur_detail.png"),
         save(stars_blanket((176, 226, 208), seed=13), "blanket_mint.png"),
         save(wool((250, 205, 180), seed=14), "knit_peach.png"),
         save(wool((236, 236, 232), seed=15), "cotton_white.png"),
         save(frosted_globe(), "globe_frosted.png"),
-        atlas(HUMAN_EXPR, human_face, "face_human_atlas.png"),
-        atlas(DOG_EXPR, dog_face, "face_dog_atlas.png"),
+        save(hair_smooth((86, 54, 34), seed=20), "hair_smooth_brown.png"),
+        save(hair_smooth((150, 62, 36), seed=21), "hair_smooth_auburn.png"),
     ]
+    from pipeline.assets import faces
+    for st in faces.HUMAN_STYLES:
+        made.append(save(faces.atlas(HUMAN_EXPR, faces.human_face, faces.HUMAN_STYLES[st]), f"face_human_{st}_atlas.png"))
+    for st in faces.DOG_STYLES:
+        made.append(save(faces.atlas(DOG_EXPR, faces.dog_face, faces.DOG_STYLES[st]), f"face_{st}_atlas.png"))
     (OUT / "atlas_index.json").write_text(__import__("json").dumps({"human": HUMAN_EXPR, "dog": DOG_EXPR, "grid": 4}, indent=1))
     print(f"{len(made)} textures -> {OUT}")
 

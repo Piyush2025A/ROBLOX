@@ -1,6 +1,8 @@
-{"name": "dad", "build": "human", "role": "New father (shots 4: lifts the baby carrier from the car)",
- "skin": [0.86, 0.66, 0.5],
+{"name": "dad", "build": "human", "role": "New father (shot 4: lifts the baby carrier from the car)",
+ "skin": [0.82, 0.62, 0.46], "face": "dad",
+ "body": {"torso_w": 2.25, "torso_d": 1.1, "arm_w": 0.98, "leg_w": 1.0, "leg_h": 2.1},
  "top": {"tex": "plaid_blue.png", "inner": "cotton_white.png", "open": true},
  "bottom": {"tex": "chino_khaki.png"}, "belt": true,
  "shoes": {"color": [0.36, 0.22, 0.14]},
- "hair": {"style": "short_messy", "tex": "hair_brown.png", "seed": 3}}
+ "hair": {"style": "side_part", "tex": "hair_smooth_brown.png", "seed": 3},
+ "accessories": ["watch"]}

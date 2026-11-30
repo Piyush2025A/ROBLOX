@@ -65,6 +65,10 @@ def pattern_fn(spec, region):
             if region == "body" and rel_z < 0.25:
                 return c["points"]
             return base
+        if region == "ear":
+            return c.get("ear", base)
+        if region in ("muzzle", "jaw"):
+            return c.get("muzzle", base)
         return base
     return fn
 
@@ -101,56 +105,80 @@ def build_dog(spec):
         return ob
 
     cuts = 3 if s.get("pattern") == "tricolor_saddle" else 0
-    P("Body", "body", core.box("body", (body_w, body_l, body_h), (0, 0, body_z), fur, bevel=min(0.3, body_h * 0.35), cuts=cuts, segments=3))
-    P("Body", "chest", core.box("chest", (body_w * 0.92, 0.35, body_h * 0.75), (0, chest_y - 0.12, body_z - body_h * 0.08), fur, bevel=0.15))
-    # neck + collar
-    nk = core.box("neck", (neck_w, neck_w * 0.9, neck_len + 0.25), ((neck_base + neck_top) / 2), fur, bevel=neck_w * 0.3, rot=(-neck_ang, 0, 0))
-    P("Neck", "neck", nk)
-    cpos = neck_base + (neck_top - neck_base) * 0.55
-    parts["Neck"].append(core.box("collar", (neck_w + 0.1, neck_w * 0.9 + 0.1, 0.16), cpos, collar_m, bevel=0.05, rot=(-neck_ang, 0, 0)))
+    # --- torso: tapered barrel (deep chest, narrower hips), rounded brisket, rear haunches, shoulders
+    P("Body", "body", core.box("body", (body_w, body_l, body_h), (0, 0, body_z), fur, bevel=min(0.34, body_h * 0.4), cuts=cuts,
+                               segments=4, ytaper=(0.86, 0.9)))
+    P("Body", "chest", core.box("brisket", (body_w * 0.9, body_h * 0.62, body_h * 0.92), (0, chest_y - body_h * 0.12, body_z - body_h * 0.1),
+                                fur, bevel=body_h * 0.3, segments=4, taper=(1.08, 0.9)))
+    # --- neck: thick tapered column from the shoulders into the back of the skull + throat fill under the jaw
+    nmid = (neck_base + neck_top) / 2
+    P("Neck", "neck", core.box("neck", (neck_w, neck_w * 1.05, neck_len + head_h * 0.55), nmid + Vector((0, 0.04, 0)), fur,
+                               bevel=neck_w * 0.4, segments=4, taper=(0.88, 0.85), rot=(-neck_ang, 0, 0)))
+    P("Neck", "chest", core.box("throat", (neck_w * 0.82, neck_w * 0.7, neck_len + 0.35), nmid + Vector((0, -neck_w * 0.32, -0.05)), fur,
+                                bevel=neck_w * 0.3, segments=3, rot=(-neck_ang * 0.6, 0, 0)))
+    cpos = neck_base + (neck_top - neck_base) * 0.5
+    parts["Neck"].append(core.box("collar", (neck_w + 0.12, neck_w * 1.05 + 0.12, 0.17), cpos, collar_m, bevel=0.06, rot=(-neck_ang, 0, 0)))
     if s.get("tag", True):
-        parts["Neck"].append(core.cylinder("tag", 0.09, 0.03, cpos + Vector((0, -neck_w * 0.5 - 0.07, -0.16)), tag_m, verts=12, rot=(math.pi / 2, 0, 0)))
-    # head, brow ridge, cheeks
-    P("Head", "head", core.box("head", (head_w, head_d, head_h), head_c, fur, bevel=min(0.26, head_h * 0.3), cuts=2 if cuts else 0, segments=3))
-    # muzzle (upper), nose, mouth interior, jaw + tongue on Jaw bone
-    P("Head", "muzzle", core.box("muzzle", (mz_w, mz_l, mz_h), muzzle_c + Vector((0, 0, mz_h * 0.12)), fur, bevel=min(0.12, mz_h * 0.35)))
-    parts["Head"].append(core.box("nose", (mz_w * 0.48, 0.18, mz_h * 0.36), muzzle_c + Vector((0, -mz_l / 2 - 0.04, mz_h * 0.34)), nose_m, bevel=0.07))
+        parts["Neck"].append(core.cylinder("tag", 0.1, 0.035, cpos + Vector((0, -neck_w * 0.6 - 0.08, -0.17)), tag_m, verts=14, rot=(math.pi / 2, 0, 0)))
+    # --- head: rounded skull, brow ridge, cheeks, tapered muzzle with a big readable nose
+    P("Head", "head", core.box("head", (head_w, head_d, head_h), head_c, fur, bevel=min(0.34, head_h * 0.38), cuts=2 if cuts else 0, segments=4))
+    P("Head", "head", core.box("brow", (head_w * 0.78, 0.2, head_h * 0.2), head_c + Vector((0, -head_d / 2 + 0.06, head_h * 0.1)), fur, bevel=0.08))
+    for sd in (-1, 1):
+        P("Head", "muzzle", core.box(f"cheek{sd}", (mz_w * 0.55, mz_l * 0.55, mz_h * 0.75),
+                                     muzzle_c + Vector((sd * mz_w * 0.34, mz_l * 0.12, mz_h * 0.02)), fur, bevel=mz_h * 0.3, segments=3))
+    P("Head", "muzzle", core.box("muzzle", (mz_w, mz_l, mz_h), muzzle_c + Vector((0, 0, mz_h * 0.12)), fur, bevel=min(0.16, mz_h * 0.42),
+                                 segments=3, ytaper=(1.12, 1.05)))
+    parts["Head"].append(core.box("nose", (mz_w * 0.56, 0.2, mz_h * 0.42), muzzle_c + Vector((0, -mz_l / 2 - 0.05, mz_h * 0.34)), nose_m,
+                                  bevel=0.08, segments=3, taper=(1.15, 1.0)))
     parts["Head"].append(core.box("mouth", (mz_w * 0.84, mz_l * 0.8, mz_h * 0.25), muzzle_c + Vector((0, -0.02, -mz_h * 0.3)), mouth_m, bevel=0.04))
     jaw_hinge = muzzle_c + Vector((0, mz_l / 2 - 0.02, -mz_h * 0.3))
-    P("Jaw", "jaw", core.box("jaw", (mz_w * 0.92, mz_l * 0.92, mz_h * 0.34), muzzle_c + Vector((0, -0.02, -mz_h * 0.48)), fur, bevel=0.07))
+    P("Jaw", "jaw", core.box("jaw", (mz_w * 0.9, mz_l * 0.9, mz_h * 0.36), muzzle_c + Vector((0, -0.02, -mz_h * 0.5)), fur, bevel=0.08, segments=3))
     parts["Jaw"].append(core.box("tongue", (mz_w * 0.55, mz_l * 0.7, 0.07), muzzle_c + Vector((0, -0.06, -mz_h * 0.3)), tongue_m, bevel=0.03))
-    # ears
+    # --- breed-specific ears
     et = s["ears"]["type"]
     ew, el, ed = s["ears"]["size"]           # width, length, thickness
+    top = head_c.z + head_h / 2
     for side, bone in ((1, "Ear.L"), (-1, "Ear.R")):
-        ex = side * (head_w / 2 + ed / 2 - 0.02)
-        if et == "flop":        # hang down the side of the head
-            ob = core.box(f"ear{side}", (ed, ew, el), (ex, head_c.y + 0.05, head_c.z + head_h / 2 - el / 2 - 0.02), fur, bevel=min(0.1, ed * 0.45))
-        elif et == "prick":     # upright triangle: wide base, narrow tip, splayed outward
-            ob = core.box(f"ear{side}", (ew, max(ed, 0.14), el), (side * head_w * 0.3, head_c.y + 0.12, head_c.z + head_h / 2 + el / 2 - 0.1), fur,
-                          bevel=0.04, segments=2, taper=(0.2, 0.6), rot=(0, side * 0.3, 0))
-        else:                   # "fold": short, folded forward at the top
-            ob = core.box(f"ear{side}", (ew, ed, el), (side * head_w * 0.36, head_c.y + 0.02, head_c.z + head_h / 2 + 0.02), fur,
-                          bevel=min(0.06, ed * 0.45), rot=(0.9, side * -0.3, 0))
+        if et == "flop":        # long hound/retriever ear: narrow at the skull, wide rounded lobe, hangs just behind the face
+            ob = core.box(f"ear{side}", (ed, ew, el), (side * (head_w / 2 + ed / 2 - 0.03), head_c.y + head_d * 0.08, top - el / 2 + 0.06), fur,
+                          bevel=min(ew, el) * 0.42, segments=5, taper=(1.0, 0.62), rot=(0.08, side * 0.1, 0))
+        elif et == "prick":     # large upright triangle, splayed outward, with an inner-ear face
+            ob = core.ear_pyramid(f"ear{side}", ew, max(ed, 0.16), el, fur,
+                                  (side * head_w * 0.4, head_c.y + head_d * 0.14, top - 0.12), rot=(0.1, side * 0.5, 0))
+        else:                   # "fold" (lab): triangular flap folded forward, hanging against the skull side
+            # flap hangs down the skull side: broad face outward (width along Y), tip pointing down and slightly forward
+            ob = core.ear_pyramid(f"ear{side}", ew, max(ed, 0.12), el, fur,
+                                  (side * (head_w / 2 + 0.09), head_c.y + head_d * 0.05, top + 0.02),
+                                  rot=(math.pi - 0.18, side * 0.12, math.pi / 2))
         P(bone, "ear", ob)
-    # tail: two segments
+    # --- tail: two rounded segments
     tl, tw = s["tail"]["len"], s["tail"]["w"]
     t_ang = math.radians(s["tail"].get("angle", 45))
-    t0 = Vector((0, body_l / 2 - 0.05, body_z + body_h * 0.3))
+    t0 = Vector((0, body_l / 2 - 0.12, body_z + body_h * 0.28))
     t1 = t0 + Vector((0, math.cos(t_ang) * tl / 2, math.sin(t_ang) * tl / 2))
     t2 = t1 + Vector((0, math.cos(t_ang + 0.35) * tl / 2, math.sin(t_ang + 0.35) * tl / 2))
-    P("Tail1", "tail", core.box("tail1", (tw, tw, tl / 2 + 0.1), (t0 + t1) / 2, fur, bevel=tw * 0.4, rot=(-(math.pi / 2 - t_ang), 0, 0)))
-    P("Tail2", "tail_tip", core.box("tail2", (tw * 0.85, tw * 0.85, tl / 2 + 0.06), (t1 + t2) / 2, fur, bevel=tw * 0.4, rot=(-(math.pi / 2 - t_ang - 0.35), 0, 0)))
-    # legs: upper (coat) + lower (sock region) + paw
-    leg_pos = {"Leg.FL": (body_w / 2 - leg_w / 2 + 0.02, chest_y), "Leg.FR": (-(body_w / 2 - leg_w / 2 + 0.02), chest_y),
-               "Leg.BL": (body_w / 2 - leg_w / 2 + 0.02, hip_y), "Leg.BR": (-(body_w / 2 - leg_w / 2 + 0.02), hip_y)}
+    P("Tail1", "tail", core.box("tail1", (tw * 1.15, tw * 1.15, tl / 2 + 0.14), (t0 + t1) / 2, fur, bevel=tw * 0.5, rot=(-(math.pi / 2 - t_ang), 0, 0)))
+    P("Tail2", "tail_tip", core.box("tail2", (tw, tw, tl / 2 + 0.08), (t1 + t2) / 2, fur, bevel=tw * 0.48, taper=(0.7, 0.7),
+                                    rot=(-(math.pi / 2 - t_ang - 0.35), 0, 0)))
+    # --- legs: joints sit under the body (inset), haunch/shoulder masses hide the pivot, tapered lower leg, round paws
+    inset = leg_w * 0.62
+    leg_pos = {"Leg.FL": (body_w / 2 - inset, chest_y + 0.05), "Leg.FR": (-(body_w / 2 - inset), chest_y + 0.05),
+               "Leg.BL": (body_w / 2 - inset, hip_y - 0.1), "Leg.BR": (-(body_w / 2 - inset), hip_y - 0.1)}
     top_z = body_z - body_h * 0.2
     for bone, (lx, ly) in leg_pos.items():
-        up_h = (top_z - 0.0) * 0.55
-        P(bone, "leg", core.box(f"{bone}_up", (leg_w, leg_w * 1.05, up_h + 0.2), (lx, ly, top_z - up_h / 2 + 0.05), fur, bevel=leg_w * 0.3))
+        rear = bone in ("Leg.BL", "Leg.BR")
+        sd = 1 if lx > 0 else -1
+        up_h = top_z * 0.55
+        mass = (leg_w * (1.45 if rear else 1.2), leg_w * (1.9 if rear else 1.35), body_h * (0.85 if rear else 0.7))
+        P(bone, "leg", core.box(f"{bone}_mass", mass, (lx + sd * 0.04, ly + (0.05 if rear else 0), top_z + body_h * 0.12), fur,
+                                bevel=min(mass) * 0.45, segments=4, taper=(0.9, 0.85) if rear else (1.0, 1.0)))
+        P(bone, "leg", core.box(f"{bone}_up", (leg_w * 1.08, leg_w * 1.12, up_h + 0.2), (lx, ly, top_z - up_h / 2 + 0.05), fur,
+                                bevel=leg_w * 0.4, segments=3, taper=(1.12, 1.12)))
         lo_h = top_z - up_h
-        P(bone, "leg_low", core.box(f"{bone}_lo", (leg_w * 0.92, leg_w * 0.95, lo_h + 0.05), (lx, ly, lo_h / 2 + 0.04), fur, bevel=leg_w * 0.28))
-        P(bone, "leg_low", core.box(f"{bone}_paw", (leg_w * 1.05, leg_w * 1.25, 0.16), (lx, ly - 0.06, 0.08), fur, bevel=0.07))
+        P(bone, "leg_low", core.box(f"{bone}_lo", (leg_w * 0.9, leg_w * 0.92, lo_h + 0.08), (lx, ly, lo_h / 2 + 0.07), fur,
+                                    bevel=leg_w * 0.38, segments=3))
+        P(bone, "leg_low", core.box(f"{bone}_paw", (leg_w * 1.18, leg_w * 1.42, 0.2), (lx, ly - leg_w * 0.18, 0.1), fur,
+                                    bevel=0.09, segments=3))
 
     arm = core.armature(s["name"] + "_Rig", [
         ("Root", (0, 0, 0), (0, 0, 0.4), None),
@@ -165,7 +193,8 @@ def build_dog(spec):
         *[(b, (lx, ly, top_z), (lx, ly, 0.0), "Body") for b, (lx, ly) in leg_pos.items()],
     ])
     core.bind(parts, arm)
-    fm = core.material("Face_Dog", tex="face_dog_atlas.png", alpha_tex=True, rough=0.6)
+    fstyle = s.get("face", "dog")
+    fm = core.material(f"Face_{fstyle}", tex=f"face_{fstyle}_atlas.png", alpha_tex=True, rough=0.6)
     fw = head_w * 0.9
     f = core.plane("Face", fw, fw, (head_c.x, head_c.y - head_d / 2 - 0.012, head_c.z + head_h * 0.26), fm)
     f["faceAtlas"] = "dog"
@@ -173,7 +202,8 @@ def build_dog(spec):
     core.attach(f, arm, "Head")
     arm["rig"] = "quadruped_v1"
     arm["breed"] = s["name"]
-    s["_rig_geom"] = dict(leg_h=leg_h, body_z=body_z, body_l=body_l, top_z=top_z)
+    s["_rig_geom"] = dict(leg_h=leg_h, body_z=body_z, body_l=body_l, top_z=top_z, hip_y=hip_y, chest_y=chest_y,
+                          leg_w=leg_w, body_h=body_h)
     return arm
 
 
@@ -206,12 +236,19 @@ def actions_dog(arm, spec):
                     "Head": [(1, (2, 0, 0)), (5, (-2, 0, 0)), (9, (2, 0, 0)), (13, (-2, 0, 0)), (17, (2, 0, 0))],
                     "Tail1": [(1, (0, 0, -15)), (9, (0, 0, 15)), (17, (0, 0, -15))]}, 17)
     # sit: body pitches up around the hips, hips drop, rear legs fold forward, front legs stay vertical
-    A(arm, "sit", {"Body": [(1, (34, 0, 0)), (25, (34, 0, 0))],
-                   "Leg.FL": [(1, (34, 0, 0)), (25, (34, 0, 0))], "Leg.FR": [(1, (34, 0, 0)), (25, (34, 0, 0))],
-                   "Leg.BL": [(1, (-62, 0, 0)), (25, (-62, 0, 0))], "Leg.BR": [(1, (-62, 0, 0)), (25, (-62, 0, 0))],
-                   "Neck": [(1, (34, 0, 0)), (25, (34, 0, 0))], "Head": [(1, (6, 0, 0)), (25, (6, 0, 0))],
+    # sit, solved per breed so the haunches rest on the ground and the front legs are vertical and reach it:
+    #   pitch t: chest rises by L*sin(t) = front leg length; root drops until the rear leg roots sit on the ground.
+    #   (Body +t pitches the legs forward by t in world, so vertical front legs need +t, rear legs fold forward to ~horizontal.)
+    L = g["hip_y"] - g["chest_y"] - 0.15
+    a_off = g["body_z"] - leg
+    t = math.degrees(math.asin(max(0.35, min(0.92, (leg - g["leg_w"] * 0.3) / L))))
+    drop = g["body_z"] - (a_off * math.cos(math.radians(t)) + g["leg_w"] * 0.55)
+    A(arm, "sit", {"Body": [(1, (t, 0, 0)), (25, (t, 0, 0))],
+                   "Leg.FL": [(1, (t, 0, 0)), (25, (t, 0, 0))], "Leg.FR": [(1, (t, 0, 0)), (25, (t, 0, 0))],
+                   "Leg.BL": [(1, (-(92 - t), 0, 0)), (25, (-(92 - t), 0, 0))], "Leg.BR": [(1, (-(92 - t), 0, 0)), (25, (-(92 - t), 0, 0))],
+                   "Neck": [(1, (t * 0.85, 0, 0)), (25, (t * 0.85, 0, 0))], "Head": [(1, (4, 0, 0)), (25, (4, 0, 0))],
                    "Tail1": [(1, (40, 0, 0)), (25, (40, 0, 0))]}, 25,
-      loc_keys={"Root": [(1, (0, -leg * 0.42, 0)), (25, (0, -leg * 0.42, 0))]})
+      loc_keys={"Root": [(1, (0, -drop, 0)), (25, (0, -drop, 0))]})
     # lie: chest and hips down, legs tucked (front forward, rear back), head resting
     A(arm, "lie", {"Leg.FL": [(1, (-82, 0, 0)), (49, (-82, 0, 0))], "Leg.FR": [(1, (-82, 0, 0)), (49, (-82, 0, 0))],
                    "Leg.BL": [(1, (78, 0, 0)), (49, (78, 0, 0))], "Leg.BR": [(1, (78, 0, 0)), (49, (78, 0, 0))],

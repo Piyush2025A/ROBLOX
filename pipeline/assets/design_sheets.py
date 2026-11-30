@@ -35,8 +35,10 @@ CHARS = {
                        ("walk", dict(clip="walk", clipTime=0.25, expression="talk", view=40)),
                        ("cower", dict(clip="cower", clipTime=0.5, expression="scared", view=20))]),
     "baby": dict(title="Newborn", expr="baby",
-                 poses=[("in carrier with puppy (shot 5 angle)", dict(asset="carrier", attach="carrier_baby_puppy", view=20, framing="wide", elevation=55)),
-                        ("carrier, top-down", dict(asset="carrier", attach="carrier_baby_puppy", view=0, framing="wide", elevation=85)),
+                 poses=[("shot 5: puppy lifts head beside baby", dict(asset="carrier", attach="carrier_baby_puppy", view=20, framing="wide", elevation=55,
+                                                              clip="head_lift", clipTime=1.2, expression="puppy")),
+                        ("carrier, top-down (both asleep)", dict(asset="carrier", attach="carrier_baby_puppy", view=0, framing="wide", elevation=85,
+                                                                 clip="lie", clipTime=0.4, expression="sleep")),
                         ("sleep", dict(clip="sleep", clipTime=0.5, expression="sleep", view=30)),
                         ("wiggle", dict(clip="wiggle", clipTime=0.15, expression="laugh", view=30))]),
     "beagle": dict(title="Beagle (window dog)", expr="dog",
@@ -50,6 +52,8 @@ CHARS = {
                                 ("tail wag", dict(clip="wag", clipTime=0.1, expression="happy", view=60)),
                                 ("sit", dict(clip="sit", clipTime=0.5, expression="puppy", view=30))]),
 }
+BUST = {"human": ["neutral", "smile", "shock", "cry"], "baby": ["sleep", "smile", "cry", "shock"],
+        "dog": ["neutral", "happy", "angry", "scared"]}
 BREEDS = ["beagle", "golden_puppy", "golden_adult", "labrador_black", "basset", "chihuahua"]
 
 
@@ -74,6 +78,11 @@ def plan():
                 if clip:
                     p.update(clip=clip, clipTime=t)
                 jobs.append(dict(id=f"{name}_expr_{e}", props=p))
+        if c["expr"]:
+            for e in BUST[c["expr"]]:
+                if name == "golden_puppy" and e == "neutral":
+                    e = "puppy"
+                jobs.append(dict(id=f"{name}_bust_{e}", props=dict(asset=name, view=15, framing="bust", expression=e)))
         for i, (lab, p) in enumerate(c["poses"]):
             props = dict(asset=name, framing="full", lighting="studio", attach="none")
             props.update({k: v for k, v in p.items() if k != "top"})
@@ -106,7 +115,9 @@ def compose(name, c):
     ew = 180
     F, f2 = font(30), font(16)
     expr_ids = sorted(RAW.glob(f"{name}_expr_*.png"))
-    rows_h = 70 + (th + 34) + ((ew + 34) if expr_ids else 0) + (th + 34) + 40
+    bust_ids = sorted(RAW.glob(f"{name}_bust_*.png"))
+    bh = 300
+    rows_h = 70 + (th + 34) + ((ew + 34) if expr_ids else 0) + ((bh + 34) if bust_ids else 0) + (th + 34) + 40
     S = Image.new("RGB", (W, rows_h), (245, 242, 236))
     d = ImageDraw.Draw(S)
     d.text((24, 18), f"{c['title']}  ·  design sheet  ·  rendered in our Three.js engine (360×640 stills)", fill=(30, 30, 40), font=F)
@@ -121,6 +132,13 @@ def compose(name, c):
             S.paste(tile(p.stem, ew, ew, crop_square=True), (i * ew, y + 26))
             d.text((i * ew + 6, y + 4), e, fill=(60, 60, 70), font=f2)
         y += ew + 34
+    if bust_ids:
+        for i, p in enumerate(bust_ids[:4]):
+            e = p.stem.split("_bust_")[1]
+            im = Image.open(p).convert("RGB").crop((0, 40, 360, 40 + bh))    # 1:1 pixels, no scaling
+            S.paste(im, (i * tw, y + 26))
+            d.text((i * tw + 8, y + 4), f"AT 360p · medium shot · 1:1 px · {e}", fill=(60, 60, 70), font=f2)
+        y += bh + 34
     for i, (lab, _) in enumerate(c["poses"]):
         S.paste(tile(f"{name}_pose_{i}", tw, th), (i * tw, y + 26))
         d.text((i * tw + 8, y + 4), f"POSE · {lab}", fill=(60, 60, 70), font=f2)
@@ -145,6 +163,41 @@ def compose_rig():
     S.save(DOCS / "dog_rig.jpg", quality=84, optimize=True)
 
 
+BEFORE = ROOT / "output" / "previews" / "before"
+
+
+def compose_compare(name, ids, title):
+    """Before | after pairs for the same still ids (same camera, same props)."""
+    pairs = [(i, lab) for i, lab in ids if (BEFORE / f"{i}.png").exists() and (RAW / f"{i}.png").exists()]
+    if not pairs:
+        return False
+    tw, th = 270, 480
+    F, f2 = font(28), font(16)
+    S = Image.new("RGB", (len(pairs) * (2 * tw + 16), th + 96), (245, 242, 236))
+    d = ImageDraw.Draw(S)
+    d.text((16, 14), f"{title}: before → after (same camera and settings, rendered in our Three.js engine)", fill=(30, 30, 40), font=F)
+    for k, (i, lab) in enumerate(pairs):
+        x = k * (2 * tw + 16)
+        for j, (src, tag) in enumerate(((BEFORE, "BEFORE"), (RAW, "AFTER"))):
+            im = Image.open(src / f"{i}.png").convert("RGB").resize((tw, th), Image.LANCZOS)
+            S.paste(im, (x + j * tw, 80))
+            d.text((x + j * tw + 6, 58), f"{tag} · {lab}", fill=(150, 40, 40) if j == 0 else (30, 110, 50), font=f2)
+    (DOCS / "compare").mkdir(parents=True, exist_ok=True)
+    S.save(DOCS / "compare" / f"{name}.jpg", quality=84, optimize=True)
+    return True
+
+
+COMPARE = {
+    "mailman": [("mailman_turn_45", "45°"), ("mailman_pose_0", "hands on pram"), ("mailman_pose_2", "lean down")],
+    "dad": [("dad_turn_45", "45°"), ("dad_expr_smile", "face"), ("dad_pose_0", "lift")],
+    "mom": [("mom_turn_45", "45°"), ("mom_expr_smile", "face"), ("mom_turn_180", "back")],
+    "baby": [("baby_pose_0", "carrier (shot 5)"), ("baby_pose_1", "carrier top-down"), ("baby_expr_sleep", "face")],
+    "beagle": [("beagle_turn_45", "45°"), ("beagle_pose_3", "sit"), ("beagle_expr_neutral", "face")],
+    "golden_puppy": [("golden_puppy_turn_45", "45°"), ("golden_puppy_pose_3", "sit"), ("golden_puppy_expr_puppy", "face")],
+    "dog_rig": [(f"rig_{b}_sit", f"{b} sit") for b in ("labrador_black", "basset", "chihuahua")],
+}
+
+
 def main():
     RAW.mkdir(parents=True, exist_ok=True)
     jobs = plan()
@@ -153,6 +206,8 @@ def main():
     for name, c in CHARS.items():
         compose(name, c)
     compose_rig()
+    for name, ids in COMPARE.items():
+        compose_compare(name, ids, CHARS.get(name, {"title": "Dog rig"})["title"])
     print(f"SHEETS_OK {len(jobs)} stills -> {DOCS}")
 
 

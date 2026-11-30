@@ -5,11 +5,12 @@ import { AbsoluteFill, useVideoConfig } from "remotion";
 import { useGlb } from "../lib/GlbModel";
 import { Character } from "../lib/Character";
 import { RenderOnChange } from "../lib/RenderOnChange";
+import { CarrierWithBabyPuppy, MailmanWithPram } from "../lib/Ensembles";
 
 export type PreviewProps = {
   asset: string;                       // GLB name in public/characters/
   view?: number;                       // model yaw in degrees (0 front, 45, 90 side, 180 back)
-  framing?: "full" | "head" | "wide";
+  framing?: "full" | "head" | "bust" | "wide";
   expression?: string;
   clip?: string;
   clipTime?: number;
@@ -56,10 +57,15 @@ export const CharacterPreview: React.FC<PreviewProps> = ({
     const size = frame.box.getSize(new THREE.Vector3());
     const center = frame.box.getCenter(new THREE.Vector3());
     const t = Math.tan(THREE.MathUtils.degToRad(fov / 2));
-    if (framing === "head" && frame.face) {
+    if ((framing === "head" || framing === "bust") && frame.face) {
       const r = asset.includes("puppy") || asset === "baby" ? 0.75 : asset === "mailman" ? 1.6 : 1.05;
-      target = frame.face.clone();
+      target = frame.face.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(view));
       dist = (r * 1.25) / t;
+      if (framing === "bust") {
+        // medium shot as used in the storyboard (waist/chest up): face sits in the upper third
+        dist = (r * 3.4) / t;
+        target.y -= r * 1.1;
+      }
     } else {
       const extra = attach === "pram" ? 1.35 : 1;
       const h = Math.max(size.y, (Math.max(size.x, size.z) * extra) / aspect) * (framing === "wide" ? 1.5 : 1.12);
@@ -115,14 +121,15 @@ export const CharacterPreview: React.FC<PreviewProps> = ({
         </mesh>
         {ready ? (
           <group rotation={[0, yaw, 0]}>
-            {expression === "__raw" ? <primitive object={main.scene} /> : <Character gltf={main} expression={expression} clip={clip} clipTime={clipTime} glow={night ? 1.2 : 1} />}
-            {attach === "pram" ? <Character gltf={pram} position={[0, 0, 4.4]} scale={1.15} wheelAngle={0.4} /> : null}
-            {attach === "carrier_baby_puppy" ? (
-              <group>
-                <Character gltf={baby} expression="sleep" clip="sleep" clipTime={0.5} position={[-0.2, 0.78, 0.85]} rotation={[-Math.PI / 2, 0, 0]} scale={0.68} />
-                <Character gltf={puppy} expression="happy" clip="lie" clipTime={0.4} position={[0.36, 0.52, 0.35]} rotation={[0, -0.35, 0]} scale={0.5} />
-              </group>
-            ) : null}
+            {attach === "pram" ? (
+              <MailmanWithPram mailman={main} pram={pram} clip={clip} clipTime={clipTime} glow={night ? 1.2 : 1} wheelAngle={0.4} />
+            ) : attach === "carrier_baby_puppy" ? (
+              <CarrierWithBabyPuppy carrier={carrier} baby={baby} puppy={puppy} puppyClip={clip ?? "lie"} puppyTime={clipTime}
+                puppyExpr={expression} />
+            ) : (
+              <Character gltf={main} expression={expression} clip={clip} clipTime={clipTime} glow={night ? 1.2 : 1}
+                groundSnap={asset !== "pram" && asset !== "carrier"} />
+            )}
           </group>
         ) : null}
       </ThreeCanvas>

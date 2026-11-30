@@ -1,6 +1,8 @@
 {"name": "mom", "build": "human", "role": "New mother (shot 4: waves to neighbours)",
- "skin": [0.96, 0.78, 0.64],
+ "skin": [0.96, 0.79, 0.66], "face": "mom",
+ "body": {"torso_w": 1.86, "torso_d": 0.94, "arm_w": 0.84, "leg_w": 0.88, "leg_h": 1.95},
  "top": {"tex": "knit_mustard.png", "inner": "cotton_white.png", "open": true},
  "bottom": {"tex": "denim_dark.png"},
  "shoes": {"color": [0.94, 0.94, 0.92]},
- "hair": {"style": "bun", "tex": "hair_auburn.png", "seed": 5}}
+ "hair": {"style": "long_curtain", "tex": "hair_smooth_auburn.png", "seed": 5},
+ "accessories": ["earrings"]}

@@ -34,8 +34,8 @@ def build_pram():
         for y in (-0.9, 0.9):
             objs.append(core.torus(f"spring{s}{y}", 0.32, 0.05, Vector((s * 0.7, y, 1.25)), chrome, rot=(0, math.pi / 2, 0), arc=0.75))
         objs.append(core.box(f"rail{s}", (0.08, 2.6, 0.08), Vector((s * 0.7, 0, 0.95)), chrome, bevel=0.03))
-        objs.append(core.box(f"handle_rod{s}", (0.08, 0.08, 2.1), Vector((s * 0.62, 1.75, 2.55)), chrome, bevel=0.03, rot=(0.62, 0, 0)))
-    objs.append(core.cylinder("handle_bar", 0.11, 1.5, Vector((0, 2.35, 3.42)), cream, rot=(0, math.pi / 2, 0)))
+        objs.append(core.box(f"handle_rod{s}", (0.12, 0.12, 1.5), Vector((s * 0.66, 1.62, 2.72)), chrome, bevel=0.04, rot=(0.55, 0, 0)))
+    objs.append(core.cylinder("handle_bar", 0.15, 1.6, Vector((0, 2.0, 3.32)), cream, rot=(0, math.pi / 2, 0), bevel=0.03))
     for y in (-0.95, 0.95):
         objs.append(core.cylinder(f"axle{y}", 0.05, 1.9, Vector((0, y, 0.7 if y > 0 else 0.6)), chrome, rot=(0, math.pi / 2, 0)))
     body = _join(objs, "Pram")
@@ -54,7 +54,9 @@ def build_pram():
     for wo in wheels:
         wo.parent = body
     body["prop"] = "pram_v1"
-    body["handle_height"] = 3.42
+    body["handle_height"] = 3.32
+    import json as _json
+    body["handle"] = _json.dumps([0.0, 3.32, -2.0])   # handle-bar centre, Three.js coords (x, y-up, z-forward)
     return body
 
 
@@ -69,10 +71,11 @@ def build_carrier():
     objs.append(core.box("wall_front", (1.5, 0.14, 0.55), (0, -1.1, 0.45), shell, bevel=0.06))
     objs.append(core.box("pad", (1.28, 2.05, 0.18), (0, 0, 0.42), pad, bevel=0.08))
     objs.append(core.box("pad_back", (1.28, 0.2, 0.7), (0, 0.95, 0.75), pad, bevel=0.08, rot=(-0.25, 0, 0)))
-    can = core.torus("canopy", 0.66, 0.06, (0, 0.6, 0.95), canopy, rot=(0, math.pi / 2, 0), arc=0.5, minor=8)
+    can = core.torus("canopy", 0.6, 0.06, (0, 1.0, 0.95), canopy, rot=(0, math.pi / 2, 0), arc=0.5, minor=8)
     objs.append(can)
-    objs.append(core.box("canopy_fabric", (1.4, 0.7, 0.08), (0, 0.75, 1.62), canopy, bevel=0.03, rot=(0.25, 0, 0)))
-    objs.append(core.torus("handle", 0.95, 0.07, (0, 0, 0.95), shell, rot=(0, math.pi / 2, 0), arc=0.5, minor=10))
+    objs.append(core.box("canopy_fabric", (1.34, 0.5, 0.08), (0, 1.05, 1.53), canopy, bevel=0.03, rot=(0.45, 0, 0)))
+    objs.append(core.box("canopy_back", (1.34, 0.08, 0.6), (0, 1.25, 1.2), canopy, bevel=0.03))
+    objs.append(core.torus("handle", 0.6, 0.07, (0, 0.62, 0.95), shell, rot=(0, math.pi / 2, 0), arc=0.5, minor=10))
     body = _join(objs, "Carrier")
     body["prop"] = "carrier_v1"
     return body

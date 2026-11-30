@@ -13,14 +13,15 @@ from . import core
 HUMAN_BONES = ["Root", "Torso", "Head", "Arm.L", "Arm.R", "Leg.L", "Leg.R"]
 
 
-def dims(p):
-    """Body dimensions from a proportion preset."""
+def dims(p, over=None):
+    """Body dimensions from a proportion preset, with per-character overrides (individual builds)."""
     d = {
         "adult": dict(leg_h=2.0, leg_w=0.95, torso_h=2.0, torso_w=2.0, torso_d=1.0, arm_w=0.92, arm_h=2.0,
                       head=(1.3, 1.2, 1.22), neck=0.08),
         "mailman": dict(leg_h=4.6, leg_w=0.78, torso_h=3.1, torso_w=1.6, torso_d=0.9, arm_w=0.66, arm_h=4.1,
                         head=None, neck=0.25),
     }[p]
+    d = dict(d, **(over or {}))
     d["hip_z"] = d["leg_h"]
     d["shoulder_z"] = d["leg_h"] + d["torso_h"]
     d["arm_x"] = d["torso_w"] / 2 + d["arm_w"] / 2 + 0.03
@@ -42,43 +43,62 @@ def rig(name, d, head_h):
 
 
 def _hair(spec, d, head_c, head_s, parts):
-    """Mesh-clump hair: seeded bevelled slabs layered over the head."""
+    """Sculpted hair: a thick cap that hugs the head (face window cut out) + bent, tapered locks.
+    Styles: side_part (short, swept fringe), long_curtain (long with curtain bangs), crop (short textured)."""
     style, tex = spec["style"], spec["tex"]
-    m = core.material("Hair_" + tex, tex=tex, rough=0.7, color=(1, 1, 1))
+    m = core.material("Hair_" + tex, tex=tex, rough=0.42, color=(1, 1, 1))
     rnd = random.Random(spec.get("seed", 7))
-    hx, hy, hz = head_s
+    hx, hy, hh = head_s
     cx, cy, cz = head_c
-    top = cz + hz / 2
-    # skull cap
-    parts.append(core.box("hair_cap", (hx + 0.12, hy + 0.12, 0.42), (cx, cy + 0.02, top - 0.08), m, bevel=0.2))
-    parts.append(core.box("hair_back", (hx + 0.1, 0.22, hz * 0.75), (cx, cy + hy / 2 + 0.02, cz + 0.12), m, bevel=0.1))
-    for side in (-1, 1):
-        parts.append(core.box(f"hair_side{side}", (0.16, hy * 0.8, hz * 0.55), (cx + side * (hx / 2 + 0.03), cy + 0.08, cz + 0.22), m, bevel=0.07))
-    n = {"short_messy": 14, "bun": 8}[style]
-    for i in range(n):
-        a = rnd.uniform(-math.pi, math.pi)
-        r = rnd.uniform(0.15, 0.55)
-        sx = rnd.uniform(0.35, 0.6)
-        parts.append(core.box(f"clump{i}", (sx, rnd.uniform(0.35, 0.6), rnd.uniform(0.18, 0.3)),
-                              (cx + math.cos(a) * r * hx * 0.8, cy + math.sin(a) * r * hy * 0.8 + 0.05, top + rnd.uniform(0.05, 0.16)),
-                              m, bevel=0.08, rot=(rnd.uniform(-0.35, 0.35), rnd.uniform(-0.35, 0.35), a)))
-    if style == "short_messy":
-        # fringe: 4 angled clumps over the forehead
-        for i, x in enumerate((-0.42, -0.14, 0.14, 0.42)):
-            parts.append(core.box(f"fringe{i}", (0.34, 0.2, 0.42), (cx + x * hx / 1.1, cy - hy / 2 - 0.03, top - 0.18 - 0.05 * (i % 2)),
-                                  m, bevel=0.07, rot=(0.25, rnd.uniform(-0.25, 0.25), rnd.uniform(-0.3, 0.3))))
-    if style == "bun":
-        parts.append(core.sphere("bun", 0.36, (cx, cy + hy / 2 - 0.05, top + 0.2), m, scale=(1, 1, 0.85)))
-        for i, x in enumerate((-0.38, 0.32)):
-            parts.append(core.box(f"bang{i}", (0.42, 0.16, 0.5), (cx + x * hx / 1.2, cy - hy / 2 - 0.02, top - 0.24),
-                                  m, bevel=0.07, rot=(0.15, 0, 0.5 if x < 0 else -0.45)))
-        for side in (-1, 1):  # loose strands by the ears
-            parts.append(core.box(f"strand{side}", (0.14, 0.18, 0.75), (cx + side * (hx / 2 + 0.02), cy - 0.25, cz - 0.05), m, bevel=0.06))
+    top = cz + hh / 2
+    brow = 0.16 * hh                   # hairline height above head centre (local z)
+    ear = -0.18 * hh                   # how low the sides/back come
+    radii = (hx / 2 + 0.11, hy / 2 + 0.11, hh / 2 + 0.13)
+    back_low = -0.42 * hh if style == "long_curtain" else ear
+
+    def keep(x, y, z):
+        if y < -0.25 * hy:                      # front: only above the hairline
+            return z > brow
+        if y < 0.15 * hy:                       # sides: down to ear level (sideburns)
+            return z > ear
+        return z > back_low                     # back
+    parts.append(core.shell("hair_cap", (cx, cy + 0.03, cz + 0.07), radii, m, power=3.0, keep=keep, thickness=0.1))
+    L = core.lock
+    if style == "side_part":
+        # crown volume + fringe swept from a part on the character's right (-X) across the forehead
+        parts.append(core.shell("hair_crown", (cx + 0.06, cy - 0.05, cz + 0.2), (hx / 2 + 0.06, hy / 2 + 0.02, hh / 2 + 0.06), m,
+                                power=2.4, keep=lambda x, y, z: z > 0.25 * hh, thickness=0.12))
+        # swept fringe kept above the brow line (long locks cast streaky shadows across the face)
+        for i, (x0, ln, w) in enumerate([(-0.32, 0.7, 0.5), (-0.12, 0.66, 0.46), (0.08, 0.6, 0.42), (0.28, 0.48, 0.36)]):
+            parts.append(L(f"fringe{i}", (cx + x0, cy - hy / 2 + 0.22, top + 0.16), (0.75, -0.6, -0.1), ln, w, 0.17, m,
+                           taper=0.45, curl=(0.35, -0.5), segs=6))
+        for sd in (-1, 1):     # tidy sides tucked toward the back
+            parts.append(L(f"side{sd}", (cx + sd * (hx / 2 + 0.05), cy - 0.15, cz + 0.42), (0, 0.6, -0.4), 0.6, 0.32, 0.16, m,
+                           taper=0.4, curl=(0, -0.3)))
+    elif style == "crop":
+        for i in range(10):
+            a = i / 10 * 2 * math.pi
+            parts.append(L(f"tuft{i}", (cx + math.cos(a) * 0.35, cy + math.sin(a) * 0.32, top + 0.1),
+                           (math.cos(a) * 0.4, math.sin(a) * 0.4 - 0.2, 0.6), 0.32, 0.3, 0.14, m, taper=0.2, curl=(0, -1.2)))
+    elif style == "long_curtain":
+        # crown volume, curtain bangs from a centre part, long locks down the back and in front of the shoulders
+        parts.append(core.shell("hair_crown", (cx, cy + 0.02, cz + 0.16), (hx / 2 + 0.07, hy / 2 + 0.05, hh / 2 + 0.06), m,
+                                power=2.4, keep=lambda x, y, z: z > 0.2 * hh, thickness=0.12))
+        for sd in (-1, 1):
+            parts.append(L(f"bang{sd}", (cx + sd * 0.08, cy - hy / 2 + 0.05, top + 0.1), (sd * 0.95, -0.3, -0.35), 0.72, 0.46, 0.15, m,
+                           taper=0.5, curl=(sd * 0.45, -0.9), segs=7))
+            for k, (dy, ln) in enumerate([(-0.15, 2.2), (0.2, 2.0)]):     # side curtains falling past the cheeks
+                parts.append(L(f"curtain{sd}{k}", (cx + sd * (hx / 2 + 0.06), cy + dy, cz + 0.35), (sd * 0.12, -0.05, -1), ln,
+                               0.4, 0.2, m, taper=0.35, curl=(sd * 0.25, 0.15), segs=8, twist=sd * 0.3))
+        for i in range(7):     # back sheet of long locks
+            x = (i - 3) / 3 * (hx / 2 + 0.02)
+            parts.append(L(f"back{i}", (cx + x, cy + hy / 2 + 0.06, cz + 0.45), (x * 0.08, 0.15, -1), 2.25 + rnd.uniform(-0.15, 0.15),
+                           0.46, 0.22, m, taper=0.4, curl=(rnd.uniform(-0.15, 0.15), 0.25), segs=8, twist=rnd.uniform(-0.3, 0.3)))
 
 
 def build_human(spec):
     """spec: name, skin, top{tex, inner, open, collar}, bottom{tex}, shoes{color}, hair{style,tex}."""
-    d = dims("adult")
+    d = dims("adult", spec.get("body"))
     skin = core.material("Skin_" + spec["name"], color=tuple(spec["skin"]), rough=0.65)
     top = core.material("Top_" + spec["name"], tex=spec["top"]["tex"], rough=0.9)
     inner = core.material("Inner_" + spec["name"], tex=spec["top"].get("inner", "cotton_white.png"), rough=0.9)
@@ -129,17 +149,40 @@ def build_human(spec):
         L.append(core.box(f"pant{side}", (lw, lw, hz - 0.3), (lx, 0, 0.3 + (hz - 0.3) / 2), bottom, bevel=0.1))
         L.append(core.box(f"shoe{side}", (lw + 0.06, lw + 0.3, 0.4), (lx, -0.13, 0.2), shoe, bevel=0.14))
         L.append(core.box(f"sole{side}", (lw + 0.08, lw + 0.32, 0.1), (lx, -0.13, 0.05), sole, bevel=0.04))
+    for acc in spec.get("accessories", []):
+        if acc == "earrings":
+            gold = core.material("Gold", color=(0.92, 0.72, 0.3), metal=1.0, rough=0.25)
+            for sd in (-1, 1):
+                H.append(core.torus(f"earring{sd}", 0.11, 0.025, (sd * (hx / 2 + 0.06), 0.05, head_c[2] - 0.3), gold, rot=(0, math.pi / 2, 0), minor=8))
+        if acc == "watch":
+            band = core.material("WatchBand", color=(0.12, 0.12, 0.13), rough=0.5)
+            face = core.material("WatchFace", color=(0.85, 0.86, 0.88), metal=0.8, rough=0.2)
+            ax = d["arm_x"]
+            wz = sz - d["arm_h"] * 0.78 + 0.02
+            parts["Arm.L"].append(core.box("watch_band", (d["arm_w"] * 0.92, d["arm_w"] * 0.92, 0.14), (ax, 0, wz - 0.1), band, bevel=0.04))
+            parts["Arm.L"].append(core.box("watch_face", (0.08, 0.26, 0.22), (ax + d["arm_w"] * 0.47, 0, wz - 0.1), face, bevel=0.03))
     if spec.get("belt"):
         T.append(core.box("belt", (tw + 0.12, td + 0.12, 0.16), (0, 0, hz + 0.12),
                           core.material("Belt", tex="leather_brown.png", rough=0.5), bevel=0.05))
-    return _finish(spec["name"], d, parts, hh, head_c, (hx, hy, hh), face=True)
+    arm = _finish(spec["name"], d, parts, hh, head_c, (hx, hy, hh), face=spec.get("face", "kid"))
+    _attach_points(arm, d, grip=0.28)
+    return arm
 
 
-def _finish(name, d, parts, head_h, head_c, head_s, face=True, face_size=None):
+def _attach_points(arm, d, grip):
+    """Hand grip points (rest pose, Three.js coords: x, y-up, z-forward) for prop contact in the engine."""
+    import json as _json
+    sz = d["shoulder_z"]
+    hz = sz - d["arm_h"] + grip
+    arm["attach"] = _json.dumps({"Hand.L": {"bone": "Arm.L", "pos": [d["arm_x"], hz, 0.0]},
+                                 "Hand.R": {"bone": "Arm.R", "pos": [-d["arm_x"], hz, 0.0]}})
+
+
+def _finish(name, d, parts, head_h, head_c, head_s, face="kid", face_size=None):
     arm = rig(name, d, head_h)
     core.bind(parts, arm)
     if face:
-        fm = core.material("Face_Human", tex="face_human_atlas.png", alpha_tex=True, rough=0.6)
+        fm = core.material(f"Face_{face}", tex=f"face_human_{face}_atlas.png", alpha_tex=True, rough=0.6)
         fw = face_size or head_s[0] * 0.86
         f = core.plane("Face", fw, fw, (head_c[0], head_c[1] - head_s[1] / 2 - 0.012, head_c[2] - 0.05), fm)
         f["faceAtlas"] = "human"
@@ -196,7 +239,8 @@ def build_mailman(spec):
         L.append(core.box(f"trouser{side}", (lw, lw, hz - 0.55), (lx, 0, 0.55 + (hz - 0.55) / 2), uni, bevel=0.08))
         L.append(core.box(f"stripe{side}", (0.06, 0.12, hz - 0.7), (lx + side * lw / 2, 0, 0.6 + (hz - 0.7) / 2), trim, bevel=0.01))
         L.append(core.box(f"boot{side}", (lw + 0.1, lw + 0.4, 0.6), (lx, -0.16, 0.3), boot, bevel=0.14))
-    arm = _finish("Mailman", d, parts, 1.9, None, None, face=False)
+    arm = _finish("Mailman", d, parts, 1.9, None, None, face=None)
+    _attach_points(arm, d, grip=0.3)
     # globe: separate emissive object so the engine can add a halo + flicker it
     gm = core.material("Globe_Glow", tex="globe_frosted.png", emission=(1.0, 0.93, 0.78), emit=3.0, rough=0.3)
     g = core.sphere("Globe_Glow", 0.82, (0, 0, sz + 1.2), gm, scale=(1, 1, 1.12), seg=32, rings=20)
@@ -222,7 +266,7 @@ def build_baby(spec):
                                      ("Torso", (0, 0, 0.0), (0, 0, 1.45), "Root"),
                                      ("Head", (0, 0, 1.45), (0, 0, 2.3), "Torso")])
     core.bind(parts, arm)
-    fm = core.material("Face_Human", tex="face_human_atlas.png", alpha_tex=True, rough=0.6)
+    fm = core.material("Face_baby", tex="face_human_baby_atlas.png", alpha_tex=True, rough=0.6)
     f = core.plane("Face", 0.62, 0.62, (0, hc[1] - 0.39 - 0.012, hc[2] - 0.04), fm)
     f["faceAtlas"] = "human"
     f["atlasGrid"] = 4
@@ -232,7 +276,8 @@ def build_baby(spec):
 
 
 # ---------------------------------------------------------------- action library (degrees, bone-local XYZ)
-# Limb bones point down; +X rotation swings the limb BACKWARD, -X FORWARD (verified in previews).
+# Limb bones point down: +X swings the limb BACKWARD, -X FORWARD. Torso/Head point up: +X tips FORWARD.
+# Both verified by test renders (docs/characters/README.md).
 
 def actions_humanoid(arm, kind="adult"):
     A = core.action
@@ -245,38 +290,40 @@ def actions_humanoid(arm, kind="adult"):
                     "Leg.R": [(1, (swing, 0, 0)), (13, (-swing, 0, 0)), (25, (swing, 0, 0))],
                     "Arm.L": [(1, (arm_sw, 0, 2)), (13, (-arm_sw, 0, 2)), (25, (arm_sw, 0, 2))],
                     "Arm.R": [(1, (-arm_sw, 0, -2)), (13, (arm_sw, 0, -2)), (25, (-arm_sw, 0, -2))],
-                    "Torso": [(1, (-2, 0, 3)), (13, (-2, 0, -3)), (25, (-2, 0, 3))]}, 25,
+                    "Torso": [(1, (2, 0, 3)), (13, (2, 0, -3)), (25, (2, 0, 3))]}, 25,
       loc_keys={"Root": [(1, (0, 0, 0)), (7, (0, 0.06, 0)), (13, (0, 0, 0)), (19, (0, 0.06, 0)), (25, (0, 0, 0))]})
     if kind == "mailman":
-        # slow, stiff push: arms locked forward on the pram handle, short strides
-        A(arm, "push", {"Leg.L": [(1, (-14, 0, 0)), (25, (14, 0, 0)), (49, (-14, 0, 0))],
-                        "Leg.R": [(1, (14, 0, 0)), (25, (-14, 0, 0)), (49, (14, 0, 0))],
-                        "Arm.L": [(1, (-24, 0, -6)), (25, (-22, 0, -6)), (49, (-24, 0, -6))],
-                        "Arm.R": [(1, (-24, 0, 6)), (25, (-22, 0, 6)), (49, (-24, 0, 6))],
-                        "Torso": [(1, (-6, 0, 0)), (25, (-7, 0, 0)), (49, (-6, 0, 0))],
-                        "Head": [(1, (8, 0, 0)), (25, (10, 0, 2)), (49, (8, 0, 0))]}, 49)
-        A(arm, "stand_pram", {"Arm.L": [(1, (-22, 0, -6)), (49, (-21, 0, -6))], "Arm.R": [(1, (-6, 0, 4)), (49, (-5, 0, 4))],
-                              "Head": [(1, (6, 0, -4)), (25, (8, 0, 4)), (49, (6, 0, -4))],
-                              "Torso": [(1, (-3, 0, 0)), (49, (-3, 0, 0))]}, 49)
-        A(arm, "lean_down", {"Torso": [(1, (0, 0, 0)), (24, (-38, 0, 0)), (36, (-40, 0, 0))],
-                             "Head": [(1, (0, 0, 0)), (24, (-15, 0, 0)), (36, (-18, 0, 0))],
-                             "Arm.L": [(1, (0, 0, 2)), (24, (-20, 0, 4)), (36, (-22, 0, 4))],
-                             "Arm.R": [(1, (0, 0, -2)), (24, (-20, 0, -4)), (36, (-22, 0, -4))]}, 36)
+        # Sign convention (verified by render): Torso/Head +X tips FORWARD; limbs -X swing FORWARD.
+        # Arms reach forward ~34 deg so both gloves rest on the pram handle (engine aligns the pram to Hand.L/R).
+        grip = {"Arm.L": [(1, (-34, 0, -3)), (25, (-33, 0, -3)), (49, (-34, 0, -3))],
+                "Arm.R": [(1, (-34, 0, 3)), (25, (-33, 0, 3)), (49, (-34, 0, 3))]}
+        A(arm, "push", {**grip, "Leg.L": [(1, (-12, 0, 0)), (25, (12, 0, 0)), (49, (-12, 0, 0))],
+                        "Leg.R": [(1, (12, 0, 0)), (25, (-12, 0, 0)), (49, (12, 0, 0))],
+                        "Torso": [(1, (7, 0, 0)), (25, (8, 0, 0)), (49, (7, 0, 0))],
+                        "Head": [(1, (10, 0, 0)), (25, (12, 0, 3)), (49, (10, 0, 0))]}, 49)
+        A(arm, "stand_pram", {**grip, "Torso": [(1, (5, 0, 0)), (49, (5, 0, 0))],
+                              "Head": [(1, (8, 0, -5)), (25, (10, 0, 5)), (49, (8, 0, -5))]}, 49)
+        # bow forward from the hips toward something low; arms reach forward-down, globe looks down
+        A(arm, "lean_down", {"Torso": [(1, (0, 0, 0)), (24, (36, 0, 0)), (36, (38, 0, 0))],
+                             "Head": [(1, (0, 0, 0)), (24, (16, 0, 0)), (36, (18, 0, 0))],
+                             "Arm.L": [(1, (0, 0, 2)), (24, (-60, 0, -4)), (36, (-62, 0, -4))],
+                             "Arm.R": [(1, (0, 0, -2)), (24, (-60, 0, 4)), (36, (-62, 0, 4))],
+                             "Leg.L": [(1, (0, 0, 0)), (36, (6, 0, 0))], "Leg.R": [(1, (0, 0, 0)), (36, (6, 0, 0))]}, 36)
         return
     A(arm, "wave", {"Arm.R": [(1, (0, 0, -150)), (7, (0, 0, -165)), (13, (0, 0, -140)), (19, (0, 0, -165)), (25, (0, 0, -150))],
                     "Head": [(1, (0, 0, -6)), (25, (0, 0, -6))], "Torso": [(1, (0, 0, -2)), (25, (0, 0, -2))]}, 25)
     A(arm, "carry", {"Arm.L": [(1, (-72, 0, -8)), (25, (-70, 0, -8))], "Arm.R": [(1, (-72, 0, 8)), (25, (-70, 0, 8))],
-                     "Torso": [(1, (3, 0, 0)), (25, (3, 0, 0))], "Head": [(1, (-12, 0, 0)), (25, (-10, 0, 0))]}, 25)
+                     "Torso": [(1, (-3, 0, 0)), (25, (-3, 0, 0))], "Head": [(1, (12, 0, 0)), (25, (10, 0, 0))]}, 25)
     A(arm, "lift", {"Arm.L": [(1, (-20, 0, -6)), (18, (-75, 0, -8)), (36, (-72, 0, -8))],
                     "Arm.R": [(1, (-20, 0, 6)), (18, (-75, 0, 8)), (36, (-72, 0, 8))],
-                    "Torso": [(1, (-22, 0, 0)), (18, (-6, 0, 0)), (36, (3, 0, 0))],
-                    "Head": [(1, (-15, 0, 0)), (36, (-10, 0, 0))]}, 36)
+                    "Torso": [(1, (24, 0, 0)), (18, (8, 0, 0)), (36, (-3, 0, 0))],
+                    "Head": [(1, (18, 0, 0)), (36, (10, 0, 0))]}, 36)
     A(arm, "cheer", {"Arm.L": [(1, (0, 0, 160)), (7, (0, 0, 172)), (13, (0, 0, 160))],
                      "Arm.R": [(1, (0, 0, -160)), (7, (0, 0, -172)), (13, (0, 0, -160))],
-                     "Head": [(1, (8, 0, 0)), (13, (8, 0, 0))]}, 13,
+                     "Head": [(1, (-10, 0, 0)), (13, (-10, 0, 0))]}, 13,
       loc_keys={"Root": [(1, (0, 0, 0)), (7, (0, 0.3, 0)), (13, (0, 0, 0))]})
     A(arm, "cower", {"Arm.L": [(1, (-120, 0, -35)), (25, (-118, 0, -32))], "Arm.R": [(1, (-120, 0, 35)), (25, (-118, 0, 32))],
-                     "Torso": [(1, (12, 0, 0)), (25, (12, 0, 0))], "Head": [(1, (-10, 0, 0)), (25, (-10, 0, 0))],
+                     "Torso": [(1, (12, 0, 0)), (25, (12, 0, 0))], "Head": [(1, (8, 0, 0)), (25, (8, 0, 0))],
                      "Leg.L": [(1, (-10, 0, 0)), (25, (-10, 0, 0))]}, 25)
     A(arm, "point", {"Arm.R": [(1, (-90, 0, 0)), (25, (-88, 0, 0))], "Head": [(1, (0, 0, -10)), (25, (0, 0, -10))]}, 25)
 

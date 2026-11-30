@@ -106,7 +106,7 @@ def _world_uv(bm, density):
 
 
 def box(name, size, loc=(0, 0, 0), mat=None, bevel=0.1, segments=3, cuts=0, rot=(0, 0, 0), uv_density=0.5,
-        taper=None):
+        taper=None, ytaper=None):
     """Rounded box. `taper` = (top_scale_x, top_scale_y) narrows the +Z end (for limbs/torsos)."""
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
@@ -120,6 +120,12 @@ def box(name, size, loc=(0, 0, 0), mat=None, bevel=0.1, segments=3, cuts=0, rot=
             t = (v.co.z + hz) / size[2]
             v.co.x *= 1 + (taper[0] - 1) * t
             v.co.y *= 1 + (taper[1] - 1) * t
+    if ytaper:   # scale X/Z at the +Y end (e.g. dog hips narrower than chest)
+        hy = size[1] / 2
+        for v in bm.verts:
+            t = (v.co.y + hy) / size[1]
+            v.co.x *= 1 + (ytaper[0] - 1) * t
+            v.co.z *= 1 + (ytaper[1] - 1) * t
     if bevel > 0:
         bevel = min(bevel, min(size) * 0.45)
         bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=segments, affect="EDGES", profile=0.5,
@@ -375,3 +381,91 @@ def export_glb(path, extras=None):
         export_frame_range=False, export_optimize_animation_size=True, export_reset_pose_bones=True,
     )
     print(f"GLB_OK {path} {os.path.getsize(path)} bytes")
+
+
+# ---------------------------------------------------------------- sculpted shapes (hair, ears)
+
+def _finish_mesh(name, bm, mat, loc=(0, 0, 0), rot=(0, 0, 0), smooth_angle=50, uv_density=0.8):
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    _world_uv(bm, uv_density)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location, ob.rotation_euler = loc, rot
+    if mat:
+        me.materials.append(mat)
+    _autosmooth(ob, smooth_angle)
+    return ob
+
+
+def shell(name, centre, radii, mat, power=3.2, keep=None, thickness=0.08, seg=40, rings=28):
+    """Superellipsoid shell (rounded-box-like) used as a hair cap that hugs a bevelled box head.
+    keep(x, y, z) -> bool decides which faces stay (in local coords relative to centre); a solidify gives
+    the shell real thickness so silhouettes read as sculpted hair."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0)
+    e = 2.0 / power
+    for v in bm.verts:
+        n = v.co.normalized()
+        v.co = Vector(tuple(math.copysign(abs(c) ** e, c) * r for c, r in zip(n, radii)))
+    if keep:
+        dead = [f for f in bm.faces if not keep(*f.calc_center_median())]
+        bmesh.ops.delete(bm, geom=dead, context="FACES")
+    if thickness:
+        res = bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=thickness)
+    return _finish_mesh(name, bm, mat, loc=centre)
+
+
+def lock(name, root, direction, length, width, depth, mat, taper=0.25, curl=(0.0, 0.0), segs=6, twist=0.0):
+    """A hair lock: rounded, tapered slab bent along its length.
+    root: start point; direction: unit-ish vector of the first segment; curl: (dx_per_len, dz_per_len)
+    bend added along the lock; returns an object in world space."""
+    bm = bmesh.new()
+    d0 = Vector(direction).normalized()
+    side = d0.cross(Vector((0, 0, 1)))
+    if side.length < 1e-3:
+        side = Vector((1, 0, 0))
+    side.normalize()
+    up = side.cross(d0).normalized()
+    rings = []
+    p = Vector(root)
+    d = d0.copy()
+    for i in range(segs + 1):
+        t = i / segs
+        w = width * (1 - (1 - taper) * t ** 1.4)
+        h = depth * (1 - (1 - taper) * t)
+        a = twist * t
+        sx = side * math.cos(a) + up * math.sin(a)
+        ux = up * math.cos(a) - side * math.sin(a)
+        ring = [bm.verts.new(p + sx * (w / 2) * cx + ux * (h / 2) * cy)
+                for cx, cy in ((-1, -0.6), (-0.6, -1), (0.6, -1), (1, -0.6), (1, 0.6), (0.6, 1), (-0.6, 1), (-1, 0.6))]
+        rings.append(ring)
+        d = (d + Vector((curl[0], 0, curl[1])) / segs * 1.0).normalized()
+        p = p + d * (length / segs)
+    for a, b in zip(rings, rings[1:]):
+        for j in range(8):
+            bm.faces.new((a[j], a[(j + 1) % 8], b[(j + 1) % 8], b[j]))
+    bm.faces.new(rings[0][::-1])
+    tip = bm.verts.new(p)
+    for j in range(8):
+        bm.faces.new((rings[-1][j], rings[-1][(j + 1) % 8], tip))
+    return _finish_mesh(name, bm, mat, smooth_angle=70)
+
+
+def ear_pyramid(name, base_w, base_d, height, mat, loc, rot=(0, 0, 0), tip_round=0.04):
+    """Upright triangular ear (prick ears): flattened pyramid with a softened tip and inner face."""
+    bm = bmesh.new()
+    hw, hd = base_w / 2, base_d / 2
+    b = [bm.verts.new(v) for v in ((-hw, -hd, 0), (hw, -hd, 0), (hw, hd, 0), (-hw, hd, 0))]
+    t = [bm.verts.new((-tip_round, -hd * 0.3, height)), bm.verts.new((tip_round, -hd * 0.3, height)),
+         bm.verts.new((tip_round, hd * 0.3, height * 0.97)), bm.verts.new((-tip_round, hd * 0.3, height * 0.97))]
+    bm.faces.new(b[::-1])
+    for i in range(4):
+        bm.faces.new((b[i], b[(i + 1) % 4], t[(i + 1) % 4], t[i]))
+    bm.faces.new(t)
+    bmesh.ops.bevel(bm, geom=bm.edges[:], offset=min(hd * 0.4, 0.04), segments=2, affect="EDGES", clamp_overlap=True)
+    return _finish_mesh(name, bm, mat, loc=loc, rot=rot, smooth_angle=35)

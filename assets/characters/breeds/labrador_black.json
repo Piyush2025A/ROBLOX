@@ -1,6 +1,50 @@
-{"name": "labrador_black", "role": "RIG TEST + aerial window dogs / later the Hendersons' dog",
- "body": [1.15, 2.35, 1.15], "legs": {"h": 1.25, "w": 0.42},
- "neck": {"len": 0.5, "w": 0.72, "angle": 32}, "head": [1.0, 1.02, 0.92], "muzzle": [0.72, 0.56, 0.48],
- "ears": {"type": "fold", "size": [0.4, 0.12, 0.45]}, "tail": {"len": 1.15, "w": 0.22, "angle": 25},
- "pattern": "solid", "colors": {"base": "#262322", "nose": "#141010"},
- "collar": "#d8a12a", "tag": true}
+{
+ "name": "labrador_black",
+ "role": "RIG TEST + aerial window dogs / later the Hendersons' dog",
+ "body": [
+  1.15,
+  2.35,
+  1.15
+ ],
+ "legs": {
+  "h": 1.25,
+  "w": 0.42
+ },
+ "neck": {
+  "len": 0.5,
+  "w": 0.72,
+  "angle": 32
+ },
+ "head": [
+  1.0,
+  1.02,
+  0.92
+ ],
+ "muzzle": [
+  0.72,
+  0.56,
+  0.48
+ ],
+ "ears": {
+  "type": "fold",
+  "size": [
+   0.55,
+   0.62,
+   0.13
+  ]
+ },
+ "tail": {
+  "len": 1.15,
+  "w": 0.22,
+  "angle": 25
+ },
+ "pattern": "solid",
+ "colors": {
+  "base": "#3a3431",
+  "ear": "#1b1817",
+  "muzzle": "#332e2b",
+  "nose": "#141010"
+ },
+ "collar": "#d8a12a",
+ "tag": true
+}
