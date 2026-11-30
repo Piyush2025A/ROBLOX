@@ -14,6 +14,25 @@ Any value can be a constant or a keyframe track. Frame numbers are local to the 
 - Easing is `inOut` (default), `linear`, `in`, `out` or `hold`.
 - Strings always step from one value to the next, e.g. expressions: `{ "k": [[0, "scared"], [8, "wide"]] }`.
 
+### Word anchors (`src/engine/anchors.ts`)
+A key time can be a string, resolved per shot against the real voice timestamps in `timeline.json`, so
+re-recording the voice re-times every movement without editing the scene JSON:
+
+| key | means |
+|---|---|
+| `"@midnight"` | shot-local frame where that word (of this shot's narration) starts |
+| `"@stops+2"`, `"@stops-1"` | the same, plus or minus frames |
+| `"@stops.e"` | where the word ends |
+| `"end"`, `"end-3"` | last frame of the shot |
+| `"50%"` | fraction of the shot |
+
+```json
+"expression": { "k": [[0, "scared"], ["@midnight", "wide"]] },
+"camera": { "pos": { "k": [[0, [7, 2.6, 23]], ["end", [6.6, 2.7, 21.9]]] } }
+```
+`reveal.start` accepts the same strings. An anchor naming a word that is not in the shot throws at render time.
+`narrationCut` (top level, seconds) stops captions where a cut of the story stops the voice.
+
 ## Shot entry
 | key | meaning |
 |---|---|
@@ -51,8 +70,12 @@ All actors also take: `position` and `rotation` (tracks; rotation can be a yaw n
 
 ## Render
 ```bash
-npx remotion render src/index.ts Story001Opening output/video/story001_opening_6s.mp4 --concurrency=2
+npx remotion render src/index.ts Story001Opening output/video/story001_opening_6s_silent.mp4 --concurrency=2
 ```
 ```bash
-.venv/bin/python -m pipeline.probe output/video/story001_opening_6s.mp4 --no-audio
+.venv/bin/python -m pipeline.mix stories/001-the-night-mailman/audio/opening_mix.json --video output/video/story001_opening_6s_silent.mp4 --out output/video/story001_opening_6s.mp4
 ```
+```bash
+.venv/bin/python -m pipeline.probe output/video/story001_opening_6s.mp4
+```
+Voice and sound: see [audio.md](audio.md).

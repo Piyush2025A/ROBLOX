@@ -24,7 +24,8 @@ and Python reads it through `pipeline/video_config.py`. Never hardcode width, he
 | Frame sync, captions, composition, video render | **Remotion** (`@remotion/three` `ThreeCanvas`) | `src/compositions/`, `src/Root.tsx` |
 | Audio processing, mixing, loudness, encoding | **FFmpeg** | `pipeline/audio.py` |
 | Automation, reference-video analysis | **Python** (`.venv`) | `pipeline/` |
-| Voice generation (later) | **ElevenLabs** (`ELEVENLABS_API_KEY` in `.env`) | not started |
+| Voice + SFX generation | **ElevenLabs** (connector; `ELEVENLABS_API_KEY` in `.env` for scripts) | `pipeline/voice.py` (pace + alignment) |
+| Sound design + mix | Cue sheets + procedural layers + FFmpeg | `stories/<id>/audio/*.json`, `pipeline/mix.py`, `pipeline/sfx_synth.py`, `docs/audio.md` |
 
 Data flow: Blender produces `.glb` files in `public/…`, which Remotion/R3F loads (`useGlb` uses `delayRender`, so frames are deterministic).
 Remotion renders a silent h264 file, then FFmpeg applies loudnorm, mixes the audio and muxes the final `.mp4` into `output/`.
@@ -59,4 +60,6 @@ npm run studio                # Remotion Studio (interactive preview)
 - Characters for story 001's first 6 s are built (awaiting approval): `docs/characters/README.md`. Rebuild with `bash scripts/build_characters.sh`; validate with `python -m pipeline.assets.validate`.
 - Environments and props for the first 6 s are built, with test frames for shots 1–6 (awaiting approval): `docs/environments/README.md`, `docs/shots/`. Rebuild with `bash scripts/build_environments.sh`. The composition is `Story001Opening`.
 - The first 6 s are animated (144 frames, `Story001Opening`, awaiting approval). Animation is data-driven from `stories/<id>/scenes.json`; see `docs/engine.md`.
-- **Not started, and each needs approval:** the remaining 54 s (environments, characters, shots), audio and the final mix.
+- The first 6 s have final voice, SFX, ambience and music (awaiting approval): `docs/audio.md`. Voice is ElevenLabs `eleven_v4` "Grandpa Storyteller Oxley", tightened and stretched 1.3× by `pipeline.voice` to 238 wpm. Cuts, captions and keyed motion follow the real word timestamps through word anchors (`"@midnight"`) in `scenes.json` (`docs/engine.md`). Mix with `python -m pipeline.mix stories/001-the-night-mailman/audio/opening_mix.json --video <silent.mp4> --out <final.mp4>`.
+- ElevenLabs is on the **free plan** (per-minute generation limit; free-plan audio is licensed non-commercial with attribution, so regenerate on a paid plan before publishing). Epidemic Sound downloads are refused on this account.
+- **Not started, and each needs approval:** the remaining 54 s (environments, characters, shots, voice sections, mix).

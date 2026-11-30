@@ -3,8 +3,8 @@
 Each shot is tied to a narration chunk, so timing re-flows automatically:
   * now: estimated word timing (syllable-ish length weights + punctuation pauses),
     scaled to fit `narration_end_sec`;
-  * later: pass --alignment <words.json> ([{"w","s","e"}...] from ElevenLabs/Whisper)
-    to use real voice timestamps.
+  * with --alignment <words.json> ([{"w","s","e"}...] from pipeline.voice): real voice timestamps.
+    The file may cover only the first N words (a section recorded so far); the rest stays estimated.
 Frames are computed at the mandatory fps from config/video.json (24).
 
 Usage: python -m pipeline.story.build_storyboard stories/001-the-night-mailman [--alignment words.json]
@@ -55,12 +55,27 @@ def estimate(shots, end_sec, hook_end=None):
     return out
 
 
-def from_alignment(shots, path):
+def from_alignment(shots, path, end_sec, hook_end=None):
+    """Real voice times for the aligned words. A partial alignment (the first N words, e.g. one recorded
+    section) is allowed: the remaining words keep their estimated rhythm, shifted to start after the last
+    aligned word and scaled to finish at end_sec."""
     al = json.loads(Path(path).read_text())
     words = [(si, w) for si, sh in enumerate(shots) for w in words_of(sh["text"])]
-    if len(al) != len(words):
-        raise SystemExit(f"alignment has {len(al)} words, script has {len(words)}")
-    return [{"shot": si, "w": w, "s": a["s"], "e": a["e"]} for (si, w), a in zip(words, al)]
+    if len(al) > len(words):
+        raise SystemExit(f"alignment has {len(al)} words, script has only {len(words)}")
+    norm = lambda t: re.sub(r"[^a-z0-9']", "", t.lower())
+    for i, ((_, w), a) in enumerate(zip(words, al)):
+        if norm(w) != norm(a["w"]):
+            raise SystemExit(f"alignment word {i} is {a['w']!r}, script has {w!r}")
+    out = [{"shot": si, "w": w, "s": a["s"], "e": a["e"]} for (si, w), a in zip(words, al)]
+    n = len(al)
+    if n < len(words):
+        est = estimate(shots, end_sec, hook_end)
+        t0 = al[-1]["e"] + PAUSE.get(al[-1]["w"][-1], 0.05)
+        k = (end_sec - t0) / (est[-1]["e"] - est[n]["s"])
+        out += [{**e, "s": round(t0 + (e["s"] - est[n]["s"]) * k, 3), "e": round(t0 + (e["e"] - est[n]["s"]) * k, 3)}
+                for e in est[n:]]
+    return out, n
 
 
 def ts(sec):
@@ -76,7 +91,11 @@ def main():
     story = json.loads((d / "story.json").read_text())
     shots = story["shots"]
     total_frames = round(story["target_duration_sec"] * FPS)
-    words = from_alignment(shots, a.alignment) if a.alignment else estimate(shots, story["narration_end_sec"], story.get("hook_end_sec"))
+    n_aligned = 0
+    if a.alignment:
+        words, n_aligned = from_alignment(shots, a.alignment, story["narration_end_sec"], story.get("hook_end_sec"))
+    else:
+        words = estimate(shots, story["narration_end_sec"], story.get("hook_end_sec"))
 
     timeline = []
     for si, sh in enumerate(shots):
@@ -95,7 +114,13 @@ def main():
     durs = sorted(s["dur"] for s in timeline)
     med = durs[len(durs) // 2]
     first_cut = timeline[1]["start_f"] / FPS
-    src = "voice alignment" if a.alignment else "estimated word timing (re-time from the real voice track later)"
+    if not a.alignment:
+        src = "estimated word timing (re-time from the real voice track later)"
+    elif n_aligned == n_words:
+        src = "voice alignment"
+    else:
+        src = (f"voice alignment for words 1–{n_aligned} (to {words[n_aligned - 1]['e']:.2f} s); "
+               f"the rest is estimated until those sections are recorded")
 
     L = [f"# Storyboard: {story['title']}", "",
          f"{WIDTH}×{HEIGHT} at {FPS} fps, {total_frames} frames ({story['target_duration_sec']} s). "

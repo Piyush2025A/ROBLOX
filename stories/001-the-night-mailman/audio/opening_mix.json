@@ -1,0 +1,181 @@
+{
+ "cut": "Story 001 opening (storyboard shots 1-6), 6.000 s / 144 frames",
+ "timeline": "stories/001-the-night-mailman/timeline.json",
+ "duration": 6.0,
+ "master_fade_out": 0.06,
+ "notes": "Levels follow docs/style-bible.md section 7: continuous bed (music + ambience) about 9 dB under the voice, no silences, SFX hits on cuts/words. Media files live in output/ (gitignored); provenance below lets them be re-fetched or regenerated.",
+ "provenance": {
+  "output/audio/vo/takeA.mp3": "ElevenLabs eleven_v4, voice 'Grandpa Storyteller Oxley' (0dPqNXnhg2bmxQv1WKDp), generation fdCZzF8B4pWLhtJ4cCNS, flow AzyfmJOOLVzVqwr24U84. Prompt: [raspy] [mysteriously] If your dog stops barking at midnight, you vanish. [warmly] Every baby in this town comes home with a puppy. [softly] At midnight, every single dog on Maple Street barks at the windows, all at once.",
+  "output/audio/vo/vo_opening.wav": "python -m pipeline.voice output/audio/vo/takeA.mp3 output/audio/vo/vo_opening.wav --tempo 1.3 --max-gap 0.12 --script <text> --words stories/001-the-night-mailman/voice/opening_words.json",
+  "output/audio/sfx_raw/pram4.mp3": "ElevenLabs eleven_text_to_sound_v3, generation 9iC7vIRQiLy96gGOvhz2: 'Old baby pram rolling slowly on pavement, rhythmic squeaky metal wheel, close-mic'",
+  "output/audio/sfx_raw/bark3.mp3": "ElevenLabs eleven_text_to_sound_v3, generation z8sFDJRIuOl94QDUO8py: 'Two dogs barking in the distance at night, outdoors, suburban street'",
+  "output/audio/sfx_raw/buzz3.mp3": "ElevenLabs eleven_text_to_sound_v3, generation cotq8yztmgvs37d7QmIk: 'Old street lamp electrical buzz with sharp flickering crackles'",
+  "output/audio/sfx_raw/chorus1.mp3": "ElevenLabs eleven_text_to_sound_v3, generation cVsDdkPEotSxp985cuM8: 'Many dogs suddenly barking all at once across a neighborhood at night, loud chaotic chorus, mid-distance'",
+  "synth:*": "pipeline/sfx_synth.py (original, procedural, seeded)"
+ },
+ "voice": {
+  "src": "output/audio/vo/vo_opening.wav",
+  "cut": "@midnight#2.e+0.08",
+  "fade_out": 0.05,
+  "highpass": 60
+ },
+ "cues": [
+  {
+   "name": "music box bed",
+   "src": "synth:musicbox",
+   "args": {
+    "dur": 6.2
+   },
+   "kind": "bed",
+   "at": 0,
+   "gain_db": -15,
+   "duck_db": 3,
+   "fade_out": 0
+  },
+  {
+   "name": "night crickets",
+   "src": "synth:crickets",
+   "args": {
+    "dur": 3.0,
+    "seed": 2
+   },
+   "kind": "bed",
+   "at": 0,
+   "until": "shot:4",
+   "gain_db": -22,
+   "fade_out": 0.03
+  },
+  {
+   "name": "pram squeak",
+   "src": "output/audio/sfx_raw/pram4.mp3",
+   "in": 1.0,
+   "kind": "bed",
+   "at": 0,
+   "until": "shot:2",
+   "gain_db": -17,
+   "pan": -0.25,
+   "fade_out": 0.03
+  },
+  {
+   "name": "far barks",
+   "src": "output/audio/sfx_raw/bark3.mp3",
+   "in": 2.25,
+   "at": 0,
+   "until": "@stops",
+   "gain_db": -11,
+   "pan": 0.35,
+   "fade_out": 0.015
+  },
+  {
+   "name": "lamp hum",
+   "src": "output/audio/sfx_raw/buzz3.mp3",
+   "in": 1.0,
+   "kind": "bed",
+   "at": 0,
+   "until": "shot:2",
+   "gain_db": -28,
+   "fade_out": 0.03
+  },
+  {
+   "name": "lamp flicker",
+   "src": "output/audio/sfx_raw/buzz3.mp3",
+   "in": 0.55,
+   "at": "@stops",
+   "dur": 0.22,
+   "gain_db": -14,
+   "fade_out": 0.05
+  },
+  {
+   "name": "bell (midnight)",
+   "src": "synth:bell",
+   "at": "@midnight-0.02",
+   "until": "shot:4",
+   "gain_db": -10,
+   "fade_out": 0.25
+  },
+  {
+   "name": "wind gust",
+   "src": "synth:wind",
+   "args": {
+    "dur": 1.0
+   },
+   "at": "shot:3-0.08",
+   "dur": 0.9,
+   "gain_db": -13,
+   "fade_out": 0.15
+  },
+  {
+   "name": "whoosh to day",
+   "src": "synth:whoosh",
+   "at": "shot:4-0.22",
+   "dur": 0.45,
+   "gain_db": -17
+  },
+  {
+   "name": "birdsong",
+   "src": "synth:birds",
+   "args": {
+    "dur": 2.6
+   },
+   "kind": "bed",
+   "at": "shot:4",
+   "until": "shot:6",
+   "gain_db": -20,
+   "fade_in": 0.02,
+   "fade_out": 0.03
+  },
+  {
+   "name": "puppy yip",
+   "src": "output/audio/sfx_raw/chorus1.mp3",
+   "in": 3.35,
+   "dur": 0.22,
+   "pitch": 7,
+   "at": "@puppy",
+   "gain_db": -9,
+   "fade_out": 0.05
+  },
+  {
+   "name": "whoosh to night",
+   "src": "synth:whoosh",
+   "args": {
+    "seed": 8
+   },
+   "at": "shot:6-0.22",
+   "dur": 0.45,
+   "gain_db": -18
+  },
+  {
+   "name": "night crickets 2",
+   "src": "synth:crickets",
+   "args": {
+    "dur": 1.2,
+    "seed": 12
+   },
+   "kind": "bed",
+   "at": "shot:6",
+   "gain_db": -22,
+   "fade_in": 0.02
+  },
+  {
+   "name": "bell (midnight 2)",
+   "src": "synth:bell",
+   "args": {
+    "f0": 220.0
+   },
+   "at": "@midnight#2-0.02",
+   "gain_db": -10,
+   "fade_out": 0.05
+  },
+  {
+   "name": "dog chorus",
+   "src": "output/audio/sfx_raw/chorus1.mp3",
+   "in": 0.4,
+   "kind": "bed",
+   "at": "@midnight#2.e-0.05",
+   "gain_db": -5,
+   "fade_in": 0.18,
+   "fade_out": 0.03
+  }
+ ],
+ "highpass": 110
+}

@@ -1,7 +1,7 @@
 {
  "story": "001-the-night-mailman",
  "durationInFrames": 144,
- "notes": "Opening: storyboard shots 1-6 (frames 0-143 at 24 fps). Frames in tracks are shot-local. Shot boundaries + caption words come from timeline.json.",
+ "notes": "Opening: storyboard shots 1-6 (frames 0-143 at 24 fps). Frames in tracks are shot-local; a key time may also be a word anchor (\"@midnight\", \"@stops+2\", \"@word.e\"), \"end\"/\"end-3\" or \"50%\" (see docs/engine.md), resolved against the real voice timestamps in timeline.json. narrationCut: voice + captions stop after this time in this cut.",
  "shots": [
   {
    "id": "s1_mailman_street",
@@ -110,7 +110,7 @@
        ]
       ],
       [
-       24,
+       "end",
        [
         6.6,
         2.7,
@@ -150,23 +150,23 @@
         2.2
        ],
        [
-        7,
+        "@stops-1",
         2.2
        ],
        [
-        8,
+        "@stops",
         0.45
        ],
        [
-        9,
+        "@stops+1",
         1.9
        ],
        [
-        10,
+        "@stops+2",
         0.35
        ],
        [
-        12,
+        "@stops+4",
         2.2
        ]
       ],
@@ -261,7 +261,7 @@
         ]
        ],
        [
-        12,
+        "end",
         [
          3.5,
          9.5,
@@ -282,7 +282,7 @@
         ]
        ],
        [
-        12,
+        "end",
         [
          2.2,
          7.0,
@@ -323,7 +323,7 @@
        ]
       ],
       [
-       12,
+       "end",
        [
         1.9,
         7.15,
@@ -363,7 +363,7 @@
         "scared"
        ],
        [
-        8,
+        "@midnight",
         "wide"
        ]
       ]
@@ -448,7 +448,7 @@
        ]
       ],
       [
-       13,
+       "end",
        [
         10.7,
         15.8,
@@ -586,7 +586,7 @@
        ]
       ],
       [
-       35,
+       "end",
        [
         -20.9,
         5.5,
@@ -618,7 +618,7 @@
         ]
        ],
        [
-        35,
+        "end",
         [
          -24.9,
          0,
@@ -658,7 +658,7 @@
         "smile"
        ],
        [
-        18,
+        "@town",
         "grin"
        ]
       ]
@@ -693,7 +693,7 @@
         "grin"
        ],
        [
-        20,
+        "@home",
         "laugh"
        ]
       ]
@@ -766,7 +766,7 @@
        ]
       ],
       [
-       17,
+       "end",
        [
         0.75,
         3.7,
@@ -813,11 +813,11 @@
         "sleep"
        ],
        [
-        4,
+        3,
         "puppy"
        ],
        [
-        13,
+        "@puppy",
         "happy"
        ]
       ]
@@ -932,7 +932,7 @@
        ]
       ],
       [
-       37,
+       "end",
        [
         8,
         46,
@@ -952,7 +952,7 @@
        ]
       ],
       [
-       37,
+       "end",
        [
         -30,
         6,
@@ -964,5 +964,6 @@
     "fov": 44
    }
   }
- ]
+ ],
+ "narrationCut": 5.6
 }
