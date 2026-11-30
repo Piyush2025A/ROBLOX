@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Analyse every reference video in reference/videos/ (files named <video_id>.mp4|.webm|.mkv).
-# Videos must be obtained through a permitted method; this script never downloads anything.
-set -euo pipefail
+# Resumable batch analysis of reference/videos/*.mp4 (permitted sources only; never downloads).
+# Stage 1 (visual+audio+summary) runs PAR videos in parallel; stage 2 runs Whisper serially.
+# Re-running skips finished stages. Progress: reference/analysis/progress.log
+set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-shopt -s nullglob
-files=(reference/videos/*.{mp4,webm,mkv,mov})
-[ ${#files[@]} -gt 0 ] || { echo "No videos in reference/videos/"; exit 1; }
-for f in "${files[@]}"; do
-  id="$(basename "${f%.*}")"
-  [ -f "reference/analysis/$id/summary.json" ] && { echo "skip $id (done)"; continue; }
-  .venv/bin/python -m pipeline.reference.analyze "$f" --id "$id" --whisper "${WHISPER_MODEL:-small}"
+PAR="${PAR:-2}"; LOG=reference/analysis/progress.log; mkdir -p reference/analysis
+ls reference/videos/*.mp4 | xargs -P "$PAR" -I{} sh -c \
+  'id=$(basename {} .mp4); .venv/bin/python -W ignore -m pipeline.reference.analyze {} --id "$id" --stages visual,audio,summary >> '"$LOG"' 2>&1 || echo "FAILED $id" >> '"$LOG"
+for f in reference/videos/*.mp4; do
+  id=$(basename "$f" .mp4)
+  .venv/bin/python -W ignore -m pipeline.reference.analyze "$f" --id "$id" --stages whisper,summary --whisper "${WHISPER_MODEL:-small}" >> "$LOG" 2>&1 || echo "FAILED whisper $id" >> "$LOG"
 done
-.venv/bin/python -m pipeline.reference.aggregate
+.venv/bin/python -m pipeline.reference.aggregate >> "$LOG" 2>&1
+echo "ALL_DONE" >> "$LOG"
