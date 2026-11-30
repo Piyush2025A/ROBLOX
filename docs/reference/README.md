@@ -1,6 +1,6 @@
 # Reference analysis: status and procedure
 
-**Status (2026-11-30): BLOCKED at acquisition. 0 of 30 videos downloaded, 0 frames analyzed.**
+**Status (2026-11-30): BLOCKED at acquisition. Download (yt-dlp) and in-browser playback (Shorts page, embed, IFrame API) are both refused. 0 of 30 videos, 0 frames analyzed.**
 No style findings have been written yet. Anything written without the actual videos would be guesswork.
 
 ## Target set: latest 30 Shorts from @Gneef (listed 2026-11-30 via `yt-dlp --flat-playlist`)
@@ -46,6 +46,20 @@ but every video request returns `HTTP 429 Too Many Requests` and then
 `Sign in to confirm you're not a bot`. YouTube requires an authenticated session for this IP.
 Following the instruction not to bypass restrictions, no cookies, account sessions, proxies or
 IP rotation were used.
+
+## Browser playback attempt (2026-11-30): also blocked
+I tested this on one Short (`gQw_WLL_fdg`, "Stop 13") with Playwright and headless Chromium, as an ordinary
+unauthenticated visitor with no spoofing, stealth or cookies:
+
+| Method | Result |
+|---|---|
+| `youtube.com/shorts/<id>` page | HTTP 200, but the player shows **"Sign in to confirm you're not a bot"**. The `<video>` element never gets a source (`readyState 0`), so there are 0 frames to capture. |
+| `youtube.com/embed/<id>` opened directly | **Error 153** (player configuration: no embedding page/referrer). |
+| Official IFrame Player API on a local host page | API loads, metadata works (duration 150 s), then **Error 150** ("Video unavailable: This content isn't available"). Playback refused. |
+
+No frames could be captured, so 0 videos and 0 frames were visually analyzed.
+Going further would mean evading the bot check (user-agent or fingerprint spoofing, residential proxies,
+account cookies), which was deliberately not attempted.
 
 ## Procedure once videos are available (permitted source only)
 1. Place files in `reference/videos/<video_id>.mp4` (gitignored).
