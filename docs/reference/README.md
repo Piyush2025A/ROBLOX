@@ -16,7 +16,7 @@ Frame extraction is not visual understanding. Findings in the bibles marked *obs
 ## Documents
 - [metrics.md](metrics.md): cross-video measured statistics (generated)
 - [per-video.md](per-video.md): findings for each of the 30 videos, with timestamps and transcript open/close lines
-- [evidence/techniques_sheet.jpg](evidence/techniques_sheet.jpg): 12 representative frames (180×320, low-res stills for reference)
+- Reference imagery (contact sheets, strips and the 12-frame evidence sheet) is kept **private** in `reference/` (gitignored) and is not published in this repository. Timestamps in the docs locate every piece of evidence in the source videos.
 - [../style-bible.md](../style-bible.md): character, animation, environment, lighting/VFX, camera, caption, audio and storytelling bibles, the 60 s adaptation and the stack mapping
 
 ## Method
