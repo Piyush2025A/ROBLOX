@@ -1,0 +1,968 @@
+{
+ "story": "001-the-night-mailman",
+ "durationInFrames": 144,
+ "notes": "Opening: storyboard shots 1-6 (frames 0-143 at 24 fps). Frames in tracks are shot-local. Shot boundaries + caption words come from timeline.json.",
+ "shots": [
+  {
+   "id": "s1_mailman_street",
+   "set": {
+    "type": "maple_street",
+    "night": true,
+    "seed": 3,
+    "zFrom": 40,
+    "zTo": -280,
+    "deadLampAt": [
+     -13.5,
+     -6
+    ]
+   },
+   "env": {
+    "hemi": [
+     "#4a5c96",
+     "#10131f",
+     0.9
+    ],
+    "dir": {
+     "pos": [
+      -40,
+      60,
+      -60
+     ],
+     "color": "#9fb2ff",
+     "intensity": 0.9,
+     "shadow": {
+      "size": 28,
+      "map": 2048
+     }
+    },
+    "fog": [
+     "#1d284c",
+     60,
+     260
+    ],
+    "background": "#1d284c",
+    "bloom": {
+     "strength": 0.32,
+     "radius": 0.4,
+     "threshold": 0.9
+    },
+    "exposure": 1.12
+   },
+   "grade": {
+    "vignette": 0.55,
+    "wash": "rgba(40,60,140,0.3)"
+   },
+   "lights": [
+    {
+     "type": "point",
+     "pos": [
+      13.5,
+      13,
+      -70
+     ],
+     "color": "#ffc98a",
+     "intensity": 90,
+     "distance": 30
+    },
+    {
+     "type": "point",
+     "pos": [
+      -13.5,
+      13,
+      -130
+     ],
+     "color": "#ffc98a",
+     "intensity": 90,
+     "distance": 30
+    },
+    {
+     "type": "point",
+     "pos": [
+      -28,
+      15,
+      -40
+     ],
+     "color": "#ffb870",
+     "intensity": 45,
+     "distance": 22
+    },
+    {
+     "type": "point",
+     "pos": [
+      28,
+      6,
+      -80
+     ],
+     "color": "#ffb870",
+     "intensity": 45,
+     "distance": 22
+    }
+   ],
+   "camera": {
+    "pos": {
+     "k": [
+      [
+       0,
+       [
+        7.0,
+        2.6,
+        23.0
+       ]
+      ],
+      [
+       24,
+       [
+        6.6,
+        2.7,
+        21.9
+       ]
+      ]
+     ],
+     "ease": "linear"
+    },
+    "target": [
+     -8.6,
+     7.4,
+     -1
+    ],
+    "fov": 36
+   },
+   "actors": [
+    {
+     "type": "mailman_pram",
+     "position": [
+      -8.5,
+      0,
+      -1
+     ],
+     "rotation": 0.35,
+     "layers": [
+      {
+       "clip": "stand_pram",
+       "offset": 0.4,
+       "speed": 1
+      }
+     ],
+     "glow": {
+      "k": [
+       [
+        0,
+        2.2
+       ],
+       [
+        7,
+        2.2
+       ],
+       [
+        8,
+        0.45
+       ],
+       [
+        9,
+        1.9
+       ],
+       [
+        10,
+        0.35
+       ],
+       [
+        12,
+        2.2
+       ]
+      ],
+      "ease": "linear"
+     },
+     "wheel": 0.3,
+     "contactShadow": {
+      "size": [
+       4.2,
+       10
+      ],
+      "opacity": 0.55,
+      "offset": [
+       0,
+       0,
+       2.6
+      ]
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "moths",
+     "center": [
+      -8.5,
+      9.2,
+      -0.6
+     ],
+     "n": 9,
+     "radius": 2.4,
+     "seed": 11
+    },
+    {
+     "type": "fog",
+     "area": [
+      -30,
+      30,
+      -60,
+      12
+     ],
+     "y": 0.6,
+     "n": 22,
+     "o": 0.22,
+     "seed": 5
+    }
+   ]
+  },
+  {
+   "id": "s2_beagle_window",
+   "set": {
+    "type": "wall_window",
+    "glassOpacity": 0.14
+   },
+   "env": {
+    "hemi": [
+     "#2a3766",
+     "#07080d",
+     0.35
+    ],
+    "dir": {
+     "pos": [
+      -20,
+      30,
+      30
+     ],
+     "color": "#8ea4ff",
+     "intensity": 0.35
+    },
+    "background": "#0d1226",
+    "bloom": {
+     "strength": 0.25,
+     "radius": 0.35,
+     "threshold": 0.93
+    },
+    "exposure": 1.0
+   },
+   "grade": {
+    "vignette": 0.6,
+    "wash": "rgba(30,40,110,0.3)"
+   },
+   "lights": [
+    {
+     "type": "spot",
+     "pos": {
+      "k": [
+       [
+        0,
+        [
+         -3.5,
+         9.5,
+         22
+        ]
+       ],
+       [
+        12,
+        [
+         3.5,
+         9.5,
+         22
+        ]
+       ]
+      ],
+      "ease": "linear"
+     },
+     "target": {
+      "k": [
+       [
+        0,
+        [
+         0.8,
+         7.0,
+         -1.1
+        ]
+       ],
+       [
+        12,
+        [
+         2.2,
+         7.0,
+         -1.1
+        ]
+       ]
+      ],
+      "ease": "linear"
+     },
+     "color": "#f6f1e4",
+     "intensity": 26,
+     "angle": 0.12,
+     "penumbra": 0.8,
+     "shadow": true
+    },
+    {
+     "type": "point",
+     "pos": [
+      1.6,
+      7.6,
+      2.5
+     ],
+     "color": "#9fb2ff",
+     "intensity": 7,
+     "distance": 8,
+     "decay": 1.5
+    }
+   ],
+   "camera": {
+    "pos": {
+     "k": [
+      [
+       0,
+       [
+        1.9,
+        7.2,
+        6.4
+       ]
+      ],
+      [
+       12,
+       [
+        1.9,
+        7.15,
+        5.8
+       ]
+      ]
+     ]
+    },
+    "target": [
+     1.5,
+     6.6,
+     -1.6
+    ],
+    "fov": 27
+   },
+   "actors": [
+    {
+     "type": "character",
+     "asset": "beagle",
+     "position": [
+      1.45,
+      4.62,
+      -2.25
+     ],
+     "rotation": 0,
+     "layers": [
+      {
+       "clip": "sit",
+       "offset": 0.5,
+       "speed": 0
+      }
+     ],
+     "expression": {
+      "k": [
+       [
+        0,
+        "scared"
+       ],
+       [
+        8,
+        "wide"
+       ]
+      ]
+     },
+     "tremble": {
+      "amp": 0.012,
+      "freq": 22
+     },
+     "contactShadow": {
+      "size": [
+       2.2,
+       2.4
+      ],
+      "opacity": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3_empty_bed",
+   "set": {
+    "type": "bedroom_kid"
+   },
+   "env": {
+    "hemi": [
+     "#b9c9ea",
+     "#3a3328",
+     0.75
+    ],
+    "dir": {
+     "pos": [
+      22,
+      26,
+      -40
+     ],
+     "color": "#d8e4ff",
+     "intensity": 2.4,
+     "shadow": {
+      "size": 18,
+      "map": 2048
+     }
+    },
+    "fog": [
+     "#c8d3e6",
+     40,
+     160
+    ],
+    "background": "#c8d3e6",
+    "bloom": {
+     "strength": 0.25,
+     "radius": 0.45,
+     "threshold": 0.9
+    },
+    "exposure": 1.05
+   },
+   "grade": {
+    "vignette": 0.42,
+    "wash": "rgba(120,150,210,0.25)"
+   },
+   "lights": [
+    {
+     "type": "point",
+     "pos": [
+      3.6,
+      7,
+      -9
+     ],
+     "color": "#cad8ff",
+     "intensity": 30,
+     "distance": 22
+    }
+   ],
+   "camera": {
+    "pos": {
+     "k": [
+      [
+       0,
+       [
+        9.5,
+        15.0,
+        15.5
+       ]
+      ],
+      [
+       13,
+       [
+        10.7,
+        15.8,
+        17.3
+       ]
+      ]
+     ]
+    },
+    "target": [
+     0.2,
+     3.6,
+     -5.2
+    ],
+    "fov": 50
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "box": [
+      1.2,
+      6.5,
+      2.5,
+      9.5,
+      -7.6,
+      -3.0
+     ],
+     "n": 26,
+     "seed": 4,
+     "color": "#e8f0ff",
+     "size": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s4_homecoming",
+   "set": {
+    "type": "maple_street",
+    "night": false,
+    "seed": 9,
+    "zFrom": 80,
+    "zTo": -200,
+    "leaves": "green",
+    "drivewayAt": [
+     0
+    ],
+    "noLamps": true,
+    "clear": [
+     [
+      -27,
+      16
+     ]
+    ]
+   },
+   "planes": [
+    {
+     "tex": "env_concrete.png",
+     "size": [
+      24,
+      10
+     ],
+     "repeat": [
+      4,
+      2
+     ],
+     "position": [
+      -30,
+      0.08,
+      16
+     ]
+    }
+   ],
+   "props": [
+    {
+     "asset": "car",
+     "position": [
+      -27,
+      0,
+      16
+     ],
+     "rotation": -1.5708,
+     "contactShadow": {
+      "size": [
+       8.6,
+       18.5
+      ],
+      "opacity": 0.6
+     }
+    }
+   ],
+   "env": {
+    "hemi": [
+     "#cfe6ff",
+     "#6b5a40",
+     1.1
+    ],
+    "dir": {
+     "pos": [
+      50,
+      70,
+      50
+     ],
+     "color": "#fff0d6",
+     "intensity": 2.8,
+     "shadow": {
+      "size": 42,
+      "map": 2048
+     }
+    },
+    "fog": [
+     "#cfe3f5",
+     90,
+     360
+    ],
+    "background": "#9fcbf0",
+    "bloom": {
+     "strength": 0.18,
+     "radius": 0.4,
+     "threshold": 0.95
+    },
+    "exposure": 1.0
+   },
+   "grade": {
+    "vignette": 0.3,
+    "wash": "rgba(255,190,120,0.18)"
+   },
+   "camera": {
+    "pos": {
+     "k": [
+      [
+       0,
+       [
+        -20.5,
+        5.4,
+        49
+       ]
+      ],
+      [
+       35,
+       [
+        -20.9,
+        5.5,
+        48.2
+       ]
+      ]
+     ],
+     "ease": "linear"
+    },
+    "target": [
+     -24.6,
+     5.4,
+     16
+    ],
+    "fov": 44
+   },
+   "actors": [
+    {
+     "type": "human_carrier",
+     "asset": "dad",
+     "position": {
+      "k": [
+       [
+        0,
+        [
+         -26.4,
+         0,
+         21.2
+        ]
+       ],
+       [
+        35,
+        [
+         -24.9,
+         0,
+         23.7
+        ]
+       ]
+      ],
+      "ease": "linear"
+     },
+     "rotation": 0.55,
+     "layers": [
+      {
+       "clip": "walk",
+       "speed": 0.85,
+       "bones": [
+        "Leg.L",
+        "Leg.R",
+        "Root"
+       ]
+      },
+      {
+       "clip": "carry",
+       "offset": 0.3,
+       "speed": 0.2,
+       "bones": [
+        "Arm.L",
+        "Arm.R",
+        "Torso",
+        "Head"
+       ]
+      }
+     ],
+     "expression": {
+      "k": [
+       [
+        0,
+        "smile"
+       ],
+       [
+        18,
+        "grin"
+       ]
+      ]
+     },
+     "contactShadow": {
+      "size": [
+       3.4,
+       2.6
+      ],
+      "opacity": 0.55
+     }
+    },
+    {
+     "type": "character",
+     "asset": "mom",
+     "position": [
+      -20.6,
+      0,
+      28.5
+     ],
+     "rotation": 0.05,
+     "layers": [
+      {
+       "clip": "wave",
+       "speed": 1.15
+      }
+     ],
+     "expression": {
+      "k": [
+       [
+        0,
+        "grin"
+       ],
+       [
+        20,
+        "laugh"
+       ]
+      ]
+     },
+     "contactShadow": {
+      "size": [
+       3.0,
+       2.2
+      ],
+      "opacity": 0.55
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5_carrier_puppy",
+   "set": {
+    "type": "ground",
+    "tex": "env_concrete.png",
+    "size": [
+     40,
+     40
+    ],
+    "repeat": [
+     4,
+     4
+    ]
+   },
+   "env": {
+    "hemi": [
+     "#d8ecff",
+     "#6b5a40",
+     1.0
+    ],
+    "dir": {
+     "pos": [
+      -6,
+      14,
+      5
+     ],
+     "color": "#fff0d6",
+     "intensity": 2.6,
+     "shadow": {
+      "size": 5,
+      "map": 2048,
+      "bias": -0.0003
+     }
+    },
+    "background": "#d9d2c4",
+    "bloom": {
+     "strength": 0.15,
+     "radius": 0.5,
+     "threshold": 0.95
+    },
+    "exposure": 1.05
+   },
+   "grade": {
+    "vignette": 0.34,
+    "wash": "rgba(255,200,140,0.2)"
+   },
+   "camera": {
+    "pos": {
+     "k": [
+      [
+       0,
+       [
+        0.9,
+        4.4,
+        5.0
+       ]
+      ],
+      [
+       17,
+       [
+        0.75,
+        3.7,
+        4.0
+       ]
+      ]
+     ]
+    },
+    "target": [
+     0.3,
+     0.85,
+     0.25
+    ],
+    "fov": 36
+   },
+   "actors": [
+    {
+     "type": "carrier_baby_puppy",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "puppyLayers": [
+      {
+       "clip": "head_lift",
+       "offset": 0.25,
+       "speed": 1.3,
+       "loop": false
+      },
+      {
+       "clip": "wag",
+       "speed": 1,
+       "bones": [
+        "Tail1",
+        "Tail2"
+       ]
+      }
+     ],
+     "puppyExpression": {
+      "k": [
+       [
+        0,
+        "sleep"
+       ],
+       [
+        4,
+        "puppy"
+       ],
+       [
+        13,
+        "happy"
+       ]
+      ]
+     },
+     "babyExpression": "sleep",
+     "contactShadow": {
+      "size": [
+       2.2,
+       3.0
+      ],
+      "opacity": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6_aerial_windows",
+   "set": {
+    "type": "maple_street",
+    "night": true,
+    "allLitWithDogs": true,
+    "seed": 21,
+    "zFrom": 40,
+    "zTo": -280,
+    "litIntensity": 2.4,
+    "reveal": {
+     "start": 3,
+     "step": 4
+    }
+   },
+   "env": {
+    "hemi": [
+     "#4a5c96",
+     "#10131f",
+     0.85
+    ],
+    "dir": {
+     "pos": [
+      -60,
+      80,
+      -40
+     ],
+     "color": "#9fb2ff",
+     "intensity": 0.8,
+     "shadow": {
+      "size": 110,
+      "map": 2048,
+      "bias": -0.0008
+     }
+    },
+    "fog": [
+     "#1a2346",
+     160,
+     520
+    ],
+    "background": "#1a2346",
+    "bloom": {
+     "strength": 0.38,
+     "radius": 0.45,
+     "threshold": 0.85
+    },
+    "exposure": 1.12
+   },
+   "grade": {
+    "vignette": 0.55,
+    "wash": "rgba(40,60,140,0.32)"
+   },
+   "lights": [
+    {
+     "type": "point",
+     "pos": [
+      -13.5,
+      13,
+      30
+     ],
+     "color": "#ffc98a",
+     "intensity": 90,
+     "distance": 30
+    },
+    {
+     "type": "point",
+     "pos": [
+      13.5,
+      13,
+      -30
+     ],
+     "color": "#ffc98a",
+     "intensity": 90,
+     "distance": 30
+    },
+    {
+     "type": "point",
+     "pos": [
+      -13.5,
+      13,
+      -90
+     ],
+     "color": "#ffc98a",
+     "intensity": 90,
+     "distance": 30
+    }
+   ],
+   "camera": {
+    "pos": {
+     "k": [
+      [
+       0,
+       [
+        8,
+        56,
+        26
+       ]
+      ],
+      [
+       37,
+       [
+        8,
+        46,
+        22
+       ]
+      ]
+     ]
+    },
+    "target": {
+     "k": [
+      [
+       0,
+       [
+        -30,
+        6,
+        -56
+       ]
+      ],
+      [
+       37,
+       [
+        -30,
+        6,
+        -60
+       ]
+      ]
+     ]
+    },
+    "fov": 44
+   }
+  }
+ ]
+}

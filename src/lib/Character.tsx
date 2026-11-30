@@ -37,7 +37,12 @@ const glowTexture = (() => {
   };
 })();
 
+/** One animation layer: a baked clip sampled at `time` seconds, optionally limited to some bones. */
+export type ClipLayer = { clip: string; time: number; bones?: string[]; loop?: boolean };
+
 export type PoseOptions = {
+  /** layered clips (later layers override earlier ones on the bones they own); overrides clip/clipTime */
+  layers?: ClipLayer[];
   expression?: string;
   clip?: string;
   clipTime?: number;
@@ -75,6 +80,8 @@ const parseExtras = (root: THREE.Object3D) => {
  */
 export const usePosedCharacter = (gltf: GLTF, o: PoseOptions = {}): Posed => {
   const { expression = "neutral", clip, clipTime = 0, glow = 1, wheelAngle = 0, groundSnap = false } = o;
+  const layers: ClipLayer[] = o.layers ?? (clip ? [{ clip, time: clipTime }] : []);
+  const layerKey = JSON.stringify(layers);
   const { scene, extras, markers } = useMemo(() => {
     const s = skeletonClone(gltf.scene) as THREE.Object3D;
     s.traverse((n) => {
@@ -92,7 +99,8 @@ export const usePosedCharacter = (gltf: GLTF, o: PoseOptions = {}): Posed => {
     const mk: Record<string, THREE.Object3D> = {};
     const pts = (ex.attach ?? {}) as Record<string, { bone: string; pos: number[] }>;
     for (const [name, p] of Object.entries(pts)) {
-      const bone = s.getObjectByName(p.bone);
+      // GLTFLoader sanitizes node names ("Arm.L" -> "ArmL"), so look up both spellings
+      const bone = s.getObjectByName(p.bone) ?? s.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(p.bone));
       if (!bone) continue;
       const marker = new THREE.Object3D();
       marker.name = `__attach_${name}`;
@@ -154,7 +162,7 @@ export const usePosedCharacter = (gltf: GLTF, o: PoseOptions = {}): Posed => {
       };
       const h = Math.min(glow, 1);              // halo saturates; emissive keeps scaling with glow
       sprite(4.2, 0.9 * h, 0xfff1d6);
-      sprite(11, 0.4 * h, 0xffd9a0);
+      sprite(7, 0.22 * h, 0xffd9a0);
       const light = new THREE.PointLight(0xffe2b0, 40 * h, 18, 1.5);
       light.position.copy(local);
       anchor.add(light);
@@ -167,12 +175,18 @@ export const usePosedCharacter = (gltf: GLTF, o: PoseOptions = {}): Posed => {
     const parent = scene.parent;
     parent?.remove(scene);
     scene.position.set(0, 0, 0);
-    const mixer = new THREE.AnimationMixer(scene);
-    const c = clip ? gltf.animations.find((a: THREE.AnimationClip) => a.name === clip) : undefined;
-    if (c) {
-      const action = mixer.clipAction(c);
-      action.play();
-      mixer.setTime(Math.min(clipTime, c.duration - 1e-4));
+    // sample each layer separately (mixers write absolute poses; later layers overwrite the bones they own)
+    for (const L of layers) {
+      let c = gltf.animations.find((a: THREE.AnimationClip) => a.name === L.clip);
+      if (!c) continue;
+      if (L.bones) {
+        const keep = L.bones.map((b) => THREE.PropertyBinding.sanitizeNodeName(b) + ".");
+        c = new THREE.AnimationClip(`${c.name}_mask`, c.duration, c.tracks.filter((t) => keep.some((k) => t.name.startsWith(k))));
+      }
+      const mixer = new THREE.AnimationMixer(scene);
+      mixer.clipAction(c).play();
+      const d = c.duration;
+      mixer.setTime(L.loop === false ? Math.min(Math.max(L.time, 0), d - 1e-4) : ((L.time % d) + d) % d);
     }
     scene.traverse((n) => {
       if (n.name.startsWith("Wheel_")) n.rotation.x = wheelAngle;
@@ -197,7 +211,8 @@ export const usePosedCharacter = (gltf: GLTF, o: PoseOptions = {}): Posed => {
       }
     }
     parent?.add(scene);
-  }, [scene, gltf, clip, clipTime, wheelAngle, groundSnap]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene, gltf, layerKey, wheelAngle, groundSnap]);
 
   const attach = (name: string) => {
     const m = markers[name];
@@ -213,10 +228,10 @@ export const usePosedCharacter = (gltf: GLTF, o: PoseOptions = {}): Posed => {
 };
 
 /** Character instance as a scene-graph element (see usePosedCharacter). */
-export const Character: React.FC<CharacterProps & PoseOptions & ThreeElements["group"]> = ({
-  gltf, expression, clip, clipTime, glow, wheelAngle, groundSnap, ...group
+export const Character: React.FC<CharacterProps & Omit<PoseOptions, "layers"> & { clipLayers?: ClipLayer[] } & Omit<ThreeElements["group"], "layers">> = ({
+  gltf, expression, clip, clipTime, glow, wheelAngle, groundSnap, clipLayers, ...group
 }) => {
-  const { scene } = usePosedCharacter(gltf, { expression, clip, clipTime, glow, wheelAngle, groundSnap });
+  const { scene } = usePosedCharacter(gltf, { expression, clip, clipTime, glow, wheelAngle, groundSnap, layers: clipLayers });
   return (
     <group {...group}>
       <primitive object={scene} />

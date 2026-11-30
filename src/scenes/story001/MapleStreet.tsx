@@ -25,13 +25,50 @@ const Silhouette: React.FC<{ kind: string; idx: number }> = ({ kind, idx }) => {
 };
 
 export const House: React.FC<{ gltf: GLTF; lit?: number[]; dogs?: Record<number, string>; litColor?: number; litIntensity?: number } & Record<string, unknown>> = ({
-  gltf, lit = [], dogs = {}, litColor, litIntensity, ...g
-}) => (
-  <group {...g}>
-    <Prop gltf={gltf} onClone={lightWindows(lit, litColor, litIntensity)} />
-    {Object.entries(dogs).map(([i, k]) => <Silhouette key={i} kind={k} idx={Number(i)} />)}
-  </group>
-);
+  gltf, lit = [], dogs = {}, litColor = 0xffc47a, litIntensity = 5.5, ...g
+}) => {
+  // clone once; window glow is re-applied whenever the lit set changes (windows can switch on during a shot)
+  const obj = useMemo(() => {
+    const o = gltf.scene.clone(true);
+    o.traverse((n) => {
+      const m = n as THREE.Mesh;
+      if (m.isMesh) {
+        m.castShadow = true;
+        m.receiveShadow = true;
+        m.material = (m.material as THREE.Material).clone();
+        if (n.name.startsWith("Window_")) n.userData.base = (m.material as THREE.MeshStandardMaterial).clone();
+      }
+    });
+    return o;
+  }, [gltf]);
+  const key = lit.join(",");
+  useMemo(() => {
+    obj.traverse((n) => {
+      const m = n as THREE.Mesh;
+      if (!m.isMesh || !n.name.startsWith("Window_")) return;
+      const idx = Number(n.name.split("_")[1]);
+      const mat = m.material as THREE.MeshStandardMaterial;
+      const base = n.userData.base as THREE.MeshStandardMaterial;
+      if (lit.includes(idx)) {
+        mat.emissive = new THREE.Color(litColor);
+        mat.emissiveIntensity = litIntensity;
+        mat.color = new THREE.Color(0x553311);
+        mat.toneMapped = false;
+      } else {
+        mat.emissive = base.emissive.clone();
+        mat.emissiveIntensity = base.emissiveIntensity;
+        mat.color = base.color.clone();
+        mat.toneMapped = true;
+      }
+    });
+  }, [obj, key, litColor, litIntensity]);
+  return (
+    <group {...g}>
+      <primitive object={obj} />
+      {Object.entries(dogs).filter(([i]) => lit.includes(Number(i))).map(([i, k]) => <Silhouette key={i} kind={k} idx={Number(i)} />)}
+    </group>
+  );
+};
 
 export const MapleStreet: React.FC<{
   a: StreetAssets; night: boolean; zFrom?: number; zTo?: number; seed?: number; allLitWithDogs?: boolean;
@@ -42,7 +79,9 @@ export const MapleStreet: React.FC<{
   /** keep these ground points clear of trees/mailboxes/lamps (e.g. where a car is parked) */
   clear?: [number, number][];
   litIntensity?: number;
-}> = ({ a, night, zFrom = 40, zTo = -260, seed = 7, allLitWithDogs = false, deadLampAt, leaves = "autumn", skipHouseAt = [], drivewayAt = [], noLamps = false, clear = [], litIntensity = 5.5 }) => {
+  /** windows switch on in a ripple down the street: house k (nearest first) lights at frame start + k*step */
+  reveal?: { f: number; start: number; step: number };
+}> = ({ a, night, zFrom = 40, zTo = -260, seed = 7, allLitWithDogs = false, deadLampAt, leaves = "autumn", skipHouseAt = [], drivewayAt = [], noLamps = false, clear = [], litIntensity = 5.5, reveal }) => {
   const blocked = (x: number, z: number) => clear.some(([cx, cz]) => Math.hypot(cx - x, cz - z) < 11);
   const layout = useMemo(() => {
     const r = rng(seed);
@@ -55,10 +94,11 @@ export const MapleStreet: React.FC<{
         const dogs: Record<number, string> = {};
         if (night) {
           if (allLitWithDogs) {
-            const w = [2, 3, 4][Math.floor(r() * 3)];
-            lit.push(w);
-            dogs[w] = ["flop", "prick", "fold"][Math.floor(r() * 3)];
-            if (r() < 0.5) lit.push(r() < 0.5 ? 0 : 1);
+            const skip = [2, 3, 4][Math.floor(r() * 3)];
+            for (const w of [2, 3, 4].filter((x) => x !== skip)) {
+              lit.push(w);
+              dogs[w] = ["flop", "prick", "fold"][Math.floor(r() * 3)];
+            }
           } else if (r() < 0.55) {
             lit.push([0, 1, 2, 3, 4][Math.floor(r() * 5)]);
           }
@@ -92,7 +132,8 @@ export const MapleStreet: React.FC<{
       ))}
       {layout.filter((h) => !skipHouseAt.includes(h.z * h.side)).map((h, i) => (
         <group key={i}>
-          <House gltf={a[h.v]} lit={h.lit} dogs={h.dogs} litIntensity={litIntensity} position={[h.side * HOUSE_X, 0, h.z]} rotation={[0, -h.side * Math.PI / 2, 0]} />
+          <House gltf={a[h.v]} lit={reveal && reveal.f < reveal.start + Math.floor(i / 2) * reveal.step ? [] : h.lit} dogs={h.dogs}
+            litIntensity={litIntensity} position={[h.side * HOUSE_X, 0, h.z]} rotation={[0, -h.side * Math.PI / 2, 0]} />
           {/* front walk + fence either side of it, mailbox, tree */}
           <mesh position={[h.side * 25.5, 0.06, h.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
             <planeGeometry args={[13, 4]} />

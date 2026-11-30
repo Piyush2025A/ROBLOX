@@ -305,6 +305,44 @@ def bedroom_kid():
     p.append(core.box("poster", (3.4, 0.08, 3.4), (-W / 2 + 0.36, -1.0, 6.8), poster, rot=(0, 0, math.pi / 2)))
     for i, (x, y, c) in enumerate([(3.0, -3.5, (0.9, 0.3, 0.3)), (3.9, -3.2, (0.3, 0.6, 0.9)), (3.4, -2.7, (0.95, 0.8, 0.2))]):
         p.append(core.box(f"block{i}", (0.8, 0.8, 0.8), (x, y, 0.4 + (0.8 if i == 2 else 0)), M(f"Block{i}", color=c, rough=0.5), bevel=0.08))
+    # --- lived-in details (style bible: reference sets are dense with props)
+    books = [(0.85, 0.25, 0.2), (0.2, 0.45, 0.8), (0.95, 0.75, 0.2), (0.3, 0.65, 0.35), (0.6, 0.3, 0.7), (0.95, 0.5, 0.2)]
+    shx, shy = -W / 2 + 1.2, -5.2                      # bookshelf against the left wall, toward the front
+    p.append(core.box("shelf_body", (1.8, 4.2, 7.0), (shx, shy, 3.5), wood, bevel=0.1))
+    for k in range(4):
+        p.append(core.box(f"shelf{k}", (1.6, 4.0, 0.2), (shx + 0.1, shy, 0.4 + k * 1.75), wood, bevel=0.04))
+        x = shy - 1.7
+        for b in range(7):
+            bw_ = 0.3 + (b * 7 + k) % 3 * 0.12
+            bh = 1.0 + ((b * 5 + k * 3) % 4) * 0.12
+            p.append(core.box(f"book{k}{b}", (1.1, bw_, bh), (shx + 0.25, x + bw_ / 2, 0.5 + k * 1.75 + bh / 2), M(f"Book{(b + k) % 6}", color=books[(b + k) % 6], rough=0.6), bevel=0.03))
+            x += bw_ + 0.04
+    # desk + chair under the poster wall side, toy chest at the foot of the bed
+    p.append(core.box("desk_top", (5.0, 2.6, 0.3), (5.6, -6.0, 3.6), wood, bevel=0.06))
+    for lx, ly in ((3.4, -7.1), (7.8, -7.1), (3.4, -4.9), (7.8, -4.9)):
+        p.append(core.box(f"desk_leg{lx}{ly}", (0.3, 0.3, 3.5), (lx, ly, 1.75), wood, bevel=0.04))
+    p.append(core.box("chair_seat", (2.0, 2.0, 0.3), (5.6, -3.6, 2.2), M("ChairRed", color=(0.8, 0.25, 0.2), rough=0.5), bevel=0.08))
+    p.append(core.box("chair_back", (2.0, 0.3, 2.4), (5.6, -2.75, 3.5), M("ChairRed", color=(0.8, 0.25, 0.2), rough=0.5), bevel=0.08))
+    for lx, ly in ((4.8, -4.4), (6.4, -4.4), (4.8, -2.8), (6.4, -2.8)):
+        p.append(core.box(f"chair_leg{lx}{ly}", (0.22, 0.22, 2.1), (lx, ly, 1.05), wood, bevel=0.03))
+    p.append(core.box("desk_lamp", (0.5, 0.5, 1.4), (7.4, -6.4, 4.45), M("DeskLamp", color=(0.95, 0.8, 0.2), rough=0.4), bevel=0.15))
+    p.append(core.box("notebook", (1.4, 1.0, 0.12), (5.0, -6.0, 3.8), M("Notebook", color=(0.3, 0.55, 0.85), rough=0.7), bevel=0.03, rot=(0, 0, 0.2)))
+    p.append(core.box("toy_chest", (4.2, 2.4, 2.4), (bx, by - bl - 2.6, 1.2), M("ToyChest", color=(0.25, 0.55, 0.75), rough=0.6), bevel=0.2))
+    p.append(core.box("toy_chest_lid", (4.4, 2.6, 0.35), (bx, by - bl - 2.6, 2.55), wood, bevel=0.1))
+    # wall shelf with a toy rocket and a dino above the bed, framed family photo
+    p.append(core.box("wall_shelf", (5.0, 1.2, 0.25), (bx, by - 0.9, 7.6), wood, bevel=0.04))
+    p.append(core.cylinder("rocket", 0.35, 1.6, (bx - 1.3, by - 0.9, 8.55), M("RocketWhite", color=(0.95, 0.95, 0.95), rough=0.4), verts=14, r2=0.1))
+    p.append(core.box("rocket_fin", (1.0, 0.15, 0.5), (bx - 1.3, by - 0.9, 7.95), M("RocketRed", color=(0.9, 0.2, 0.2), rough=0.4), bevel=0.04))
+    p.append(core.box("dino_toy", (1.4, 0.6, 1.0), (bx + 1.2, by - 0.9, 8.25), M("DinoGreen", color=(0.25, 0.65, 0.4), rough=0.6), bevel=0.25))
+    p.append(core.box("photo_frame", (2.0, 0.12, 1.6), (-0.6, by - 0.35, 7.4), wood, bevel=0.05))
+    p.append(core.box("photo", (1.6, 0.14, 1.2), (-0.6, by - 0.36, 7.4), M("Photo", color=(0.85, 0.75, 0.55), rough=0.5), bevel=0.01))
+    # plush bear slumped by the nightstand + a pennant on the side wall
+    bear = M("Plush", color=(0.62, 0.42, 0.25), rough=0.95)
+    p.append(core.sphere("bear_body", 0.75, (bx + bw / 2 + 2.2, by - 4.2, 0.75), bear, scale=(1, 0.9, 1.05)))
+    p.append(core.sphere("bear_head", 0.55, (bx + bw / 2 + 2.2, by - 4.4, 1.85), bear))
+    for sx in (-1, 1):
+        p.append(core.sphere(f"bear_ear{sx}", 0.2, (bx + bw / 2 + 2.2 + sx * 0.4, by - 4.4, 2.35), bear))
+    p.append(core.ear_pyramid("pennant", 0.9, 0.06, 3.0, M("Pennant", color=(0.2, 0.35, 0.8), rough=0.7), (-W / 2 + 0.36, 2.5, 8.2), rot=(0, math.pi / 2, math.pi / 2)))
     body = _join(p, "BedroomKid")
     body["env"] = "bedroom_kid_v1"
     body["window_centre"] = json.dumps([wx, cz, -by])      # Three.js coords

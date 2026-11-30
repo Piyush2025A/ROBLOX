@@ -1,14 +1,14 @@
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { Character, usePosedCharacter } from "./Character";
+import { Character, type ClipLayer, usePosedCharacter } from "./Character";
 
 /**
  * The Mailman pushing/standing at his pram. The pram is scaled and placed so its handle bar sits exactly
  * between the Mailman's gloves (Hand.L/Hand.R attach points), whatever the clip/frame — no hand-tuned offsets.
  */
 export const MailmanWithPram: React.FC<{
-  mailman: GLTF; pram: GLTF; clip?: string; clipTime?: number; glow?: number; wheelAngle?: number;
-}> = ({ mailman, pram, clip = "stand_pram", clipTime = 0, glow = 1, wheelAngle = 0 }) => {
-  const mm = usePosedCharacter(mailman, { clip, clipTime, glow, groundSnap: true });
+  mailman: GLTF; pram: GLTF; clip?: string; clipTime?: number; glow?: number; wheelAngle?: number; layers?: ClipLayer[];
+}> = ({ mailman, pram, clip = "stand_pram", clipTime = 0, glow = 1, wheelAngle = 0, layers }) => {
+  const mm = usePosedCharacter(mailman, { clip, clipTime, glow, groundSnap: true, layers });
   const pr = usePosedCharacter(pram, { wheelAngle });
   const l = mm.attach("Hand.L");
   const r = mm.attach("Hand.R");
@@ -34,15 +34,19 @@ export const MailmanWithPram: React.FC<{
 /** Shot-5 composition: newborn asleep on the carrier pad, puppy curled against the baby's side. */
 export const CarrierWithBabyPuppy: React.FC<{
   carrier: GLTF; baby: GLTF; puppy: GLTF; puppyClip?: string; puppyTime?: number; puppyExpr?: string; babyExpr?: string;
-}> = ({ carrier, baby, puppy, puppyClip = "lie", puppyTime = 0.4, puppyExpr = "sleep", babyExpr = "sleep" }) => (
+  puppyLayers?: ClipLayer[]; babyLayers?: ClipLayer[];
+  /** puppy placement on the pad; default: curled along the baby's side, facing the foot end (toward a foot-end camera) */
+  puppyPos?: [number, number, number]; puppyRot?: number;
+}> = ({ carrier, baby, puppy, puppyClip = "lie", puppyTime = 0.4, puppyExpr = "sleep", babyExpr = "sleep", puppyLayers, babyLayers,
+  puppyPos = [0.38, 0.53, 0.2], puppyRot = 0.15 }) => (
   <group>
     <Character gltf={carrier} />
     {/* baby lies on its back, head on the raised pad under the canopy (-Z end) */}
-    <Character gltf={baby} expression={babyExpr} clip="sleep" clipTime={0.5}
+    <Character gltf={baby} expression={babyExpr} clip="sleep" clipTime={0.5} clipLayers={babyLayers}
       position={[-0.2, 0.8, 0.5]} rotation={[-Math.PI / 2, 0, 0]} scale={0.7} />
-    {/* puppy curled alongside, facing the baby's head, chin near the baby's shoulder */}
-    <Character gltf={puppy} expression={puppyExpr} clip={puppyClip} clipTime={puppyTime} groundSnap
-      position={[0.36, 0.53, 0.25]} rotation={[0, Math.PI - 0.25, 0]} scale={0.46} />
+    {/* puppy curled alongside the baby, facing the foot end so its face reads to a foot-end camera */}
+    <Character gltf={puppy} expression={puppyExpr} clip={puppyClip} clipTime={puppyTime} clipLayers={puppyLayers} groundSnap
+      position={puppyPos} rotation={[0, puppyRot, 0]} scale={0.46} />
   </group>
 );
 
@@ -52,9 +56,9 @@ export const CarrierWithBabyPuppy: React.FC<{
  * hung so the top of its handle arc sits in the midpoint of Hand.L/Hand.R for the current pose.
  */
 export const HumanWithCarrier: React.FC<{
-  human: GLTF; carrier: GLTF; baby: GLTF; puppy: GLTF; clip?: string; clipTime?: number; expression?: string;
-}> = ({ human, carrier, baby, puppy, clip = "carry", clipTime = 0.3, expression = "smile" }) => {
-  const h = usePosedCharacter(human, { clip, clipTime, expression, groundSnap: true });
+  human: GLTF; carrier: GLTF; baby: GLTF; puppy: GLTF; clip?: string; clipTime?: number; expression?: string; layers?: ClipLayer[];
+}> = ({ human, carrier, baby, puppy, clip = "carry", clipTime = 0.3, expression = "smile", layers }) => {
+  const h = usePosedCharacter(human, { clip, clipTime, expression, groundSnap: true, layers });
   const l = h.attach("Hand.L");
   const r = h.attach("Hand.R");
   const handleTop: [number, number, number] = [0, 1.62, -0.62];   // carrier handle arc top (Three.js coords, carrier space)

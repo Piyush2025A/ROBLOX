@@ -58,4 +58,5 @@ npm run studio                # Remotion Studio (interactive preview)
 - Story 001 "The Night Mailman" is scripted and storyboarded in `stories/001-the-night-mailman/` (awaiting approval). Edit `story.json`, then rebuild the storyboard with `python -m pipeline.story.build_storyboard stories/<id>` (add `--alignment words.json` once a voice track exists).
 - Characters for story 001's first 6 s are built (awaiting approval): `docs/characters/README.md`. Rebuild with `bash scripts/build_characters.sh`; validate with `python -m pipeline.assets.validate`.
 - Environments and props for the first 6 s are built, with test frames for shots 1–6 (awaiting approval): `docs/environments/README.md`, `docs/shots/`. Rebuild with `bash scripts/build_environments.sh`. The composition is `Story001Opening`.
-- **Not started, and each needs approval:** remaining environments and characters, audio, animation and video rendering.
+- The first 6 s are animated (144 frames, `Story001Opening`, awaiting approval). Animation is data-driven from `stories/<id>/scenes.json`; see `docs/engine.md`.
+- **Not started, and each needs approval:** the remaining 54 s (environments, characters, shots), audio and the final mix.
