@@ -1,0 +1,28 @@
+# deps / envs
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# generated media & temp output (never commit large media)
+output/
+public/smoke/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.blend1
+.remotion/
+bench/
+
+# OS
+.DS_Store

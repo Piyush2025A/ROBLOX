@@ -1,0 +1,11 @@
+# Python automation + (future) reference-video analysis. Pinned for reproducibility.
+numpy==2.5.3
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+scenedetect==0.7.3
+yt-dlp==2026.11.23
+faster-whisper==1.2.1
+python-dotenv==1.2.3
+requests==2.34.2
+elevenlabs==2.80.0
+pytest==9.1.1

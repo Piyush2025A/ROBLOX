@@ -1,0 +1,14 @@
+{
+  "_comment": "MANDATORY output settings. Single source of truth for Remotion (TS), Python and FFmpeg scripts. Do not change without approval.",
+  "width": 360,
+  "height": 640,
+  "fps": 24,
+  "aspectRatio": "9:16",
+  "videoCodec": "h264",
+  "pixelFormat": "yuv420p",
+  "crf": 18,
+  "audioCodec": "aac",
+  "audioSampleRate": 48000,
+  "audioBitrate": "192k",
+  "loudnessTargetLUFS": -14
+}
