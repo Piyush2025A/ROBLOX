@@ -57,4 +57,5 @@ npm run studio                # Remotion Studio (interactive preview)
 - Reference footage, frames and any reference imagery stay in `reference/` (gitignored). Never commit them, and never copy reference stories, characters, names or audio.
 - Story 001 "The Night Mailman" is scripted and storyboarded in `stories/001-the-night-mailman/` (awaiting approval). Edit `story.json`, then rebuild the storyboard with `python -m pipeline.story.build_storyboard stories/<id>` (add `--alignment words.json` once a voice track exists).
 - Characters for story 001's first 6 s are built (awaiting approval): `docs/characters/README.md`. Rebuild with `bash scripts/build_characters.sh`; validate with `python -m pipeline.assets.validate`.
-- **Not started, and each needs approval:** environments, the remaining characters, animation and video production.
+- Environments and props for the first 6 s are built, with test frames for shots 1–6 (awaiting approval): `docs/environments/README.md`, `docs/shots/`. Rebuild with `bash scripts/build_environments.sh`. The composition is `Story001Opening`.
+- **Not started, and each needs approval:** remaining environments and characters, audio, animation and video rendering.

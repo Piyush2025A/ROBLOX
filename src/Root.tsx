@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { VIDEO, secondsToFrames } from "./lib/video";
 import { SmokeTest } from "./compositions/SmokeTest";
 import { CharacterPreview } from "./compositions/CharacterPreview";
+import { Story001Opening } from "./scenes/story001/Opening";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -25,6 +26,9 @@ export const RemotionRoot: React.FC = () => {
         height={VIDEO.height}
         defaultProps={{ glbUrl: "smoke/smoke_character.glb", caption: "BENCHMARK" }}
       />
+      {/* Story 001, first 6 shots (frames 0-153 of the storyboard timeline). */}
+      <Composition id="Story001Opening" component={Story001Opening} durationInFrames={154} fps={VIDEO.fps}
+        width={VIDEO.width} height={VIDEO.height} />
       {/* Character design-sheet stills (360x640, real engine). */}
       <Composition
         id="CharacterPreview"

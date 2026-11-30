@@ -152,9 +152,10 @@ export const usePosedCharacter = (gltf: GLTF, o: PoseOptions = {}): Posed => {
         sp.userData.__noBounds = true;
         anchor.add(sp);
       };
-      sprite(4.2, 0.9 * glow, 0xfff1d6);
-      sprite(11, 0.4 * glow, 0xffd9a0);
-      const light = new THREE.PointLight(0xffe2b0, 40 * glow, 16, 1.5);
+      const h = Math.min(glow, 1);              // halo saturates; emissive keeps scaling with glow
+      sprite(4.2, 0.9 * h, 0xfff1d6);
+      sprite(11, 0.4 * h, 0xffd9a0);
+      const light = new THREE.PointLight(0xffe2b0, 40 * h, 18, 1.5);
       light.position.copy(local);
       anchor.add(light);
       n.userData.__halo = true;

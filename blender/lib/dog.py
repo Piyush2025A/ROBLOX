@@ -96,7 +96,7 @@ def build_dog(spec):
     mouth_m = core.material("MouthInside", color=(0.35, 0.1, 0.12), rough=0.6)
     tongue_m = core.material("Tongue", color=(0.92, 0.45, 0.52), rough=0.5)
     collar_m = core.material("Collar_" + s["name"], color=_hex(s.get("collar", "#b3262a")), rough=0.5)
-    tag_m = core.material("Tag", color=(0.85, 0.75, 0.35), metal=0.9, rough=0.3)
+    tag_m = core.material("Tag", color=(0.78, 0.68, 0.36), metal=0.45, rough=0.6)   # matte brass: no hot flare in spot light
     parts = {b: [] for b in DOG_BONES}
 
     def P(bone, region, ob):

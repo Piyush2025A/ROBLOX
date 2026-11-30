@@ -19,9 +19,9 @@ const worker = async () => {
     const job = queue.shift();
     const out = path.join(outDir, `${job.id}.png`);
     if (fs.existsSync(out) && !process.env.FORCE) { done++; continue; }
-    const composition = await selectComposition({ serveUrl, id: "CharacterPreview", inputProps: job.props,
+    const composition = await selectComposition({ serveUrl, id: job.composition ?? "CharacterPreview", inputProps: job.props ?? {},
       chromiumOptions: { gl }, browserExecutable });
-    await renderStill({ composition, serveUrl, output: out, inputProps: job.props, imageFormat: "png",
+    await renderStill({ composition, serveUrl, output: out, inputProps: job.props ?? {}, imageFormat: "png", frame: job.frame ?? 0,
       chromiumOptions: { gl }, browserExecutable, timeoutInMilliseconds: 120000,
       onBrowserLog: process.env.DEBUG ? (l) => console.log('[browser]', l.text) : undefined });
     done++;

@@ -45,3 +45,31 @@ export const CarrierWithBabyPuppy: React.FC<{
       position={[0.36, 0.53, 0.25]} rotation={[0, Math.PI - 0.25, 0]} scale={0.46} />
   </group>
 );
+
+
+/**
+ * Dad (or any humanoid) holding the carrier in front of him by its handle: the carrier is rotated crosswise and
+ * hung so the top of its handle arc sits in the midpoint of Hand.L/Hand.R for the current pose.
+ */
+export const HumanWithCarrier: React.FC<{
+  human: GLTF; carrier: GLTF; baby: GLTF; puppy: GLTF; clip?: string; clipTime?: number; expression?: string;
+}> = ({ human, carrier, baby, puppy, clip = "carry", clipTime = 0.3, expression = "smile" }) => {
+  const h = usePosedCharacter(human, { clip, clipTime, expression, groundSnap: true });
+  const l = h.attach("Hand.L");
+  const r = h.attach("Hand.R");
+  const handleTop: [number, number, number] = [0, 1.62, -0.62];   // carrier handle arc top (Three.js coords, carrier space)
+  let pos: [number, number, number] = [0, 3, 2];
+  if (l && r) {
+    const mid = l.clone().add(r).multiplyScalar(0.5);
+    // carrier rotated +90 deg about Y: carrier-space (x, y, z) -> (z, y, -x)
+    pos = [mid.x - handleTop[2], mid.y - handleTop[1] - 0.05, mid.z + handleTop[0] + 0.25];
+  }
+  return (
+    <group>
+      <primitive object={h.scene} />
+      <group position={pos} rotation={[0, Math.PI / 2, 0]}>
+        <CarrierWithBabyPuppy carrier={carrier} baby={baby} puppy={puppy} />
+      </group>
+    </group>
+  );
+};
