@@ -25,7 +25,7 @@ def words_of(text):
     return text.replace("…", "… ").split()
 
 
-def estimate(shots, end_sec):
+def estimate(shots, end_sec, hook_end=None):
     raw, first_sentence = [], True
     for si, sh in enumerate(shots):
         for w in words_of(sh["text"]):
@@ -37,12 +37,21 @@ def estimate(shots, end_sec):
             raw.append([si, w, d, p])
             if w[-1] in ".?!":
                 first_sentence = False
-    total = sum(d + p for _, _, d, p in raw)
-    k = end_sec / total
+    # first sentence: scaled to finish speaking by hook_end; the rest fills up to end_sec
+    n_hook = next(i for i, r in enumerate(raw) if r[1][-1] in ".?!") + 1
+    hook_total = sum(d + p for _, _, d, p in raw[:n_hook]) - raw[n_hook - 1][3]
+    rest_total = sum(d + p for _, _, d, p in raw[n_hook:]) - raw[-1][3]
+    k_hook = (hook_end / hook_total) if hook_end else None
     t, out = 0.0, []
-    for si, w, d, p in raw:
-        out.append({"shot": si, "w": w, "s": round(t, 3), "e": round(t + d * k, 3)})
-        t += (d + p) * k
+    if k_hook is None:
+        k = end_sec / (hook_total + raw[n_hook - 1][3] + rest_total)
+        k_hook = k
+    else:
+        k = (end_sec - hook_end - raw[n_hook - 1][3] * k_hook) / rest_total
+    for i, (si, w, d, p) in enumerate(raw):
+        kk = k_hook if i < n_hook else k
+        out.append({"shot": si, "w": w, "s": round(t, 3), "e": round(t + d * kk, 3)})
+        t += (d + p) * kk
     return out
 
 
@@ -67,7 +76,7 @@ def main():
     story = json.loads((d / "story.json").read_text())
     shots = story["shots"]
     total_frames = round(story["target_duration_sec"] * FPS)
-    words = from_alignment(shots, a.alignment) if a.alignment else estimate(shots, story["narration_end_sec"])
+    words = from_alignment(shots, a.alignment) if a.alignment else estimate(shots, story["narration_end_sec"], story.get("hook_end_sec"))
 
     timeline = []
     for si, sh in enumerate(shots):
@@ -106,6 +115,8 @@ def main():
          f"Word count: **{n_words}**. Narration runs 0.00–{words[-1]['e']:.2f} s and the video ends on the last word "
          f"(frame {total_frames - 1}).", "", "## Twist", "", story["twist"], "", "## Planted clues", ""]
     S += [f"- {c}" for c in story["clues"]]
+    if story.get("continuity"):
+        S += ["", "## Continuity", ""] + [f"- {c}" for c in story["continuity"]]
     S += ["", "## Characters (original)", ""] + [f"- **{k}**: {v}" for k, v in story["characters"].items()]
     S += ["", "## Locations", ""] + [f"- **{k}**: {v}" for k, v in story["locations"].items()]
     (d / "script.md").write_text("\n".join(S) + "\n")

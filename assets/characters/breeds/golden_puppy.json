@@ -1,0 +1,7 @@
+{"name": "golden_puppy", "role": "The puppy in the baby carrier (shot 5); reborn Biscuit (ending)",
+ "body": [0.8, 1.15, 0.78], "legs": {"h": 0.55, "w": 0.3},
+ "neck": {"len": 0.25, "w": 0.52, "angle": 25}, "head": [0.95, 0.88, 0.88], "muzzle": [0.45, 0.36, 0.34],
+ "ears": {"type": "flop", "size": [0.38, 0.5, 0.12]}, "tail": {"len": 0.55, "w": 0.16, "angle": 50},
+ "pattern": "solid_lightbelly",
+ "colors": {"base": "#d9a35c", "belly": "#efd2a0", "muzzle": "#e8c388", "ear": "#c98d45", "paws": "#e3b878", "nose": "#2a1d17"},
+ "collar": "#b3262a", "tag": false}

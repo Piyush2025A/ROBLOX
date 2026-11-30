@@ -1,0 +1,7 @@
+{"name": "chihuahua", "role": "RIG TEST + aerial window dogs / later the Parks' dog",
+ "body": [0.62, 0.95, 0.62], "legs": {"h": 0.62, "w": 0.2},
+ "neck": {"len": 0.25, "w": 0.36, "angle": 30}, "head": [0.82, 0.72, 0.72], "muzzle": [0.3, 0.3, 0.24],
+ "ears": {"type": "prick", "size": [0.42, 0.08, 0.55]}, "tail": {"len": 0.6, "w": 0.1, "angle": 70},
+ "pattern": "solid_lightbelly",
+ "colors": {"base": "#d8b07c", "belly": "#efdcbc", "muzzle": "#e6c79a", "ear": "#c99c66", "paws": "#ead2ac", "nose": "#2b211c"},
+ "collar": "#d14a8b", "tag": false}

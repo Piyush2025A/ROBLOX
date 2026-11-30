@@ -3,13 +3,13 @@
 **Logline:** In a small American town where every baby comes home with a puppy, the dogs bark every midnight to keep a faceless Mailman with an empty stroller away. An old guardian sleeps through it once — and learns who the stroller was really for.
 
 **Audience:** US, 10+ (mild suspense, no gore)
-**Voice:** First-person narrator; warm, slightly raspy, older-sounding male voice that could be a grandpa (keeps the twist hidden). Natural pace about 240 wpm; slightly faster on the hook (0–3.5 s).
+**Voice:** First-person narrator; warm, slightly raspy, older-sounding male voice that could be a grandpa (keeps the twist hidden). Hook line delivered briskly (the whole rule in 2.0 s), then a natural pace of about 235 wpm.
 
 ## Narration (60 s)
 
-In this town, if your dog ever stops barking at midnight, you're gone by morning. Every baby here comes home with a puppy. At midnight, every dog on Maple Street barks at the windows, all at once. Because that's when the Mailman walks. Tall. Gray uniform. No face, just a porch light where his head should be. Pushing an empty stroller. I've guarded Milo since the day he came home. Eight years. Every single midnight. But lately my knees hurt. My eyes are cloudy. And last night, for the first time ever, I slept through it. I woke up to the stroller wheels squeaking. Right outside Milo's window. His light was shining through the glass. Milo was standing up in bed, eyes open, walking toward it. I tried to yell. Nothing came out. So I ran. Down the hall, through the screen door, into the yard. I put myself between them, and I howled so hard my whole body shook. Then the Hendersons' dog barked. Then the Parks'. Then every dog on Maple Street. The Mailman stopped. He leaned down. And his light turned… toward me. That's when I understood. The stroller was never for Milo. He lifted me in so gently. It didn't hurt at all. Milo cried into my fur all morning. Next spring, a baby girl came home three houses down, with a puppy. Every midnight, he barks at her window. Like he's done it before.
+If your dog stops barking at midnight, you vanish. Every baby in this town comes home with a puppy. At midnight, every single dog on Maple Street barks at the windows, all at once. Because that's when the Mailman walks. Tall. Gray uniform. No face, just a porch light where his head should be. Pushing an empty stroller. I've guarded Milo since the day he came home. Eight years. Every single midnight. But lately my knees hurt. My eyes are cloudy. And last night, for the first time ever, I slept through it. I woke up to the stroller wheels squeaking. Right outside Milo's window. His light was shining through the glass. Milo was standing up in bed, eyes open, walking toward it. I tried to yell. Nothing came out. So I ran. Down the hall, through the screen door, into the yard. I put myself between them, and I howled so hard my whole body shook. Then the Hendersons' dog barked. Then the Parks'. Then every dog on Maple Street. The Mailman stopped. He leaned down. And his light turned… toward me. That's when I understood. The stroller was never for Milo. He lifted me in so gently. It didn't hurt at all. Milo cried into my fur all morning. Next spring, a baby girl came home three houses down, with a puppy. Every midnight, he barks at her window. Like he's done it before.
 
-Word count: **239**. Narration runs 0.00–59.45 s and the video ends on the last word (frame 1439).
+Word count: **236**. Narration runs 0.00–59.60 s and the video ends on the last word (frame 1439).
 
 ## Twist
 
@@ -17,11 +17,20 @@ The narrator is Biscuit, Milo's old dog. The Mailman came to collect him, not Mi
 
 ## Planted clues
 
-- Every baby comes home with a puppy (0:04)
+- Every baby comes home with a puppy (0:02)
 - The camera is always at dog height and the narrator is never shown in full
 - 'my knees hurt', 'my eyes are cloudy' (old dog)
 - The narrator 'howled' (0:37)
 - The stroller holds a small round dog bed (0:47)
+
+## Continuity
+
+- Biscuit's body stays on the front lawn where he stood guard; only his spirit (a glowing bundle) is taken in the pram.
+- The pram tracks in the dew appear twice: at the vanished child (shot 4) and leading away from Biscuit (shot 44).
+- Milo keeps Biscuit's collar tag; the new puppy has a red collar with no tag.
+- Shared mark: a small grey fleck under Biscuit's left eye (shot 44) appears on the puppy (shot 48).
+- The Mailman leaves without anyone when a dog barks (shots 36 and 47), so the rule stays consistent.
+- Season: the main events happen in late autumn and the epilogue the next spring; Milo is 8 throughout.
 
 ## Characters (original)
 

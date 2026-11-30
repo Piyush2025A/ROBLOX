@@ -1,0 +1,6 @@
+{"name": "mom", "build": "human", "role": "New mother (shot 4: waves to neighbours)",
+ "skin": [0.96, 0.78, 0.64],
+ "top": {"tex": "knit_mustard.png", "inner": "cotton_white.png", "open": true},
+ "bottom": {"tex": "denim_dark.png"},
+ "shoes": {"color": [0.94, 0.94, 0.92]},
+ "hair": {"style": "bun", "tex": "hair_auburn.png", "seed": 5}}

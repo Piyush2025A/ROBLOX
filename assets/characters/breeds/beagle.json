@@ -1,0 +1,7 @@
+{"name": "beagle", "role": "Neighbour's dog at the window (shot 2) + aerial window dogs",
+ "body": [0.95, 2.0, 1.0], "legs": {"h": 1.0, "w": 0.34},
+ "neck": {"len": 0.45, "w": 0.6, "angle": 30}, "head": [0.88, 0.95, 0.85], "muzzle": [0.62, 0.5, 0.42],
+ "ears": {"type": "flop", "size": [0.5, 0.82, 0.12]}, "tail": {"len": 0.9, "w": 0.16, "angle": 55},
+ "pattern": "tricolor_saddle",
+ "colors": {"base": "#b86e33", "saddle": "#2a2220", "white": "#f4efe6", "ear": "#9a5a2a", "nose": "#1d1714"},
+ "collar": "#2f6fb3", "tag": true}

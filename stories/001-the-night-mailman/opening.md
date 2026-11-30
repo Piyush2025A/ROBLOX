@@ -1,21 +1,19 @@
 # The first 6 seconds (frames 0–143 at 24 fps)
 
-Goals (style bible §8 and §9): state the rule from frame 0, show the most striking image first, cut within 1.3 s, and plant the key clue ("every baby comes home with a puppy") before 6 s.
-Frame numbers below come from estimated word timing; they shift slightly once the real voice track exists (`build_storyboard.py --alignment`).
+Goals (style bible §8 and §9): state the whole rule within 2.0 s, show the most striking image on frame 0, and plant the key clue ("every baby comes home with a puppy") before 6 s.
+The hook line "If your dog stops barking at midnight, you vanish." (9 words) is delivered at about 270 wpm, close to the reference median of 264. It finishes by 2.0 s.
+Frame numbers come from estimated word timing; re-time with `build_storyboard.py --alignment` once the voice exists.
 
 | frames | time | caption on screen | what the viewer sees | purpose |
 |---|---|---|---|---|
-| **0** | 0.00 | in | **First frame:** a low wide shot of a foggy midnight street. Dead centre stands a tall, thin figure in a grey postal uniform whose head is a glowing porch-light globe, one gloved hand on an empty navy pram. Moths circle the light. A single wheel SQUEAK. | A thumbnail-strength silhouette that cannot be ignored and reads in under 0.5 s: what is that? |
-| 0–13 | 0.00–0.58 | in · this · town | A slow push-in (2–3%). The globe flickers once on "town". Fog drifts across the boots. | Mystery and dread before any explanation. |
-| 14–29 | 0.58–1.25 | if · your · dog · ever | **Cut 1** (0.58 s): close-up of a beagle at a lit window, paws on the glass, barking hard. Bark hits land on "dog" and "ever". | Links the creature to dogs; the sound jolts the viewer. |
-| 30–53 | 1.25–2.25 | stops · barking · at · midnight | **Cut 2:** extreme close-up of a sleepy old basset hound on a windowsill. On "midnight" it closes its mouth and slumps asleep, and **all sound drops to silence**. | **The hook is complete by 2.25 s**: the rule plus a silent dog, signalling danger. |
-| 54–77 | 2.25–3.25 | you're · gone · by · morning | **Cut 3:** high angle pulling out over an empty child's bed in cold blue dawn light. Sheets are thrown back, the window is open and the curtains blow. Through it, two thin pram tracks run across the dewy lawn. | The stakes: a child vanished, and we connect the tracks to the pram from frame 0. |
-| 78–105 | 3.25–4.42 | every · baby · here · comes · home | **Cut 4:** sudden warmth. A sunny suburban driveway; a station wagon pulls in and a dad lifts out a baby carrier while a mom waves. | A tonal contrast that resets attention. |
-| 106–122 | 4.42–5.13 | with · a · puppy | **Cut 5:** high-angle push-in into the carrier: a sleeping newborn beside a curled golden puppy, which lifts its head and wags its tail. | **Plants the twist clue** (every baby gets a puppy, and the puppy is the guardian). |
-| 123–143 | 5.13–6.00 | at · midnight · every… | **Cut 6:** a top-down aerial descending over Maple Street at midnight. Every house has one lit window with a tiny dog silhouette. A clock-tower BONG starts. | Back to night, setting up the chorus beat and the Mailman's entrance at 8.5 s. |
+| **0** | 0.00 | if | **First frame:** a low wide shot of a foggy midnight street. Dead centre stands the Mailman: tall and thin in a grey uniform, his head a glowing porch-light globe, one gloved hand on an empty navy pram. Moths circle the light. A wheel SQUEAK. | A thumbnail-strength silhouette that reads in under 0.5 s and raises a question. |
+| 0–24 | 0.00–1.04 | if · your · dog · stops · barking | Slow push-in (3%). A dog barks off-screen ("BARK-BARK"), and the barking **cuts to silence on "barking"**. The globe flickers on "stops". | The sound gag delivers the rule's first half while we stare at the threat. |
+| 25–37 | 1.04–1.58 | at · midnight | **Cut 1:** close-up of a beagle at a dark window, silent and frozen, ears flat, as the Mailman's white light slides across its face. A distant clock BONG. | Shows the "stopped barking" dog and the cost of silence. |
+| 38–51 | 1.58–2.17 | you · vanish | **Cut 2:** high angle pulling out from an empty child's bed at dawn, window open, curtains blowing, pram-wheel tracks in the dewy lawn. | **The rule is complete at 2.0 s**: the stakes are a vanished child, linked to the pram from frame 0. |
+| 52–87 | 2.17–3.67 | every · baby · in · this · town · comes · home | **Cut 3:** sudden warmth. A sunny driveway; Dad lifts a baby carrier from the car while Mom waves. | A tonal reset; "in this town" keeps the reference's place framing. |
+| 88–105 | 3.67–4.42 | with · a · puppy | **Cut 4:** high-angle push-in into the carrier: a newborn asleep beside a golden puppy, which lifts its head and wags its tail. | **Plants the twist clue.** |
+| 106–143 | 4.42–6.00 | at · midnight · every · single · dog… | **Cut 5:** a top-down aerial descending over Maple Street at midnight, a dog in every lit window. A clock BONG starts. | Back to night; sets up the barking chorus. |
 
-Checks:
-- Six hard cuts in the first 6 s (reference median: 6.5 cuts in the first 10 s; this opening is deliberately faster).
-- First cut at 0.58 s (reference range 0.63–2.4 s, median 1.33 s); the hook is front-loaded.
-- Narration is continuous from frame 0, at 16 words in 3.25 s.
-- Contrast across the shots: night, dawn, day and back to night.
+Checks: 5 hard cuts in 6 s; first cut at 1.04 s (reference median 1.33 s); continuous narration from frame 0.
+
+Characters needed for 0–6 s: the Mailman (with pram), the beagle, Dad, Mom, the newborn (with carrier) and the golden puppy. The aerial shot reuses the dog breeds as small window silhouettes.

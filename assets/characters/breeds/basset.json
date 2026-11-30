@@ -1,0 +1,7 @@
+{"name": "basset", "role": "RIG TEST (long body, short legs, long ears) + aerial window dogs",
+ "body": [1.0, 2.5, 0.95], "legs": {"h": 0.55, "w": 0.4},
+ "neck": {"len": 0.4, "w": 0.65, "angle": 35}, "head": [0.85, 1.05, 0.85], "muzzle": [0.72, 0.52, 0.5],
+ "ears": {"type": "flop", "size": [0.55, 1.15, 0.1]}, "tail": {"len": 0.9, "w": 0.16, "angle": 60},
+ "pattern": "tricolor_saddle",
+ "colors": {"base": "#a8642e", "saddle": "#3a2a22", "white": "#f2ece2", "ear": "#7a4520", "nose": "#1d1714"},
+ "collar": "#3d8a4a", "tag": true}

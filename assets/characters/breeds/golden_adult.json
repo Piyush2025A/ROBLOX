@@ -1,0 +1,7 @@
+{"name": "golden_adult", "role": "RIG TEST + later: Biscuit (old golden, grey muzzle) - not used in 0-6 s",
+ "body": [1.1, 2.3, 1.15], "legs": {"h": 1.25, "w": 0.4},
+ "neck": {"len": 0.55, "w": 0.68, "angle": 32}, "head": [0.95, 1.0, 0.92], "muzzle": [0.68, 0.52, 0.45],
+ "ears": {"type": "flop", "size": [0.42, 0.6, 0.12]}, "tail": {"len": 1.2, "w": 0.2, "angle": 30},
+ "pattern": "solid_lightbelly",
+ "colors": {"base": "#cf9752", "belly": "#e6c58e", "muzzle": "#c8c2b8", "ear": "#bf8442", "paws": "#ddb070", "nose": "#2a1d17"},
+ "collar": "#b3262a", "tag": true}

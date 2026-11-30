@@ -13,6 +13,7 @@ __pycache__/
 # generated media & temp output (never commit large media)
 output/
 public/smoke/
+public/characters/
 *.mp4
 *.mov
 *.webm

@@ -56,4 +56,5 @@ npm run studio                # Remotion Studio (interactive preview)
 - Reference analysis complete (30/30 videos; 253,034 frames computed; 4,748 frames visually inspected). See `docs/reference/README.md`, `docs/reference/metrics.md`, `docs/reference/per-video.md` and **`docs/style-bible.md`** (the style bible to follow).
 - Reference footage, frames and any reference imagery stay in `reference/` (gitignored). Never commit them, and never copy reference stories, characters, names or audio.
 - Story 001 "The Night Mailman" is scripted and storyboarded in `stories/001-the-night-mailman/` (awaiting approval). Edit `story.json`, then rebuild the storyboard with `python -m pipeline.story.build_storyboard stories/<id>` (add `--alignment words.json` once a voice track exists).
-- **Not started, and each needs approval:** character and asset creation, animation and video production.
+- Characters for story 001's first 6 s are built (awaiting approval): `docs/characters/README.md`. Rebuild with `bash scripts/build_characters.sh`; validate with `python -m pipeline.assets.validate`.
+- **Not started, and each needs approval:** environments, the remaining characters, animation and video production.

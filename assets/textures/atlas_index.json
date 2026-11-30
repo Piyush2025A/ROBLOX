@@ -1,0 +1,39 @@
+{
+ "human": [
+  "neutral",
+  "smile",
+  "grin",
+  "laugh",
+  "shock",
+  "scared",
+  "worried",
+  "sad",
+  "cry",
+  "angry",
+  "sleep",
+  "trance",
+  "determined",
+  "wink",
+  "talk",
+  "sob"
+ ],
+ "dog": [
+  "neutral",
+  "happy",
+  "alert",
+  "angry",
+  "scared",
+  "sleep",
+  "sad",
+  "blink",
+  "wide",
+  "tired",
+  "love",
+  "focused",
+  "neutral_l",
+  "neutral_r",
+  "cloudy",
+  "puppy"
+ ],
+ "grid": 4
+}

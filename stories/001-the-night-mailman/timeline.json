@@ -6,1509 +6,1477 @@
  "words": [
   {
    "shot": 0,
-   "w": "In",
+   "w": "If",
    "s": 0.0,
-   "e": 0.127
+   "e": 0.134
   },
   {
    "shot": 0,
-   "w": "this",
-   "s": 0.127,
-   "e": 0.317
-  },
-  {
-   "shot": 0,
-   "w": "town,",
-   "s": 0.317,
-   "e": 0.506
-  },
-  {
-   "shot": 1,
-   "w": "if",
-   "s": 0.574,
-   "e": 0.701
-  },
-  {
-   "shot": 1,
    "w": "your",
-   "s": 0.701,
-   "e": 0.891
+   "s": 0.134,
+   "e": 0.334
   },
   {
-   "shot": 1,
+   "shot": 0,
    "w": "dog",
-   "s": 0.891,
-   "e": 1.049
+   "s": 0.334,
+   "e": 0.501
   },
   {
-   "shot": 1,
-   "w": "ever",
-   "s": 1.049,
-   "e": 1.239
-  },
-  {
-   "shot": 2,
+   "shot": 0,
    "w": "stops",
-   "s": 1.239,
-   "e": 1.459
+   "s": 0.501,
+   "e": 0.734
   },
   {
-   "shot": 2,
+   "shot": 0,
    "w": "barking",
-   "s": 1.459,
-   "e": 1.742
+   "s": 0.734,
+   "e": 1.032
   },
   {
-   "shot": 2,
+   "shot": 1,
    "w": "at",
-   "s": 1.742,
-   "e": 1.869
+   "s": 1.032,
+   "e": 1.166
+  },
+  {
+   "shot": 1,
+   "w": "midnight,",
+   "s": 1.166,
+   "e": 1.496
   },
   {
    "shot": 2,
-   "w": "midnight,",
-   "s": 1.869,
-   "e": 2.182
+   "w": "you",
+   "s": 1.568,
+   "e": 1.735
+  },
+  {
+   "shot": 2,
+   "w": "vanish.",
+   "s": 1.735,
+   "e": 2.0
   },
   {
    "shot": 3,
-   "w": "you're",
-   "s": 2.25,
-   "e": 2.501
-  },
-  {
-   "shot": 3,
-   "w": "gone",
-   "s": 2.501,
-   "e": 2.691
-  },
-  {
-   "shot": 3,
-   "w": "by",
-   "s": 2.691,
-   "e": 2.818
-  },
-  {
-   "shot": 3,
-   "w": "morning.",
-   "s": 2.818,
-   "e": 3.101
-  },
-  {
-   "shot": 4,
    "w": "Every",
-   "s": 3.25,
-   "e": 3.5
+   "s": 2.157,
+   "e": 2.41
   },
   {
-   "shot": 4,
+   "shot": 3,
    "w": "baby",
-   "s": 3.5,
-   "e": 3.715
+   "s": 2.41,
+   "e": 2.628
   },
   {
-   "shot": 4,
-   "w": "here",
-   "s": 3.715,
-   "e": 3.931
+   "shot": 3,
+   "w": "in",
+   "s": 2.628,
+   "e": 2.774
   },
   {
-   "shot": 4,
+   "shot": 3,
+   "w": "this",
+   "s": 2.774,
+   "e": 2.992
+  },
+  {
+   "shot": 3,
+   "w": "town",
+   "s": 2.992,
+   "e": 3.209
+  },
+  {
+   "shot": 3,
    "w": "comes",
-   "s": 3.931,
-   "e": 4.181
+   "s": 3.209,
+   "e": 3.462
+  },
+  {
+   "shot": 3,
+   "w": "home",
+   "s": 3.462,
+   "e": 3.68
   },
   {
    "shot": 4,
-   "w": "home",
-   "s": 4.181,
-   "e": 4.396
-  },
-  {
-   "shot": 5,
    "w": "with",
-   "s": 4.396,
-   "e": 4.612
+   "s": 3.68,
+   "e": 3.897
   },
   {
-   "shot": 5,
+   "shot": 4,
    "w": "a",
-   "s": 4.612,
-   "e": 4.721
+   "s": 3.897,
+   "e": 4.008
+  },
+  {
+   "shot": 4,
+   "w": "puppy.",
+   "s": 4.008,
+   "e": 4.261
   },
   {
    "shot": 5,
-   "w": "puppy.",
-   "s": 4.721,
-   "e": 4.972
-  },
-  {
-   "shot": 6,
    "w": "At",
-   "s": 5.121,
-   "e": 5.265
+   "s": 4.412,
+   "e": 4.558
   },
   {
-   "shot": 6,
+   "shot": 5,
    "w": "midnight,",
-   "s": 5.265,
-   "e": 5.622
+   "s": 4.558,
+   "e": 4.918
   },
   {
-   "shot": 6,
+   "shot": 5,
    "w": "every",
-   "s": 5.689,
-   "e": 5.94
+   "s": 4.986,
+   "e": 5.239
   },
   {
-   "shot": 6,
-   "w": "dog",
-   "s": 5.94,
-   "e": 6.12
-  },
-  {
-   "shot": 6,
-   "w": "on",
-   "s": 6.12,
-   "e": 6.265
-  },
-  {
-   "shot": 6,
-   "w": "Maple",
-   "s": 6.265,
-   "e": 6.515
-  },
-  {
-   "shot": 6,
-   "w": "Street",
-   "s": 6.515,
-   "e": 6.801
-  },
-  {
-   "shot": 7,
-   "w": "barks",
-   "s": 6.801,
-   "e": 7.051
-  },
-  {
-   "shot": 7,
-   "w": "at",
-   "s": 7.051,
-   "e": 7.196
-  },
-  {
-   "shot": 7,
-   "w": "the",
-   "s": 7.196,
-   "e": 7.376
-  },
-  {
-   "shot": 7,
-   "w": "windows,",
-   "s": 7.376,
-   "e": 7.697
-  },
-  {
-   "shot": 7,
-   "w": "all",
-   "s": 7.765,
-   "e": 7.945
-  },
-  {
-   "shot": 7,
-   "w": "at",
-   "s": 7.945,
-   "e": 8.09
-  },
-  {
-   "shot": 7,
-   "w": "once.",
-   "s": 8.09,
-   "e": 8.305
-  },
-  {
-   "shot": 8,
-   "w": "Because",
-   "s": 8.454,
-   "e": 8.775
-  },
-  {
-   "shot": 8,
-   "w": "that's",
-   "s": 8.775,
-   "e": 9.06
-  },
-  {
-   "shot": 8,
-   "w": "when",
-   "s": 9.06,
-   "e": 9.276
-  },
-  {
-   "shot": 8,
-   "w": "the",
-   "s": 9.276,
-   "e": 9.456
-  },
-  {
-   "shot": 8,
-   "w": "Mailman",
-   "s": 9.456,
-   "e": 9.776
-  },
-  {
-   "shot": 8,
-   "w": "walks.",
-   "s": 9.776,
-   "e": 10.027
-  },
-  {
-   "shot": 9,
-   "w": "Tall.",
-   "s": 10.176,
-   "e": 10.391
-  },
-  {
-   "shot": 9,
-   "w": "Gray",
-   "s": 10.54,
-   "e": 10.755
-  },
-  {
-   "shot": 9,
-   "w": "uniform.",
-   "s": 10.755,
-   "e": 11.076
-  },
-  {
-   "shot": 10,
-   "w": "No",
-   "s": 11.225,
-   "e": 11.37
-  },
-  {
-   "shot": 10,
-   "w": "face,",
-   "s": 11.37,
-   "e": 11.585
-  },
-  {
-   "shot": 10,
-   "w": "just",
-   "s": 11.653,
-   "e": 11.868
-  },
-  {
-   "shot": 10,
-   "w": "a",
-   "s": 11.868,
-   "e": 11.978
-  },
-  {
-   "shot": 10,
-   "w": "porch",
-   "s": 11.978,
-   "e": 12.228
-  },
-  {
-   "shot": 10,
-   "w": "light",
-   "s": 12.228,
-   "e": 12.479
-  },
-  {
-   "shot": 10,
-   "w": "where",
-   "s": 12.479,
-   "e": 12.729
-  },
-  {
-   "shot": 10,
-   "w": "his",
-   "s": 12.729,
-   "e": 12.909
-  },
-  {
-   "shot": 10,
-   "w": "head",
-   "s": 12.909,
-   "e": 13.124
-  },
-  {
-   "shot": 10,
-   "w": "should",
-   "s": 13.124,
-   "e": 13.41
-  },
-  {
-   "shot": 10,
-   "w": "be.",
-   "s": 13.41,
-   "e": 13.555
-  },
-  {
-   "shot": 11,
-   "w": "Pushing",
-   "s": 13.704,
-   "e": 14.025
-  },
-  {
-   "shot": 11,
-   "w": "an",
-   "s": 14.025,
-   "e": 14.17
-  },
-  {
-   "shot": 11,
-   "w": "empty",
-   "s": 14.17,
-   "e": 14.42
-  },
-  {
-   "shot": 11,
-   "w": "stroller.",
-   "s": 14.42,
-   "e": 14.776
-  },
-  {
-   "shot": 12,
-   "w": "I've",
-   "s": 14.925,
-   "e": 15.14
-  },
-  {
-   "shot": 12,
-   "w": "guarded",
-   "s": 15.14,
-   "e": 15.461
-  },
-  {
-   "shot": 12,
-   "w": "Milo",
-   "s": 15.461,
-   "e": 15.676
-  },
-  {
-   "shot": 12,
-   "w": "since",
-   "s": 15.676,
-   "e": 15.927
-  },
-  {
-   "shot": 12,
-   "w": "the",
-   "s": 15.927,
-   "e": 16.107
-  },
-  {
-   "shot": 12,
-   "w": "day",
-   "s": 16.107,
-   "e": 16.287
-  },
-  {
-   "shot": 12,
-   "w": "he",
-   "s": 16.287,
-   "e": 16.432
-  },
-  {
-   "shot": 12,
-   "w": "came",
-   "s": 16.432,
-   "e": 16.647
-  },
-  {
-   "shot": 12,
-   "w": "home.",
-   "s": 16.647,
-   "e": 16.862
-  },
-  {
-   "shot": 13,
-   "w": "Eight",
-   "s": 17.011,
-   "e": 17.262
-  },
-  {
-   "shot": 13,
-   "w": "years.",
-   "s": 17.262,
-   "e": 17.512
-  },
-  {
-   "shot": 13,
-   "w": "Every",
-   "s": 17.661,
-   "e": 17.912
-  },
-  {
-   "shot": 13,
+   "shot": 5,
    "w": "single",
-   "s": 17.912,
-   "e": 18.197
+   "s": 5.239,
+   "e": 5.528
+  },
+  {
+   "shot": 5,
+   "w": "dog",
+   "s": 5.528,
+   "e": 5.71
+  },
+  {
+   "shot": 5,
+   "w": "on",
+   "s": 5.71,
+   "e": 5.856
+  },
+  {
+   "shot": 5,
+   "w": "Maple",
+   "s": 5.856,
+   "e": 6.109
+  },
+  {
+   "shot": 5,
+   "w": "Street",
+   "s": 6.109,
+   "e": 6.398
+  },
+  {
+   "shot": 6,
+   "w": "barks",
+   "s": 6.398,
+   "e": 6.651
+  },
+  {
+   "shot": 6,
+   "w": "at",
+   "s": 6.651,
+   "e": 6.797
+  },
+  {
+   "shot": 6,
+   "w": "the",
+   "s": 6.797,
+   "e": 6.979
+  },
+  {
+   "shot": 6,
+   "w": "windows,",
+   "s": 6.979,
+   "e": 7.304
+  },
+  {
+   "shot": 6,
+   "w": "all",
+   "s": 7.372,
+   "e": 7.554
+  },
+  {
+   "shot": 6,
+   "w": "at",
+   "s": 7.554,
+   "e": 7.7
+  },
+  {
+   "shot": 6,
+   "w": "once.",
+   "s": 7.7,
+   "e": 7.918
+  },
+  {
+   "shot": 7,
+   "w": "Because",
+   "s": 8.068,
+   "e": 8.392
+  },
+  {
+   "shot": 7,
+   "w": "that's",
+   "s": 8.392,
+   "e": 8.681
+  },
+  {
+   "shot": 7,
+   "w": "when",
+   "s": 8.681,
+   "e": 8.899
+  },
+  {
+   "shot": 7,
+   "w": "the",
+   "s": 8.899,
+   "e": 9.081
+  },
+  {
+   "shot": 7,
+   "w": "Mailman",
+   "s": 9.081,
+   "e": 9.405
+  },
+  {
+   "shot": 7,
+   "w": "walks.",
+   "s": 9.405,
+   "e": 9.658
+  },
+  {
+   "shot": 8,
+   "w": "Tall.",
+   "s": 9.808,
+   "e": 10.026
+  },
+  {
+   "shot": 8,
+   "w": "Gray",
+   "s": 10.176,
+   "e": 10.394
+  },
+  {
+   "shot": 8,
+   "w": "uniform.",
+   "s": 10.394,
+   "e": 10.718
+  },
+  {
+   "shot": 9,
+   "w": "No",
+   "s": 10.869,
+   "e": 11.015
+  },
+  {
+   "shot": 9,
+   "w": "face,",
+   "s": 11.015,
+   "e": 11.232
+  },
+  {
+   "shot": 9,
+   "w": "just",
+   "s": 11.301,
+   "e": 11.518
+  },
+  {
+   "shot": 9,
+   "w": "a",
+   "s": 11.518,
+   "e": 11.629
+  },
+  {
+   "shot": 9,
+   "w": "porch",
+   "s": 11.629,
+   "e": 11.882
+  },
+  {
+   "shot": 9,
+   "w": "light",
+   "s": 11.882,
+   "e": 12.135
+  },
+  {
+   "shot": 9,
+   "w": "where",
+   "s": 12.135,
+   "e": 12.388
+  },
+  {
+   "shot": 9,
+   "w": "his",
+   "s": 12.388,
+   "e": 12.57
+  },
+  {
+   "shot": 9,
+   "w": "head",
+   "s": 12.57,
+   "e": 12.788
+  },
+  {
+   "shot": 9,
+   "w": "should",
+   "s": 12.788,
+   "e": 13.077
+  },
+  {
+   "shot": 9,
+   "w": "be.",
+   "s": 13.077,
+   "e": 13.223
+  },
+  {
+   "shot": 10,
+   "w": "Pushing",
+   "s": 13.373,
+   "e": 13.698
+  },
+  {
+   "shot": 10,
+   "w": "an",
+   "s": 13.698,
+   "e": 13.844
+  },
+  {
+   "shot": 10,
+   "w": "empty",
+   "s": 13.844,
+   "e": 14.097
+  },
+  {
+   "shot": 10,
+   "w": "stroller.",
+   "s": 14.097,
+   "e": 14.457
+  },
+  {
+   "shot": 11,
+   "w": "I've",
+   "s": 14.607,
+   "e": 14.825
+  },
+  {
+   "shot": 11,
+   "w": "guarded",
+   "s": 14.825,
+   "e": 15.149
+  },
+  {
+   "shot": 11,
+   "w": "Milo",
+   "s": 15.149,
+   "e": 15.367
+  },
+  {
+   "shot": 11,
+   "w": "since",
+   "s": 15.367,
+   "e": 15.62
+  },
+  {
+   "shot": 11,
+   "w": "the",
+   "s": 15.62,
+   "e": 15.802
+  },
+  {
+   "shot": 11,
+   "w": "day",
+   "s": 15.802,
+   "e": 15.984
+  },
+  {
+   "shot": 11,
+   "w": "he",
+   "s": 15.984,
+   "e": 16.13
+  },
+  {
+   "shot": 11,
+   "w": "came",
+   "s": 16.13,
+   "e": 16.347
+  },
+  {
+   "shot": 11,
+   "w": "home.",
+   "s": 16.347,
+   "e": 16.565
+  },
+  {
+   "shot": 12,
+   "w": "Eight",
+   "s": 16.715,
+   "e": 16.969
+  },
+  {
+   "shot": 12,
+   "w": "years.",
+   "s": 16.969,
+   "e": 17.222
+  },
+  {
+   "shot": 12,
+   "w": "Every",
+   "s": 17.372,
+   "e": 17.625
+  },
+  {
+   "shot": 12,
+   "w": "single",
+   "s": 17.625,
+   "e": 17.914
+  },
+  {
+   "shot": 12,
+   "w": "midnight.",
+   "s": 17.914,
+   "e": 18.274
   },
   {
    "shot": 13,
-   "w": "midnight.",
-   "s": 18.197,
-   "e": 18.553
-  },
-  {
-   "shot": 14,
    "w": "But",
-   "s": 18.702,
-   "e": 18.882
+   "s": 18.424,
+   "e": 18.606
   },
   {
-   "shot": 14,
+   "shot": 13,
    "w": "lately",
-   "s": 18.882,
-   "e": 19.168
+   "s": 18.606,
+   "e": 18.895
   },
   {
-   "shot": 14,
+   "shot": 13,
    "w": "my",
-   "s": 19.168,
-   "e": 19.313
+   "s": 18.895,
+   "e": 19.041
   },
   {
-   "shot": 14,
+   "shot": 13,
    "w": "knees",
-   "s": 19.313,
-   "e": 19.563
+   "s": 19.041,
+   "e": 19.294
+  },
+  {
+   "shot": 13,
+   "w": "hurt.",
+   "s": 19.294,
+   "e": 19.512
   },
   {
    "shot": 14,
-   "w": "hurt.",
-   "s": 19.563,
-   "e": 19.779
-  },
-  {
-   "shot": 15,
    "w": "My",
-   "s": 19.927,
-   "e": 20.072
+   "s": 19.662,
+   "e": 19.809
   },
   {
-   "shot": 15,
+   "shot": 14,
    "w": "eyes",
-   "s": 20.072,
-   "e": 20.288
+   "s": 19.809,
+   "e": 20.026
   },
   {
-   "shot": 15,
+   "shot": 14,
    "w": "are",
-   "s": 20.288,
-   "e": 20.468
+   "s": 20.026,
+   "e": 20.208
+  },
+  {
+   "shot": 14,
+   "w": "cloudy.",
+   "s": 20.208,
+   "e": 20.497
   },
   {
    "shot": 15,
-   "w": "cloudy.",
-   "s": 20.468,
-   "e": 20.753
-  },
-  {
-   "shot": 16,
    "w": "And",
-   "s": 20.902,
-   "e": 21.082
+   "s": 20.647,
+   "e": 20.829
   },
   {
-   "shot": 16,
+   "shot": 15,
    "w": "last",
-   "s": 21.082,
-   "e": 21.298
+   "s": 20.829,
+   "e": 21.047
   },
   {
-   "shot": 16,
+   "shot": 15,
    "w": "night,",
-   "s": 21.298,
-   "e": 21.548
+   "s": 21.047,
+   "e": 21.3
   },
   {
-   "shot": 16,
+   "shot": 15,
    "w": "for",
-   "s": 21.616,
-   "e": 21.796
+   "s": 21.368,
+   "e": 21.55
   },
   {
-   "shot": 16,
+   "shot": 15,
    "w": "the",
-   "s": 21.796,
-   "e": 21.976
+   "s": 21.55,
+   "e": 21.732
   },
   {
-   "shot": 16,
+   "shot": 15,
    "w": "first",
-   "s": 21.976,
-   "e": 22.226
+   "s": 21.732,
+   "e": 21.985
   },
   {
-   "shot": 16,
+   "shot": 15,
    "w": "time",
-   "s": 22.226,
-   "e": 22.441
+   "s": 21.985,
+   "e": 22.203
+  },
+  {
+   "shot": 15,
+   "w": "ever,",
+   "s": 22.203,
+   "e": 22.42
   },
   {
    "shot": 16,
-   "w": "ever,",
-   "s": 22.441,
-   "e": 22.657
-  },
-  {
-   "shot": 17,
    "w": "I",
-   "s": 22.724,
-   "e": 22.834
+   "s": 22.488,
+   "e": 22.599
   },
   {
-   "shot": 17,
+   "shot": 16,
    "w": "slept",
-   "s": 22.834,
-   "e": 23.085
+   "s": 22.599,
+   "e": 22.852
   },
   {
-   "shot": 17,
+   "shot": 16,
    "w": "through",
-   "s": 23.085,
-   "e": 23.405
+   "s": 22.852,
+   "e": 23.177
+  },
+  {
+   "shot": 16,
+   "w": "it.",
+   "s": 23.177,
+   "e": 23.323
   },
   {
    "shot": 17,
-   "w": "it.",
-   "s": 23.405,
-   "e": 23.55
-  },
-  {
-   "shot": 18,
    "w": "I",
-   "s": 23.699,
-   "e": 23.809
+   "s": 23.473,
+   "e": 23.584
   },
   {
-   "shot": 18,
+   "shot": 17,
    "w": "woke",
-   "s": 23.809,
-   "e": 24.024
+   "s": 23.584,
+   "e": 23.802
   },
   {
-   "shot": 18,
+   "shot": 17,
    "w": "up",
-   "s": 24.024,
-   "e": 24.169
+   "s": 23.802,
+   "e": 23.948
   },
   {
-   "shot": 18,
+   "shot": 17,
    "w": "to",
-   "s": 24.169,
-   "e": 24.314
+   "s": 23.948,
+   "e": 24.095
   },
   {
-   "shot": 18,
+   "shot": 17,
    "w": "the",
-   "s": 24.314,
-   "e": 24.494
+   "s": 24.095,
+   "e": 24.276
   },
   {
-   "shot": 18,
+   "shot": 17,
    "w": "stroller",
-   "s": 24.494,
-   "e": 24.85
+   "s": 24.276,
+   "e": 24.636
   },
   {
-   "shot": 18,
+   "shot": 17,
    "w": "wheels",
-   "s": 24.85,
-   "e": 25.136
+   "s": 24.636,
+   "e": 24.925
+  },
+  {
+   "shot": 17,
+   "w": "squeaking.",
+   "s": 24.925,
+   "e": 25.32
   },
   {
    "shot": 18,
-   "w": "squeaking.",
-   "s": 25.136,
-   "e": 25.527
-  },
-  {
-   "shot": 19,
    "w": "Right",
-   "s": 25.676,
-   "e": 25.926
+   "s": 25.471,
+   "e": 25.724
   },
   {
-   "shot": 19,
+   "shot": 18,
    "w": "outside",
-   "s": 25.926,
-   "e": 26.247
+   "s": 25.724,
+   "e": 26.048
   },
   {
-   "shot": 19,
+   "shot": 18,
    "w": "Milo's",
-   "s": 26.247,
-   "e": 26.533
+   "s": 26.048,
+   "e": 26.337
+  },
+  {
+   "shot": 18,
+   "w": "window.",
+   "s": 26.337,
+   "e": 26.625
   },
   {
    "shot": 19,
-   "w": "window.",
-   "s": 26.533,
-   "e": 26.818
-  },
-  {
-   "shot": 20,
    "w": "His",
-   "s": 26.967,
-   "e": 27.147
+   "s": 26.776,
+   "e": 26.958
   },
   {
-   "shot": 20,
+   "shot": 19,
    "w": "light",
-   "s": 27.147,
-   "e": 27.398
+   "s": 26.958,
+   "e": 27.211
   },
   {
-   "shot": 20,
+   "shot": 19,
    "w": "was",
-   "s": 27.398,
-   "e": 27.578
+   "s": 27.211,
+   "e": 27.393
   },
   {
-   "shot": 20,
+   "shot": 19,
    "w": "shining",
-   "s": 27.578,
-   "e": 27.899
+   "s": 27.393,
+   "e": 27.717
   },
   {
-   "shot": 20,
+   "shot": 19,
    "w": "through",
-   "s": 27.899,
-   "e": 28.22
+   "s": 27.717,
+   "e": 28.041
   },
   {
-   "shot": 20,
+   "shot": 19,
    "w": "the",
-   "s": 28.22,
-   "e": 28.4
+   "s": 28.041,
+   "e": 28.223
   },
   {
-   "shot": 20,
+   "shot": 19,
    "w": "glass.",
-   "s": 28.4,
-   "e": 28.65
+   "s": 28.223,
+   "e": 28.476
   },
   {
-   "shot": 21,
+   "shot": 20,
    "w": "Milo",
-   "s": 28.799,
-   "e": 29.014
+   "s": 28.627,
+   "e": 28.844
   },
   {
-   "shot": 21,
+   "shot": 20,
    "w": "was",
-   "s": 29.014,
-   "e": 29.194
+   "s": 28.844,
+   "e": 29.026
   },
   {
-   "shot": 21,
+   "shot": 20,
    "w": "standing",
-   "s": 29.194,
-   "e": 29.55
+   "s": 29.026,
+   "e": 29.386
   },
   {
-   "shot": 21,
+   "shot": 20,
    "w": "up",
-   "s": 29.55,
-   "e": 29.695
+   "s": 29.386,
+   "e": 29.532
   },
   {
-   "shot": 21,
+   "shot": 20,
    "w": "in",
-   "s": 29.695,
-   "e": 29.84
+   "s": 29.532,
+   "e": 29.679
   },
   {
-   "shot": 21,
+   "shot": 20,
    "w": "bed,",
-   "s": 29.84,
-   "e": 30.02
+   "s": 29.679,
+   "e": 29.861
   },
   {
-   "shot": 22,
+   "shot": 21,
    "w": "eyes",
-   "s": 30.088,
-   "e": 30.303
+   "s": 29.929,
+   "e": 30.147
   },
   {
-   "shot": 22,
+   "shot": 21,
    "w": "open,",
-   "s": 30.303,
-   "e": 30.518
+   "s": 30.147,
+   "e": 30.364
   },
   {
-   "shot": 22,
+   "shot": 21,
    "w": "walking",
-   "s": 30.586,
-   "e": 30.907
+   "s": 30.433,
+   "e": 30.757
   },
   {
-   "shot": 22,
+   "shot": 21,
    "w": "toward",
-   "s": 30.907,
-   "e": 31.193
+   "s": 30.757,
+   "e": 31.045
   },
   {
-   "shot": 22,
+   "shot": 21,
    "w": "it.",
-   "s": 31.193,
-   "e": 31.337
+   "s": 31.045,
+   "e": 31.192
   },
   {
-   "shot": 23,
+   "shot": 22,
    "w": "I",
-   "s": 31.486,
-   "e": 31.596
+   "s": 31.342,
+   "e": 31.453
   },
   {
-   "shot": 23,
+   "shot": 22,
    "w": "tried",
-   "s": 31.596,
-   "e": 31.847
+   "s": 31.453,
+   "e": 31.706
   },
   {
-   "shot": 23,
+   "shot": 22,
    "w": "to",
-   "s": 31.847,
-   "e": 31.991
+   "s": 31.706,
+   "e": 31.853
+  },
+  {
+   "shot": 22,
+   "w": "yell.",
+   "s": 31.853,
+   "e": 32.07
   },
   {
    "shot": 23,
-   "w": "yell.",
-   "s": 31.991,
-   "e": 32.207
-  },
-  {
-   "shot": 24,
    "w": "Nothing",
-   "s": 32.356,
-   "e": 32.676
+   "s": 32.221,
+   "e": 32.545
   },
   {
-   "shot": 24,
+   "shot": 23,
    "w": "came",
-   "s": 32.676,
-   "e": 32.892
+   "s": 32.545,
+   "e": 32.762
   },
   {
-   "shot": 24,
+   "shot": 23,
    "w": "out.",
-   "s": 32.892,
-   "e": 33.072
+   "s": 32.762,
+   "e": 32.944
   },
   {
-   "shot": 25,
+   "shot": 24,
    "w": "So",
-   "s": 33.221,
-   "e": 33.366
+   "s": 33.095,
+   "e": 33.241
   },
   {
-   "shot": 25,
+   "shot": 24,
    "w": "I",
-   "s": 33.366,
-   "e": 33.475
+   "s": 33.241,
+   "e": 33.352
   },
   {
-   "shot": 25,
+   "shot": 24,
    "w": "ran.",
-   "s": 33.475,
-   "e": 33.655
+   "s": 33.352,
+   "e": 33.534
   },
   {
-   "shot": 26,
+   "shot": 25,
    "w": "Down",
-   "s": 33.804,
-   "e": 34.019
+   "s": 33.684,
+   "e": 33.902
   },
   {
-   "shot": 26,
+   "shot": 25,
    "w": "the",
-   "s": 34.019,
-   "e": 34.199
+   "s": 33.902,
+   "e": 34.084
   },
   {
-   "shot": 26,
+   "shot": 25,
    "w": "hall,",
-   "s": 34.199,
-   "e": 34.415
+   "s": 34.084,
+   "e": 34.301
   },
   {
-   "shot": 27,
+   "shot": 26,
    "w": "through",
-   "s": 34.482,
-   "e": 34.803
+   "s": 34.37,
+   "e": 34.694
   },
   {
-   "shot": 27,
+   "shot": 26,
    "w": "the",
-   "s": 34.803,
-   "e": 34.983
+   "s": 34.694,
+   "e": 34.876
   },
   {
-   "shot": 27,
+   "shot": 26,
    "w": "screen",
-   "s": 34.983,
-   "e": 35.269
+   "s": 34.876,
+   "e": 35.165
+  },
+  {
+   "shot": 26,
+   "w": "door,",
+   "s": 35.165,
+   "e": 35.382
   },
   {
    "shot": 27,
-   "w": "door,",
-   "s": 35.269,
-   "e": 35.484
-  },
-  {
-   "shot": 28,
    "w": "into",
-   "s": 35.552,
-   "e": 35.767
+   "s": 35.45,
+   "e": 35.668
   },
   {
-   "shot": 28,
+   "shot": 27,
    "w": "the",
-   "s": 35.767,
-   "e": 35.947
+   "s": 35.668,
+   "e": 35.85
   },
   {
-   "shot": 28,
+   "shot": 27,
    "w": "yard.",
-   "s": 35.947,
-   "e": 36.163
+   "s": 35.85,
+   "e": 36.067
   },
   {
-   "shot": 29,
+   "shot": 28,
    "w": "I",
-   "s": 36.311,
-   "e": 36.421
+   "s": 36.218,
+   "e": 36.329
   },
   {
-   "shot": 29,
+   "shot": 28,
    "w": "put",
-   "s": 36.421,
-   "e": 36.601
+   "s": 36.329,
+   "e": 36.511
   },
   {
-   "shot": 29,
+   "shot": 28,
    "w": "myself",
-   "s": 36.601,
-   "e": 36.887
+   "s": 36.511,
+   "e": 36.799
   },
   {
-   "shot": 29,
+   "shot": 28,
    "w": "between",
-   "s": 36.887,
-   "e": 37.208
+   "s": 36.799,
+   "e": 37.124
+  },
+  {
+   "shot": 28,
+   "w": "them,",
+   "s": 37.124,
+   "e": 37.341
   },
   {
    "shot": 29,
-   "w": "them,",
-   "s": 37.208,
-   "e": 37.423
-  },
-  {
-   "shot": 30,
    "w": "and",
-   "s": 37.491,
-   "e": 37.671
+   "s": 37.409,
+   "e": 37.591
   },
   {
-   "shot": 30,
+   "shot": 29,
    "w": "I",
-   "s": 37.671,
-   "e": 37.78
+   "s": 37.591,
+   "e": 37.702
   },
   {
-   "shot": 30,
+   "shot": 29,
    "w": "howled",
-   "s": 37.78,
-   "e": 38.066
+   "s": 37.702,
+   "e": 37.991
   },
   {
-   "shot": 31,
+   "shot": 30,
    "w": "so",
-   "s": 38.066,
-   "e": 38.211
+   "s": 37.991,
+   "e": 38.137
   },
   {
-   "shot": 31,
+   "shot": 30,
    "w": "hard",
-   "s": 38.211,
-   "e": 38.426
+   "s": 38.137,
+   "e": 38.355
   },
   {
-   "shot": 31,
+   "shot": 30,
    "w": "my",
-   "s": 38.426,
-   "e": 38.571
+   "s": 38.355,
+   "e": 38.501
   },
   {
-   "shot": 31,
+   "shot": 30,
    "w": "whole",
-   "s": 38.571,
-   "e": 38.821
+   "s": 38.501,
+   "e": 38.754
   },
   {
-   "shot": 31,
+   "shot": 30,
    "w": "body",
-   "s": 38.821,
-   "e": 39.037
+   "s": 38.754,
+   "e": 38.972
+  },
+  {
+   "shot": 30,
+   "w": "shook.",
+   "s": 38.972,
+   "e": 39.225
   },
   {
    "shot": 31,
-   "w": "shook.",
-   "s": 39.037,
-   "e": 39.287
-  },
-  {
-   "shot": 32,
    "w": "Then",
-   "s": 39.436,
-   "e": 39.651
+   "s": 39.375,
+   "e": 39.593
   },
   {
-   "shot": 32,
+   "shot": 31,
    "w": "the",
-   "s": 39.651,
-   "e": 39.831
+   "s": 39.593,
+   "e": 39.775
   },
   {
-   "shot": 32,
+   "shot": 31,
    "w": "Hendersons'",
-   "s": 39.831,
-   "e": 40.293
+   "s": 39.775,
+   "e": 40.241
   },
   {
-   "shot": 32,
+   "shot": 31,
    "w": "dog",
-   "s": 40.293,
-   "e": 40.473
+   "s": 40.241,
+   "e": 40.423
   },
   {
-   "shot": 32,
+   "shot": 31,
    "w": "barked.",
-   "s": 40.473,
-   "e": 40.759
+   "s": 40.423,
+   "e": 40.712
   },
   {
-   "shot": 33,
+   "shot": 32,
    "w": "Then",
-   "s": 40.908,
-   "e": 41.123
+   "s": 40.862,
+   "e": 41.08
   },
   {
-   "shot": 33,
+   "shot": 32,
    "w": "the",
-   "s": 41.123,
-   "e": 41.303
+   "s": 41.08,
+   "e": 41.262
+  },
+  {
+   "shot": 32,
+   "w": "Parks'.",
+   "s": 41.262,
+   "e": 41.55
   },
   {
    "shot": 33,
-   "w": "Parks'.",
-   "s": 41.303,
-   "e": 41.589
-  },
-  {
-   "shot": 34,
    "w": "Then",
-   "s": 41.738,
-   "e": 41.953
+   "s": 41.701,
+   "e": 41.918
   },
   {
-   "shot": 34,
+   "shot": 33,
    "w": "every",
-   "s": 41.953,
-   "e": 42.203
+   "s": 41.918,
+   "e": 42.171
   },
   {
-   "shot": 34,
+   "shot": 33,
    "w": "dog",
-   "s": 42.203,
-   "e": 42.383
+   "s": 42.171,
+   "e": 42.353
   },
   {
-   "shot": 34,
+   "shot": 33,
    "w": "on",
-   "s": 42.383,
-   "e": 42.528
+   "s": 42.353,
+   "e": 42.5
   },
   {
-   "shot": 34,
+   "shot": 33,
    "w": "Maple",
-   "s": 42.528,
-   "e": 42.779
+   "s": 42.5,
+   "e": 42.753
+  },
+  {
+   "shot": 33,
+   "w": "Street.",
+   "s": 42.753,
+   "e": 43.042
   },
   {
    "shot": 34,
-   "w": "Street.",
-   "s": 42.779,
-   "e": 43.064
-  },
-  {
-   "shot": 35,
    "w": "The",
-   "s": 43.213,
-   "e": 43.393
+   "s": 43.192,
+   "e": 43.374
   },
   {
-   "shot": 35,
+   "shot": 34,
    "w": "Mailman",
-   "s": 43.393,
-   "e": 43.714
+   "s": 43.374,
+   "e": 43.698
+  },
+  {
+   "shot": 34,
+   "w": "stopped.",
+   "s": 43.698,
+   "e": 44.022
   },
   {
    "shot": 35,
-   "w": "stopped.",
-   "s": 43.714,
-   "e": 44.035
-  },
-  {
-   "shot": 36,
    "w": "He",
-   "s": 44.184,
-   "e": 44.329
+   "s": 44.173,
+   "e": 44.319
   },
   {
-   "shot": 36,
+   "shot": 35,
    "w": "leaned",
-   "s": 44.329,
-   "e": 44.614
+   "s": 44.319,
+   "e": 44.608
+  },
+  {
+   "shot": 35,
+   "w": "down.",
+   "s": 44.608,
+   "e": 44.825
   },
   {
    "shot": 36,
-   "w": "down.",
-   "s": 44.614,
-   "e": 44.83
-  },
-  {
-   "shot": 37,
    "w": "And",
-   "s": 44.979,
-   "e": 45.159
+   "s": 44.976,
+   "e": 45.158
   },
   {
-   "shot": 37,
+   "shot": 36,
    "w": "his",
-   "s": 45.159,
-   "e": 45.339
+   "s": 45.158,
+   "e": 45.34
   },
   {
-   "shot": 37,
+   "shot": 36,
    "w": "light",
-   "s": 45.339,
-   "e": 45.589
+   "s": 45.34,
+   "e": 45.593
+  },
+  {
+   "shot": 36,
+   "w": "turned\u2026",
+   "s": 45.593,
+   "e": 45.882
   },
   {
    "shot": 37,
-   "w": "turned\u2026",
-   "s": 45.589,
-   "e": 45.875
-  },
-  {
-   "shot": 38,
    "w": "toward",
-   "s": 46.112,
-   "e": 46.397
+   "s": 46.121,
+   "e": 46.41
+  },
+  {
+   "shot": 37,
+   "w": "me.",
+   "s": 46.41,
+   "e": 46.556
   },
   {
    "shot": 38,
-   "w": "me.",
-   "s": 46.397,
-   "e": 46.542
-  },
-  {
-   "shot": 39,
    "w": "That's",
-   "s": 46.691,
-   "e": 46.977
+   "s": 46.706,
+   "e": 46.995
   },
   {
-   "shot": 39,
+   "shot": 38,
    "w": "when",
-   "s": 46.977,
-   "e": 47.192
+   "s": 46.995,
+   "e": 47.213
   },
   {
-   "shot": 39,
+   "shot": 38,
    "w": "I",
-   "s": 47.192,
-   "e": 47.302
+   "s": 47.213,
+   "e": 47.323
+  },
+  {
+   "shot": 38,
+   "w": "understood.",
+   "s": 47.323,
+   "e": 47.754
   },
   {
    "shot": 39,
-   "w": "understood.",
-   "s": 47.302,
-   "e": 47.728
-  },
-  {
-   "shot": 40,
    "w": "The",
-   "s": 47.877,
-   "e": 48.057
+   "s": 47.905,
+   "e": 48.087
   },
   {
-   "shot": 40,
+   "shot": 39,
    "w": "stroller",
-   "s": 48.057,
-   "e": 48.413
+   "s": 48.087,
+   "e": 48.447
   },
   {
-   "shot": 40,
+   "shot": 39,
    "w": "was",
-   "s": 48.413,
-   "e": 48.593
+   "s": 48.447,
+   "e": 48.629
   },
   {
-   "shot": 40,
+   "shot": 39,
    "w": "never",
-   "s": 48.593,
-   "e": 48.844
+   "s": 48.629,
+   "e": 48.882
   },
   {
-   "shot": 40,
+   "shot": 39,
    "w": "for",
-   "s": 48.844,
-   "e": 49.024
+   "s": 48.882,
+   "e": 49.064
+  },
+  {
+   "shot": 39,
+   "w": "Milo.",
+   "s": 49.064,
+   "e": 49.281
   },
   {
    "shot": 40,
-   "w": "Milo.",
-   "s": 49.024,
-   "e": 49.239
-  },
-  {
-   "shot": 41,
    "w": "He",
-   "s": 49.388,
-   "e": 49.533
+   "s": 49.432,
+   "e": 49.578
   },
   {
-   "shot": 41,
+   "shot": 40,
    "w": "lifted",
-   "s": 49.533,
-   "e": 49.819
+   "s": 49.578,
+   "e": 49.867
   },
   {
-   "shot": 41,
+   "shot": 40,
    "w": "me",
-   "s": 49.819,
-   "e": 49.963
+   "s": 49.867,
+   "e": 50.013
   },
   {
-   "shot": 41,
+   "shot": 40,
    "w": "in",
-   "s": 49.963,
-   "e": 50.108
+   "s": 50.013,
+   "e": 50.159
   },
   {
-   "shot": 41,
+   "shot": 40,
    "w": "so",
-   "s": 50.108,
-   "e": 50.253
+   "s": 50.159,
+   "e": 50.306
+  },
+  {
+   "shot": 40,
+   "w": "gently.",
+   "s": 50.306,
+   "e": 50.594
   },
   {
    "shot": 41,
-   "w": "gently.",
-   "s": 50.253,
-   "e": 50.539
-  },
-  {
-   "shot": 42,
    "w": "It",
-   "s": 50.688,
-   "e": 50.833
+   "s": 50.745,
+   "e": 50.891
   },
   {
-   "shot": 42,
+   "shot": 41,
    "w": "didn't",
-   "s": 50.833,
-   "e": 51.118
+   "s": 50.891,
+   "e": 51.18
   },
   {
-   "shot": 42,
+   "shot": 41,
    "w": "hurt",
-   "s": 51.118,
-   "e": 51.334
+   "s": 51.18,
+   "e": 51.397
   },
   {
-   "shot": 42,
+   "shot": 41,
    "w": "at",
-   "s": 51.334,
-   "e": 51.478
+   "s": 51.397,
+   "e": 51.544
   },
   {
-   "shot": 42,
+   "shot": 41,
    "w": "all.",
-   "s": 51.478,
-   "e": 51.658
+   "s": 51.544,
+   "e": 51.726
   },
   {
-   "shot": 43,
+   "shot": 42,
    "w": "Milo",
-   "s": 51.807,
-   "e": 52.023
+   "s": 51.876,
+   "e": 52.094
   },
   {
-   "shot": 43,
+   "shot": 42,
    "w": "cried",
-   "s": 52.023,
-   "e": 52.273
+   "s": 52.094,
+   "e": 52.347
   },
   {
-   "shot": 43,
+   "shot": 42,
    "w": "into",
-   "s": 52.273,
-   "e": 52.488
+   "s": 52.347,
+   "e": 52.564
   },
   {
-   "shot": 43,
+   "shot": 42,
    "w": "my",
-   "s": 52.488,
-   "e": 52.633
+   "s": 52.564,
+   "e": 52.711
   },
   {
-   "shot": 43,
+   "shot": 42,
    "w": "fur",
-   "s": 52.633,
-   "e": 52.813
+   "s": 52.711,
+   "e": 52.893
   },
   {
-   "shot": 43,
+   "shot": 42,
    "w": "all",
-   "s": 52.813,
-   "e": 52.993
+   "s": 52.893,
+   "e": 53.075
+  },
+  {
+   "shot": 42,
+   "w": "morning.",
+   "s": 53.075,
+   "e": 53.399
   },
   {
    "shot": 43,
-   "w": "morning.",
-   "s": 52.993,
-   "e": 53.314
-  },
-  {
-   "shot": 44,
    "w": "Next",
-   "s": 53.463,
-   "e": 53.678
+   "s": 53.549,
+   "e": 53.767
   },
   {
-   "shot": 44,
+   "shot": 43,
    "w": "spring,",
-   "s": 53.678,
-   "e": 53.964
+   "s": 53.767,
+   "e": 54.055
   },
   {
-   "shot": 44,
+   "shot": 43,
    "w": "a",
-   "s": 54.032,
-   "e": 54.141
+   "s": 54.124,
+   "e": 54.235
   },
   {
-   "shot": 44,
+   "shot": 43,
    "w": "baby",
-   "s": 54.141,
-   "e": 54.357
+   "s": 54.235,
+   "e": 54.452
   },
   {
-   "shot": 44,
+   "shot": 43,
    "w": "girl",
-   "s": 54.357,
-   "e": 54.572
+   "s": 54.452,
+   "e": 54.67
   },
   {
-   "shot": 44,
+   "shot": 43,
    "w": "came",
-   "s": 54.572,
-   "e": 54.787
+   "s": 54.67,
+   "e": 54.887
   },
   {
-   "shot": 44,
+   "shot": 43,
    "w": "home",
-   "s": 54.787,
-   "e": 55.002
+   "s": 54.887,
+   "e": 55.105
   },
   {
-   "shot": 44,
+   "shot": 43,
    "w": "three",
-   "s": 55.002,
-   "e": 55.253
+   "s": 55.105,
+   "e": 55.358
   },
   {
-   "shot": 44,
+   "shot": 43,
    "w": "houses",
-   "s": 55.253,
-   "e": 55.539
+   "s": 55.358,
+   "e": 55.646
+  },
+  {
+   "shot": 43,
+   "w": "down,",
+   "s": 55.646,
+   "e": 55.864
   },
   {
    "shot": 44,
-   "w": "down,",
-   "s": 55.539,
-   "e": 55.754
-  },
-  {
-   "shot": 45,
    "w": "with",
-   "s": 55.821,
-   "e": 56.037
+   "s": 55.932,
+   "e": 56.15
   },
   {
-   "shot": 45,
+   "shot": 44,
    "w": "a",
-   "s": 56.037,
-   "e": 56.146
+   "s": 56.15,
+   "e": 56.261
+  },
+  {
+   "shot": 44,
+   "w": "puppy.",
+   "s": 56.261,
+   "e": 56.514
   },
   {
    "shot": 45,
-   "w": "puppy.",
-   "s": 56.146,
-   "e": 56.397
-  },
-  {
-   "shot": 46,
    "w": "Every",
-   "s": 56.546,
-   "e": 56.796
+   "s": 56.664,
+   "e": 56.917
   },
   {
-   "shot": 46,
+   "shot": 45,
    "w": "midnight,",
-   "s": 56.796,
-   "e": 57.152
+   "s": 56.917,
+   "e": 57.277
   },
   {
-   "shot": 46,
+   "shot": 45,
    "w": "he",
-   "s": 57.22,
-   "e": 57.365
+   "s": 57.346,
+   "e": 57.492
   },
   {
-   "shot": 46,
+   "shot": 45,
    "w": "barks",
-   "s": 57.365,
-   "e": 57.615
+   "s": 57.492,
+   "e": 57.745
   },
   {
-   "shot": 46,
+   "shot": 45,
    "w": "at",
-   "s": 57.615,
-   "e": 57.76
+   "s": 57.745,
+   "e": 57.891
   },
   {
-   "shot": 46,
+   "shot": 45,
    "w": "her",
-   "s": 57.76,
-   "e": 57.94
+   "s": 57.891,
+   "e": 58.073
+  },
+  {
+   "shot": 45,
+   "w": "window.",
+   "s": 58.073,
+   "e": 58.362
   },
   {
    "shot": 46,
-   "w": "window.",
-   "s": 57.94,
-   "e": 58.226
-  },
-  {
-   "shot": 47,
    "w": "Like",
-   "s": 58.375,
-   "e": 58.59
+   "s": 58.512,
+   "e": 58.73
   },
   {
-   "shot": 47,
+   "shot": 46,
    "w": "he's",
-   "s": 58.59,
-   "e": 58.805
+   "s": 58.73,
+   "e": 58.947
   },
   {
-   "shot": 47,
+   "shot": 46,
    "w": "done",
-   "s": 58.805,
-   "e": 59.021
-  },
-  {
-   "shot": 47,
-   "w": "it",
-   "s": 59.021,
+   "s": 58.947,
    "e": 59.165
   },
   {
-   "shot": 47,
-   "w": "before.",
+   "shot": 46,
+   "w": "it",
    "s": 59.165,
-   "e": 59.451
+   "e": 59.311
+  },
+  {
+   "shot": 46,
+   "w": "before.",
+   "s": 59.311,
+   "e": 59.6
   }
  ],
  "shots": [
   {
-   "text": "In this town,",
+   "text": "If your dog stops barking",
    "shot": "WS",
    "angle": "low",
    "move": "push",
    "loc": "Maple Street, midnight",
-   "action": "The Mailman stands dead-centre in the road under a dead street lamp. His porch-light head glows; moths circle it. One hand rests on the empty pram. Fog rolls around his boots.",
-   "expr": "No face; the globe flickers once on 'town'.",
-   "fx": "Bloom on the globe; fog; moth particles; single wheel SQUEAK on frame 0.",
+   "action": "Frame 0: the Mailman stands dead-centre in the road under a dead street lamp, his porch-light head glowing and moths circling it. One gloved hand rests on the empty pram. Fog rolls around his boots. A dog barks off-screen, then stops on 'barking'.",
+   "expr": "No face; the globe flickers once on 'stops'.",
+   "fx": "Bloom halo on the globe; fog; moth particles; a wheel SQUEAK on frame 0; off-screen BARK-BARK cut to silence on 'barking'.",
    "index": 1,
    "start_f": 0,
-   "end_f": 13,
-   "dur": 0.583
+   "end_f": 24,
+   "dur": 1.042
   },
   {
-   "text": "if your dog ever",
+   "text": "at midnight,",
    "shot": "CU",
    "angle": "eye",
-   "move": "static",
-   "loc": "Neighbor's front window",
-   "action": "A beagle presses its paws to the glass, barking hard at the street.",
-   "expr": "Dog: open-mouth bark decal, angry brows.",
-   "fx": "Window glow behind; BARK hits on 'dog' and 'ever'.",
-   "index": 2,
-   "start_f": 14,
-   "end_f": 29,
-   "dur": 0.667
-  },
-  {
-   "text": "stops barking at midnight,",
-   "shot": "ECU",
-   "angle": "eye",
    "move": "push",
-   "loc": "Another window (darker house)",
-   "action": "A sleepy old basset hound on a windowsill cushion closes its mouth mid-bark and slumps down asleep.",
-   "expr": "Dog: bark \u2192 closed eyes.",
-   "fx": "All barking cuts to silence on 'midnight'; only the fog hum remains.",
-   "index": 3,
-   "start_f": 30,
-   "end_f": 53,
-   "dur": 1.0
+   "loc": "Neighbor's front window",
+   "action": "A beagle at a dark window has gone silent, mouth shut, staring out as the Mailman's white light slides across its face.",
+   "expr": "Beagle: frozen, scared (ears flattened, wide eyes).",
+   "fx": "Total silence; a single distant clock BONG.",
+   "index": 2,
+   "start_f": 25,
+   "end_f": 37,
+   "dur": 0.542
   },
   {
-   "text": "you're gone by morning.",
+   "text": "you vanish.",
    "shot": "MS",
    "angle": "high",
    "move": "pull",
-   "loc": "Kid's bedroom, dawn",
+   "loc": "That family's kid's bedroom, dawn",
    "action": "An empty bed with the sheets thrown back; the window wide open and curtains blowing. Outside, two thin pram-wheel tracks run through the dewy lawn.",
    "expr": "\u2014",
-   "fx": "Cold blue dawn light; curtains swaying; a soft wind gust.",
-   "index": 4,
-   "start_f": 54,
-   "end_f": 77,
-   "dur": 1.0
+   "fx": "Cold blue dawn; curtains swaying; wind gust. The rule is complete by 2.0 s.",
+   "index": 3,
+   "start_f": 38,
+   "end_f": 51,
+   "dur": 0.583
   },
   {
-   "text": "Every baby here comes home",
+   "text": "Every baby in this town comes home",
    "shot": "WS",
    "angle": "eye",
    "move": "static",
    "loc": "Maple Street, sunny day",
-   "action": "A station wagon pulls into a driveway. Dad lifts out a baby carrier while Mom waves to neighbours.",
+   "action": "A station wagon pulls into a driveway. Dad lifts a baby carrier out of the back seat while Mom waves to neighbours.",
    "expr": "Parents: big smiles.",
    "fx": "Warm day grade; birdsong under the music bed.",
-   "index": 5,
-   "start_f": 78,
-   "end_f": 105,
-   "dur": 1.167
+   "index": 4,
+   "start_f": 52,
+   "end_f": 87,
+   "dur": 1.5
   },
   {
    "text": "with a puppy.",
@@ -1519,13 +1487,13 @@
    "action": "A newborn baby sleeps beside a golden puppy curled next to it. The puppy lifts its head and wags its tail.",
    "expr": "Baby: sleeping decal; puppy: happy.",
    "fx": "Soft sparkle; a small squeak-toy SFX.",
-   "index": 6,
-   "start_f": 106,
-   "end_f": 122,
-   "dur": 0.708
+   "index": 5,
+   "start_f": 88,
+   "end_f": 105,
+   "dur": 0.75
   },
   {
-   "text": "At midnight, every dog on Maple Street",
+   "text": "At midnight, every single dog on Maple Street",
    "shot": "AERIAL",
    "angle": "top",
    "move": "push",
@@ -1533,10 +1501,10 @@
    "action": "A top-down drone view slowly descends over the street. Every house has one lit window with a tiny dog silhouette in it.",
    "expr": "\u2014",
    "fx": "Navy night grade, fog in the street; the clock-tower BONG starts on 'midnight'.",
-   "index": 7,
-   "start_f": 123,
-   "end_f": 162,
-   "dur": 1.667
+   "index": 6,
+   "start_f": 106,
+   "end_f": 153,
+   "dur": 2.0
   },
   {
    "text": "barks at the windows, all at once.",
@@ -1547,9 +1515,9 @@
    "action": "Low angle along a row of porches: dogs in every window bark in unison. The windows light up left to right.",
    "expr": "Dogs: barking decals.",
    "fx": "A wall of barking; a light ripple across the windows; slight camera shake.",
-   "index": 8,
-   "start_f": 163,
-   "end_f": 202,
+   "index": 7,
+   "start_f": 154,
+   "end_f": 193,
    "dur": 1.667
   },
   {
@@ -1561,9 +1529,9 @@
    "action": "The Mailman's silhouette appears out of the fog, pushing the pram toward camera with slow, even steps.",
    "expr": "\u2014",
    "fx": "Backlit fog; SQUEAK on each wheel turn (every ~0.5 s).",
-   "index": 9,
-   "start_f": 203,
-   "end_f": 243,
+   "index": 8,
+   "start_f": 194,
+   "end_f": 234,
    "dur": 1.708
   },
   {
@@ -1575,10 +1543,10 @@
    "action": "The camera tilts up from his polished boots along the grey uniform: buttons, satchel strap, then the gloves on the pram handle.",
    "expr": "\u2014",
    "fx": "Two hard cuts in the tilt on 'Tall.' and 'Gray' (impact stutter).",
-   "index": 10,
-   "start_f": 244,
-   "end_f": 268,
-   "dur": 1.042
+   "index": 9,
+   "start_f": 235,
+   "end_f": 260,
+   "dur": 1.083
   },
   {
    "text": "No face, just a porch light where his head should be.",
@@ -1589,9 +1557,9 @@
    "action": "His head: a frosted porch-light globe with a brass collar where the neck should be, buzzing, with moths circling.",
    "expr": "No face. The globe brightens on 'head'.",
    "fx": "Heavy bloom; electric BUZZ SFX; moth particles.",
-   "index": 11,
-   "start_f": 269,
-   "end_f": 328,
+   "index": 10,
+   "start_f": 261,
+   "end_f": 320,
    "dur": 2.5
   },
   {
@@ -1603,10 +1571,10 @@
    "action": "The camera tracks beside the navy pram as it rolls. Its quilt is folded back and the inside is in shadow.",
    "expr": "\u2014",
    "fx": "Squeaky-wheel SFX loud and close.",
-   "index": 12,
-   "start_f": 329,
-   "end_f": 357,
-   "dur": 1.208
+   "index": 11,
+   "start_f": 321,
+   "end_f": 350,
+   "dur": 1.25
   },
   {
    "text": "I've guarded Milo since the day he came home.",
@@ -1617,9 +1585,9 @@
    "action": "Seen low, through crib bars: baby Milo asleep in the crib under a mobile of little rockets. The narrator's point of view is at crib-rail height.",
    "expr": "Baby Milo: sleeping, smiling.",
    "fx": "Flashback sepia grade, soft vignette, gentle music-box notes.",
-   "index": 13,
-   "start_f": 358,
-   "end_f": 407,
+   "index": 12,
+   "start_f": 351,
+   "end_f": 400,
    "dur": 2.083
   },
   {
@@ -1631,9 +1599,9 @@
    "action": "Floor-level view beside the bed: Milo (8) sleeps hugging a stuffed dinosaur while the rocket night-light glows. In the foreground, the edge of a worn round dog bed, empty.",
    "expr": "Milo: peaceful sleep with a floating 'z'.",
    "fx": "Interior warm night grade; the clock ticks.",
-   "index": 14,
-   "start_f": 408,
-   "end_f": 448,
+   "index": 13,
+   "start_f": 401,
+   "end_f": 441,
    "dur": 1.708
   },
   {
@@ -1645,10 +1613,10 @@
    "action": "A slow dolly at knee height along the creaky floorboards past family photos. One photo shows Milo hugging a golden dog, framed so the dog is cropped out by the frame edge.",
    "expr": "\u2014",
    "fx": "Floorboard CREAK; a slight camera limp (rhythmic dip).",
-   "index": 15,
-   "start_f": 449,
-   "end_f": 477,
-   "dur": 1.208
+   "index": 14,
+   "start_f": 442,
+   "end_f": 471,
+   "dur": 1.25
   },
   {
    "text": "My eyes are cloudy.",
@@ -1659,9 +1627,9 @@
    "action": "Point of view: the hallway goes blurry and milky at the edges, and Milo's door at the end is soft.",
    "expr": "\u2014",
    "fx": "Radial blur, a milky haze over the frame and a heavy vignette.",
-   "index": 16,
-   "start_f": 478,
-   "end_f": 501,
+   "index": 15,
+   "start_f": 472,
+   "end_f": 495,
    "dur": 1.0
   },
   {
@@ -1673,10 +1641,10 @@
    "action": "The wall clock reads 11:58 as the second hand ticks.",
    "expr": "\u2014",
    "fx": "Each tick is loud; the music thins out.",
-   "index": 17,
-   "start_f": 502,
-   "end_f": 544,
-   "dur": 1.792
+   "index": 16,
+   "start_f": 496,
+   "end_f": 539,
+   "dur": 1.833
   },
   {
    "text": "I slept through it.",
@@ -1687,10 +1655,10 @@
    "action": "Point of view lying on the floor: Milo's bed sideways in frame. The eyelids close as the frame narrows to black from top and bottom.",
    "expr": "\u2014",
    "fx": "Eyelid wipe to black over about 6 frames; all sound drops.",
-   "index": 18,
-   "start_f": 545,
-   "end_f": 568,
-   "dur": 1.0
+   "index": 17,
+   "start_f": 540,
+   "end_f": 562,
+   "dur": 0.958
   },
   {
    "text": "I woke up to the stroller wheels squeaking.",
@@ -1701,10 +1669,10 @@
    "action": "From black, a hard cut to a pram wheel slowly turning on the wet pavement, a drop of water falling off its rim.",
    "expr": "\u2014",
    "fx": "Loud SQUEAK on 'squeaking'; a wet sheen on the street.",
-   "index": 19,
-   "start_f": 569,
-   "end_f": 615,
-   "dur": 1.958
+   "index": 18,
+   "start_f": 563,
+   "end_f": 610,
+   "dur": 2.0
   },
   {
    "text": "Right outside Milo's window.",
@@ -1715,10 +1683,10 @@
    "action": "The Mailman stands on the lawn facing the house with his globe head angled up at Milo's upstairs window. He is the only figure in the street, and the neighbour windows are dark.",
    "expr": "\u2014",
    "fx": "Warm-white beam from his head into the window; fog.",
-   "index": 20,
-   "start_f": 616,
-   "end_f": 646,
-   "dur": 1.292
+   "index": 19,
+   "start_f": 611,
+   "end_f": 642,
+   "dur": 1.333
   },
   {
    "text": "His light was shining through the glass.",
@@ -1729,9 +1697,9 @@
    "action": "A hard white beam crosses the dark bedroom through the window with dust drifting in it, and slides across the dinosaur poster.",
    "expr": "\u2014",
    "fx": "Volumetric light-shaft look (cone mesh plus additive gradient); dust particles.",
-   "index": 21,
-   "start_f": 647,
-   "end_f": 690,
+   "index": 20,
+   "start_f": 643,
+   "end_f": 686,
    "dur": 1.833
   },
   {
@@ -1743,9 +1711,9 @@
    "action": "Milo stands upright on his mattress, arms limp, facing the window. The beam lights his face.",
    "expr": "Milo: blank white eyes (no pupils), mouth closed: entranced.",
    "fx": "His eyes reflect the glow (emissive).",
-   "index": 22,
-   "start_f": 691,
-   "end_f": 721,
+   "index": 21,
+   "start_f": 687,
+   "end_f": 717,
    "dur": 1.292
   },
   {
@@ -1757,9 +1725,9 @@
    "action": "Floor level: Milo's bare feet step off the bed onto the rug and walk toward the window. The window latch lifts by itself.",
    "expr": "\u2014",
    "fx": "Soft footstep thuds; the latch CLICK.",
-   "index": 23,
-   "start_f": 722,
-   "end_f": 755,
+   "index": 22,
+   "start_f": 718,
+   "end_f": 751,
    "dur": 1.417
   },
   {
@@ -1771,9 +1739,9 @@
    "action": "Point of view from the doorway at knee height, pushing forward hard toward Milo's back silhouetted in the beam.",
    "expr": "\u2014",
    "fx": "Camera strain shake; a breath catches; still no voice.",
-   "index": 24,
-   "start_f": 756,
-   "end_f": 776,
+   "index": 23,
+   "start_f": 752,
+   "end_f": 772,
    "dur": 0.875
   },
   {
@@ -1785,10 +1753,10 @@
    "action": "Milo's hand slides the window up and cold fog curls in over the sill.",
    "expr": "\u2014",
    "fx": "Total silence beat (music out), with only the squeak, far away.",
-   "index": 25,
-   "start_f": 777,
-   "end_f": 796,
-   "dur": 0.833
+   "index": 24,
+   "start_f": 773,
+   "end_f": 793,
+   "dur": 0.875
   },
   {
    "text": "So I ran.",
@@ -1799,9 +1767,9 @@
    "action": "A fast low dolly down the hallway at floor level, the photo frames blurring past.",
    "expr": "\u2014",
    "fx": "Whip-blur; rapid thumps, a four-beat gallop rhythm (subtle clue); music slams back in.",
-   "index": 26,
-   "start_f": 797,
-   "end_f": 810,
+   "index": 25,
+   "start_f": 794,
+   "end_f": 807,
    "dur": 0.583
   },
   {
@@ -1813,9 +1781,9 @@
    "action": "From high above the stairwell, a blur shape too low and fast to read streaks down the stairs.",
    "expr": "\u2014",
    "fx": "Motion streak; a stutter cut mid-move.",
-   "index": 27,
-   "start_f": 811,
-   "end_f": 827,
+   "index": 26,
+   "start_f": 808,
+   "end_f": 824,
    "dur": 0.708
   },
   {
@@ -1827,10 +1795,10 @@
    "action": "The screen door bursts open toward camera at knee height. Nobody is visible; the door is just slamming.",
    "expr": "\u2014",
    "fx": "White flash frame (3 frames) on the BANG.",
-   "index": 28,
-   "start_f": 828,
-   "end_f": 852,
-   "dur": 1.042
+   "index": 27,
+   "start_f": 825,
+   "end_f": 850,
+   "dur": 1.083
   },
   {
    "text": "into the yard.",
@@ -1841,9 +1809,9 @@
    "action": "Low tracking shot over the wet grass straight at the Mailman's legs and the pram.",
    "expr": "\u2014",
    "fx": "Grass blades in the foreground whip past; fog.",
-   "index": 29,
-   "start_f": 853,
-   "end_f": 870,
+   "index": 28,
+   "start_f": 851,
+   "end_f": 868,
    "dur": 0.75
   },
   {
@@ -1855,9 +1823,9 @@
    "action": "Wide and backlit: the Mailman, a small dark four-legged silhouette half-hidden by the fog and the beam glare (unreadable), and the house behind. The narrator's shape is completely black against the light.",
    "expr": "\u2014",
    "fx": "Strong backlight from the globe; silhouette framing hides the dog.",
-   "index": 30,
-   "start_f": 871,
-   "end_f": 899,
+   "index": 29,
+   "start_f": 869,
+   "end_f": 897,
    "dur": 1.208
   },
   {
@@ -1869,9 +1837,9 @@
    "action": "The Mailman's globe flickers violently and the moths scatter.",
    "expr": "Globe: flicker/dim pulses.",
    "fx": "A raw, cracked HOWL (unclear, could be human); bulb flicker; camera shake.",
-   "index": 31,
-   "start_f": 900,
-   "end_f": 913,
+   "index": 30,
+   "start_f": 898,
+   "end_f": 911,
    "dur": 0.583
   },
   {
@@ -1883,10 +1851,10 @@
    "action": "At the window, Milo blinks: the white drains out of his eyes and he wakes, gripping the sill.",
    "expr": "Milo: blank \u2192 shocked 'O' mouth.",
    "fx": "His eye emissive fades; a gasp.",
-   "index": 32,
-   "start_f": 914,
-   "end_f": 945,
-   "dur": 1.333
+   "index": 31,
+   "start_f": 912,
+   "end_f": 944,
+   "dur": 1.375
   },
   {
    "text": "Then the Hendersons' dog barked.",
@@ -1897,9 +1865,9 @@
    "action": "A big black Labrador slams its paws onto the glass, barking. Its window lights up.",
    "expr": "Lab: fierce bark.",
    "fx": "Flash pop and a deep BARK.",
-   "index": 33,
-   "start_f": 946,
-   "end_f": 981,
+   "index": 32,
+   "start_f": 945,
+   "end_f": 980,
    "dur": 1.5
   },
   {
@@ -1911,9 +1879,9 @@
    "action": "A tiny chihuahua on a stack of pillows yaps furiously. Its window lights up.",
    "expr": "Chihuahua: furious tiny bark.",
    "fx": "Flash pop and a high YAP (a small laugh beat).",
-   "index": 34,
-   "start_f": 982,
-   "end_f": 1001,
+   "index": 33,
+   "start_f": 981,
+   "end_f": 1000,
    "dur": 0.833
   },
   {
@@ -1925,10 +1893,10 @@
    "action": "Top-down pull-out: windows light up house by house in a rippling wave down the whole street until it glows.",
    "expr": "\u2014",
    "fx": "Barking choir swells; the light wave cascades over about 1.5 s.",
-   "index": 35,
-   "start_f": 1002,
+   "index": 34,
+   "start_f": 1001,
    "end_f": 1036,
-   "dur": 1.458
+   "dur": 1.5
   },
   {
    "text": "The Mailman stopped.",
@@ -1939,7 +1907,7 @@
    "action": "The Mailman freezes mid-step and the pram stops.",
    "expr": "Globe: steady.",
    "fx": "All barking cuts out at once (hard silence).",
-   "index": 36,
+   "index": 35,
    "start_f": 1037,
    "end_f": 1059,
    "dur": 0.958
@@ -1953,7 +1921,7 @@
    "action": "Low angle from the ground: the Mailman bends slowly at the waist toward camera until the glowing globe fills the top of the frame.",
    "expr": "\u2014",
    "fx": "Creak of joints; the buzz grows.",
-   "index": 37,
+   "index": 36,
    "start_f": 1060,
    "end_f": 1078,
    "dur": 0.792
@@ -1967,7 +1935,7 @@
    "action": "The globe rotates like a searchlight, its beam sweeping off the house and down toward the lens.",
    "expr": "\u2014",
    "fx": "Lens flare grows; the music holds one note.",
-   "index": 38,
+   "index": 37,
    "start_f": 1079,
    "end_f": 1106,
    "dur": 1.167
@@ -1981,7 +1949,7 @@
    "action": "Point of view: the light fills the frame to pure white.",
    "expr": "\u2014",
    "fx": "White-out over 4 frames; ringing tone.",
-   "index": 39,
+   "index": 38,
    "start_f": 1107,
    "end_f": 1120,
    "dur": 0.583
@@ -1995,10 +1963,10 @@
    "action": "Milo at the open window, both hands on the frame, looking down at the lawn, terrified.",
    "expr": "Milo: worried brows and a single tear.",
    "fx": "Music turns soft and sad.",
-   "index": 40,
+   "index": 39,
    "start_f": 1121,
-   "end_f": 1148,
-   "dur": 1.167
+   "end_f": 1149,
+   "dur": 1.208
   },
   {
    "text": "The stroller was never for Milo.",
@@ -2009,9 +1977,9 @@
    "action": "Looking down into the pram as the quilt is pulled back: inside is a small round, worn dog bed with a stitched bone-shaped pillow (first clear clue).",
    "expr": "\u2014",
    "fx": "Warm soft light now (the globe's beam turns gentle and golden).",
-   "index": 41,
-   "start_f": 1149,
-   "end_f": 1184,
+   "index": 40,
+   "start_f": 1150,
+   "end_f": 1185,
    "dur": 1.5
   },
   {
@@ -2020,12 +1988,12 @@
    "angle": "top",
    "move": "static",
    "loc": "The pram",
-   "action": "Top-down: grey gloved hands lower a bundle wrapped in a plaid blanket (shape hidden) into the dog bed.",
+   "action": "Top-down: grey gloved hands lift a soft bundle of warm golden light, wrapped in a plaid blanket with its shape unreadable, up from the grass into the dog bed in the pram. Continuity: this is Biscuit's spirit. His body stays where he stood guard, lying on the lawn in front of the porch steps (out of frame).",
    "expr": "\u2014",
-   "fx": "Golden light, slow motion feel (hold longer), with the music swelling gently.",
-   "index": 42,
-   "start_f": 1185,
-   "end_f": 1216,
+   "fx": "Golden glow leaking from the blanket; slow-motion feel; the music swells gently.",
+   "index": 41,
+   "start_f": 1186,
+   "end_f": 1217,
    "dur": 1.333
   },
   {
@@ -2037,23 +2005,23 @@
    "action": "Point of view from inside the pram looking up: the glowing globe like a gentle moon, stars in the navy sky, moths like slow fireflies.",
    "expr": "\u2014",
    "fx": "Soft focus, bloom, peaceful.",
-   "index": 43,
-   "start_f": 1217,
-   "end_f": 1242,
-   "dur": 1.083
+   "index": 42,
+   "start_f": 1218,
+   "end_f": 1244,
+   "dur": 1.125
   },
   {
    "text": "Milo cried into my fur all morning.",
    "shot": "MS",
    "angle": "eye",
    "move": "push",
-   "loc": "Front porch, morning",
-   "action": "REVEAL: Milo kneels on the porch hugging BISCUIT, an old golden dog with a grey muzzle lying still and peaceful on the doormat. Mom kneels behind with a hand on Milo's back. The collar tag reads 'BISCUIT'.",
+   "loc": "Front lawn, dawn (same position as shots 29\u201330)",
+   "action": "REVEAL at dawn, same spot on the front lawn as shots 29\u201330: Milo kneels in the wet grass hugging BISCUIT, an old golden dog with a grey muzzle lying still and peaceful exactly where he stood between the house and the Mailman. Mom kneels behind with a hand on Milo's back. The pram tracks in the dew lead away from Biscuit to the street. Collar tag 'BISCUIT'.",
    "expr": "Milo: heavy crying (stacked tears); Biscuit: eyes closed, gentle smile; Mom: sad.",
    "fx": "Soft overcast morning light; the music drops to piano.",
-   "index": 44,
-   "start_f": 1243,
-   "end_f": 1282,
+   "index": 43,
+   "start_f": 1245,
+   "end_f": 1284,
    "dur": 1.667
   },
   {
@@ -2062,12 +2030,12 @@
    "angle": "eye",
    "move": "static",
    "loc": "Maple Street, spring",
-   "action": "Bright spring day with blooming dogwoods. Three houses down a car pulls in and new parents carry a baby carrier up the walk. Milo watches from his porch steps.",
+   "action": "Bright spring day, months later (Milo is still 8). Dogwoods are in bloom. Three houses down a car pulls in and new parents carry a baby carrier up the walk. Milo watches from his porch steps, wearing Biscuit's bone-shaped tag on a string around his neck.",
    "expr": "Milo: small sad smile.",
    "fx": "Day warm grade; birds.",
-   "index": 45,
-   "start_f": 1283,
-   "end_f": 1339,
+   "index": 44,
+   "start_f": 1285,
+   "end_f": 1341,
    "dur": 2.375
   },
   {
@@ -2076,13 +2044,13 @@
    "angle": "high",
    "move": "push",
    "loc": "Baby carrier",
-   "action": "A golden puppy with a red collar (no tag) beside the sleeping baby girl. The puppy turns and looks straight into the lens.",
+   "action": "A golden puppy with a new red collar (no tag) beside the sleeping baby girl. Its coat matches Biscuit's. The puppy turns and looks straight into the lens.",
    "expr": "Puppy: knowing, calm.",
    "fx": "Tiny sparkle; a soft single bark.",
-   "index": 46,
-   "start_f": 1340,
-   "end_f": 1356,
-   "dur": 0.708
+   "index": 45,
+   "start_f": 1342,
+   "end_f": 1359,
+   "dur": 0.75
   },
   {
    "text": "Every midnight, he barks at her window.",
@@ -2090,12 +2058,12 @@
    "angle": "low",
    "move": "push",
    "loc": "New family's house, midnight",
-   "action": "The puppy stands on the windowsill barking. Across the street, deep in the fog, the Mailman's globe glows, then stops and turns away.",
+   "action": "Midnight, the same aerial-blue night grade as the opening. The puppy stands on the windowsill barking. Across the street in the fog, the Mailman halts with his empty pram, then turns and walks away (the rule holds: a barking dog keeps him out).",
    "expr": "Puppy: brave bark.",
    "fx": "Night grade, small fierce BARK echoing.",
-   "index": 47,
-   "start_f": 1357,
-   "end_f": 1400,
+   "index": 46,
+   "start_f": 1360,
+   "end_f": 1403,
    "dur": 1.833
   },
   {
@@ -2104,13 +2072,13 @@
    "angle": "eye",
    "move": "push",
    "loc": "Window",
-   "action": "The puppy looks back over its shoulder into the lens and gives a calm, slow blink. Its eyes are clear and young, with one faint grey hair on its muzzle.",
+   "action": "The puppy looks back over its shoulder into the lens and gives a calm, slow blink: clear young eyes, but the same grey fleck under the left eye that Biscuit had (planted in shot 44's close-up).",
    "expr": "Puppy: slow blink, gentle smile.",
    "fx": "Hold to the last frame; the music resolves on the final word; cut to black on frame 1439.",
-   "index": 48,
-   "start_f": 1401,
+   "index": 47,
+   "start_f": 1404,
    "end_f": 1439,
-   "dur": 1.625
+   "dur": 1.5
   }
  ]
 }
