@@ -26,3 +26,5 @@ bench/
 
 # OS
 .DS_Store
+# reference videos, frames, analysis outputs (never commit)
+/reference/

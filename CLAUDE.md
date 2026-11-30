@@ -52,4 +52,4 @@ npm run studio                # Remotion Studio (interactive preview)
 - Pin dependency versions (`package.json`, `pipeline/requirements.txt`, and `BLENDER_VERSION`/`BLENDER_SHA256` in `setup.sh`).
 
 ## Status
-Setup phase complete. **Not started yet, and each needs approval:** reference analysis, character design, story generation and video production.
+Setup phase complete. Reference analysis tooling is ready (`scripts/reference_ingest.sh`), but **acquisition is blocked**: YouTube bot-check from the cloud IP, see `docs/reference/README.md`. **Not started, and each needs approval:** character design, story generation and video production.
