@@ -52,4 +52,7 @@ npm run studio                # Remotion Studio (interactive preview)
 - Pin dependency versions (`package.json`, `pipeline/requirements.txt`, and `BLENDER_VERSION`/`BLENDER_SHA256` in `setup.sh`).
 
 ## Status
-Setup phase complete. Reference analysis tooling is ready (`scripts/reference_ingest.sh`), but **acquisition is blocked**: YouTube bot-check from the cloud IP, see `docs/reference/README.md`. **Not started, and each needs approval:** character design, story generation and video production.
+- Setup phase complete.
+- Reference analysis complete (30/30 videos; 253,034 frames computed; 4,748 frames visually inspected). See `docs/reference/README.md`, `docs/reference/metrics.md`, `docs/reference/per-video.md` and **`docs/style-bible.md`** (the style bible to follow).
+- Reference footage and frames stay in `reference/` (gitignored). Never commit them, and never copy reference stories, characters, names or audio.
+- **Not started, and each needs approval:** story generation, character and asset creation, animation and video production.
